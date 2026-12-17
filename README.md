@@ -1,4 +1,4 @@
-# Huawei PPT Builder (华为风格PPT生成器)
+# Huawei PPT Builder (华为PPT生成器)
 
 **English** · [中文](README.zh-CN.md)
 

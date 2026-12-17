@@ -8,6 +8,10 @@ Versions follow [semantic versioning](https://semver.org): **MAJOR.MINOR.PATCH**
 
 The installed version is in the `VERSION` file inside the skill folder.
 
+## 1.1.2 - 2026-12-17
+
+- The Chinese name is now **华为PPT生成器** (it was 华为风格PPT生成器).
+
 ## 1.1.1 - 2026-12-17
 
 - The skill has a Chinese name, **华为风格PPT生成器**, for skill pages that need one. It is in the title of `SKILL.md`, at the start of the description, and in `metadata.display_name_zh`.
