@@ -191,10 +191,10 @@ def fill_text(shape, value):
         txBody.append(p)
 
 
-FOOTER_TEXT = "Confidential"  # the bundled template's classification label; Deck.set_footer() changes it
+FOOTER_TEXT = "Confidential"  # neutral template label; the Huawei library uses "Huawei Confidential". Deck.set_footer() changes either
 
 
-_FOOTERS = {FOOTER_TEXT}
+_FOOTERS = {FOOTER_TEXT, "Huawei Confidential"}
 
 
 def _is_footer(sh):
@@ -549,6 +549,9 @@ class HSlide:
 
     def section_tabs(self, labels, active, x=None, y=0.12, w_each=0.78, h=0.22):
         """Top-right breadcrumb tabs showing where the slide sits in the deck."""
+        w_each = max([w_each] + [text_width_in(str(lab), 8) + .15 for lab in labels])
+        if w_each * len(labels) > GRID["width"]:
+            raise ValueError("Shorten section tabs to fit the header")
         x = 12.53 - w_each * len(labels) if x is None else x
         for i, lab in enumerate(labels):
             on = (i == active) or (lab == active)
@@ -557,7 +560,7 @@ class HSlide:
             self._no_line(sh)
             tf = sh.text_frame; tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
             p = tf.paragraphs[0]; p.alignment = PP_ALIGN.CENTER
-            r = p.add_run(); r.text = lab; r.font.size = Pt(6); r.font.name = FONT_LATIN
+            r = p.add_run(); r.text = lab; r.font.size = Pt(8); r.font.name = FONT_LATIN
             r.font.color.rgb = RGBColor.from_string(WHITE if on else GRAY_MID)
             tf.vertical_anchor = MSO_ANCHOR.MIDDLE
 
@@ -795,6 +798,10 @@ class Deck:
         self.slides.append(hs)
         return hs
 
+    def review(self, *args, **kwargs):
+        from review import review
+        return review(self, *args, **kwargs)
+
     def blank(self, title=None, prefix=None) -> HSlide:
         s = self.add("blank")
         if title is not None:
@@ -816,7 +823,7 @@ class Deck:
         parts = list(self.prs.slide_masters) + [l for m in self.prs.slide_masters for l in m.slide_layouts] + list(self.prs.slides)
         for obj in parts:
             for sh in _iter_shapes(obj.shapes):
-                if sh.has_text_frame and sh.text_frame.text.strip() == FOOTER_TEXT:
+                if sh.has_text_frame and sh.text_frame.text.strip() in (FOOTER_TEXT, "Huawei Confidential"):
                     fill_text(sh, text)
         return self
 
@@ -1107,7 +1114,7 @@ def fit_size(items, w_in, h_in, start=12, minimum=9, bold=False, para_gap_pt=0, 
 # edge, so blocks can be stacked:  y = s.cards(..., y=1.5); s.kpis(..., y=y+0.2)
 # ===========================================================================
 DENSITY = {  # compact = the house style (dense, organized panels)
-    "compact": dict(body=10.5, small=9, heading=12, title=15, stat=22, pad=0.14, gap=0.18, min=8),
+    "compact": dict(body=10.5, small=9, heading=12, title=15, stat=22, pad=0.10, gap=0.12, min=9),
     "comfortable": dict(body=12, small=10, heading=14, title=17, stat=26, pad=0.2, gap=0.25, min=9),
 }
 STYLE = dict(DENSITY["compact"])

@@ -9,9 +9,10 @@
 ## 能做什么
 
 - **原生可编辑的 .pptx**：真实的文本框、形状和图表，套用华为母版，保留原版封面、章节页、页脚、页码、Logo 和致谢页。
+- **高密度评审表**：`d.review(...)` 把逐条证据生成原生可编辑的表格，带结论行和决策栏。行高按内容测量，内容较多时自动续页并重复表头。
 - **60 个版式和 20 多个自动排版方法**：方案总览、行列矩阵、中心辐射、半圆、战略屋、阶梯、世界地图、时间线、流程、指标、卡片、表格和原生图表。每段文字都会测量尺寸，不会溢出或重叠。
 - **中英文都排得好**：中文用微软雅黑，标签不会把一个词拆到两行，避免孤字，标题可用红色加粗前缀（`专项名：结论`），全角标点。
-- **质量检查**：版面检查（溢出、重叠、空框、过长标题），以及 **unslop** 检查，找出“AI 味”的设计和文案：空洞的夸张词、表情符号、占位数字、无来源的数据、红色过多、字号不统一。
+- **质量检查**：对保存后的文件做审查（文本框和表格单元格是否放得下、重叠、页脚区、越界、措辞），以及 **unslop** 检查，找出“AI 味”的设计和文案：空洞的夸张词、表情符号、占位数字、无来源的数据、红色过多、字号不统一。
 - **图标**：171 个华为图标（行业、产品、芯片、国旗，使用 `hw:` 前缀），另有 172 个线性图标和 75 个圆形国旗。
 - **适用于各种 Agent**：一个文件夹，包含 `SKILL.md`、Python 脚本和素材，可用于 Claude Code、Claude 应用、Codex、CodeArts Agent、Cursor、Copilot、Gemini CLI 等。
 
@@ -46,9 +47,10 @@ LibreOffice 和 poppler 为可选项，安装后 Agent 可以渲染预览图并�
 1. **一页一个观点。** 标题写结论（`智算专项：沿着三条路径突破`），不要只写主题。
 2. **知道版式就直接说**：矩阵、中心辐射、阶梯、世界地图、方案总览。[内容指南](references/content-guide.md)列出了内容和版式的对应关系。
 3. **给真实数据，或让 Agent 先查证**。来源写在演讲者备注里，不显示在页面上。
-4. **先看渲染图再改**，按页码提修改意见：“第 6 页拆成两页。”
-5. **任何一份 PPT 都可以去 AI 味**：说“对这份 PPT 做 unslop”，Agent 会检查并修改。
-6. **保留构建脚本。** Agent 会为每份 PPT 写一个简短的 Python 文件，改文字后重新生成即可。
+4. **进展、交付或对比类内容，可以要求做成评审表**：“做成评审表，底部写明需要的决策。”
+5. **先看渲染图再改**，按页码提修改意见：“第 6 页拆成两页。”
+6. **任何一份 PPT 都可以去 AI 味**：说“对这份 PPT 做 unslop”，Agent 会检查并修改。
+7. **保留构建脚本。** Agent 会为每份 PPT 写一个简短的 Python 文件，改文字后重新生成即可。
 
 ## 在 Python 中使用
 
@@ -67,7 +69,7 @@ d.add("closing")
 d.save("deck.pptx")
 ```
 
-如果不需要华为 Logo 和图片，可以使用中性模板：`Deck(library="huawei-ppt-template/assets")`。页脚默认为 "Confidential"，可用 `d.set_footer("Huawei Confidential")` 修改。
+如果不需要华为 Logo 和图片，可以使用中性模板：`Deck(library="huawei-ppt-template/assets")`。页脚为 "Huawei Confidential"，可用 `d.set_footer("Internal use only")` 修改。
 
 更多示例见 [`examples/`](examples)。其他有用的文件：
 - [`SKILL.md`](SKILL.md)：完整流程、所有排版方法和语言规则。
@@ -77,7 +79,9 @@ d.save("deck.pptx")
 | 命令 | 作用 |
 |---|---|
 | `python scripts/render.py deck.pptx` | 生成逐页预览图和总览图 |
-| `python scripts/unslop_check.py deck.pptx` | 检查设计和文案 |
+| `python scripts/audit.py deck.pptx --strict` | 审查保存后的文件：文字是否放得下、重叠、页脚区、措辞和设计 |
+| `python scripts/build.py examples/review.json review.pptx` | 用 JSON 生成评审表 |
+| `python scripts/powerpoint_qa.py deck.pptx preview` | 仅 Windows：在 PowerPoint 中渲染并检查文字 |
 | `python scripts/inspect_pattern.py [id]` | 列出版式，或查看某个版式的文字位 |
 | `python scripts/import_library.py ...` | 把其他模板转换成版式库 |
 

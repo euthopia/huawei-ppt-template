@@ -55,6 +55,7 @@ Recipes (on `blank`) take any item count and can't collide. Patterns are the 60 
 | Metrics / comparison data | `table`, `chart` |
 | A customer story | `cards` + `kpis` |
 | An agenda or contents | `agenda` (with `active=` at each part change) |
+| A status review, delivery log, issue list or evidence comparison | `d.review` (a measured table on its own slides; see `dense-review.md`) |
 
 A pattern with the same shape can replace a recipe. When a pattern has more slots than you have content, delete the surplus with its `unit_N` name; if that leaves a hole, switch to the recipe. Never leave placeholder text.
 

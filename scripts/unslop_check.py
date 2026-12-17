@@ -45,7 +45,7 @@ PLACEHOLDER = [r"\bX{2,}\b", r"\[[^\]]{0,12}\]", r"\bTBD\b", r"\blorem\b", r"\bi
                r"\b123,?456\b", r"\bsample\b.*\btext\b", r"Slide Title:", r"Click to (?:add|edit)"]
 EMOJI = re.compile("[\U0001F300-\U0001FAFF☀-➿\U0001F000-\U0001F2FF]")
 RED = {"C7000B", "C00000", "E9002F", "FF0000", "CC0000"}
-FOOT = {"Confidential", "Internal use only"}  # plus any footer the library declares (patterns.json meta)
+FOOT = {"Huawei Confidential", "Confidential", "Internal use only"}  # plus any footer the library declares (patterns.json meta)
 try:  # share the engine's footer set when it is importable
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import hwppt as _hw
@@ -246,8 +246,8 @@ def check(path):
                         has_number = True
                         for tok in re.findall(r"\d[\d,.]*\d|\d", pt):
                             fmt_seen["comma" if "," in tok and len(tok) > 4 else "plain4" if re.fullmatch(r"\d{4,}", tok) and not re.fullmatch(r"(19|20)\d\d", tok) else "ok"] += 1
-                    short = len(pt) < 90 and pt.count(". ") == 0
-                    if (title or short) and ((pt.endswith(".") and not pt.endswith("...")) or pt.endswith("。")):
+                    short = (not sh.has_table and len(pt) < 42 and pt.count(". ") == 0 and any(r.font.bold for r in p.runs) and len(pt.split())<=6 and not re.search(r"[，。；]",pt[:-1]))
+                    if not sh.has_table and (title or short) and ((pt.endswith(".") and not pt.endswith("...")) or pt.endswith("。")):
                         add(n, "warn", "copy", f"period at the end of a title/label: {pt[:60]!r}")
                     caps = [w_ for w_ in re.findall(r"[A-Za-z]{3,}", pt) if w_.isupper()]
                     lower = re.findall(r"[a-z]", pt)

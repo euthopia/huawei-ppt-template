@@ -12,7 +12,7 @@ An agent skill that builds **editable Huawei-style PowerPoint decks** (.pptx) in
 
 1. Read `SKILL.md`, then `references/content-guide.md` (story, titles, content → recipe table).
 2. Write a Python build script (start from `examples/demo_aster_cloud.py` or `examples/demo_chinese.py`) or a JSON spec for `scripts/build.py`.
-3. Run it, then fix every warning it prints (`d.check()` layout check and `scripts/unslop_check.py`).
+3. Run it, then fix every warning it prints, and run `python scripts/audit.py out.pptx --strict` on the saved file. For status, delivery and comparison material, use `d.review(...)` (see `references/dense-review.md`).
 4. If LibreOffice is installed, run `python scripts/render.py out.pptx` and look at every slide image before delivering.
 5. Deliver the .pptx. Keep the build script so the user can edit and rebuild.
 
@@ -32,4 +32,4 @@ Setup: `pip install python-pptx lxml pillow` (Python 3.9+).
 - Engine: `scripts/hwppt.py`. Recipes are functions attached to `HSlide`; they take inches and return the bottom y.
 - After changing a library's .pptx or patterns.json, run `python scripts/make_schema.py` (default library) or `--library <dir>`.
 - Regenerate artwork and assets with the scripts in `tools/` (`art.py`, `build_template.py`, `build_icons.py`, `build_map.py`, `build_catalog.py`).
-- Test by building both examples and running `scripts/unslop_check.py` on the results; both should report no errors or warnings.
+- Test with `python scripts/test_review.py`, then build both examples and `examples/review.json` and run `scripts/audit.py --strict` on each; all should report no errors or warnings.

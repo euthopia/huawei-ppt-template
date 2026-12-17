@@ -5,7 +5,7 @@
 Spec:
 {
   "library": "~/.hwppt/my_lib",          # optional; a private library from import_library.py
-  "footer": "Internal use only",         # optional; replaces the "Confidential" label
+  "footer": "Internal use only",         # optional; overrides the default Huawei Confidential footer
   "logo": "my_logo.png",                 # optional; a logo you have the right to use
   "font": "Huawei Sans",                 # optional; default Arial
   "strict": false,                       # true: over-limit text is an error, not a warning
@@ -48,6 +48,9 @@ def build(spec, out):
     if spec.get("logo"):
         d.set_logo(spec["logo"])
     for i, sd in enumerate(spec["slides"], 1):
+        if sd.get("pattern")=="review" or ("pattern" not in sd and "rows" in sd):
+            d.review(**{k:v for k,v in sd.items() if k!="pattern"})
+            continue
         s = d.add(sd["pattern"])
         if "title" in sd:
             s.title(sd["title"], prefix=sd.get("prefix"))
@@ -70,22 +73,22 @@ def build(spec, out):
     left = d.leftovers()
     issues = d.check()
     d.save(out)
-    print(f"wrote {out} ({len(spec['slides'])} slides)")
+    print(f"wrote {out} ({len(d.slides)} slides)")
     if left:
         print("\nSample text still on slides (set it, delete it, or use clear_rest):")
         for n, pid, sid, t in left:
             print(f"  slide {n} [{pid}] id {sid}: {t!r}")
-    try:
-        import unslop_check
-        print("\n" + unslop_check.report(unslop_check.check(out)))
-    except Exception as e:  # noqa: BLE001
-        print("unslop check skipped:", e)
+    from audit import combined, report
+    findings = combined(out)
+    print("\n" + report(findings).replace("unslop:", "QA:"))
+    if spec.get("qa_strict") and (left or issues or any(f["severity"] != "note" for f in findings)):
+        raise ValueError("Draft saved for inspection. Resolve findings before delivery.")
     if issues:
         print("\nLayout warnings (fix before delivering):")
         for n, pid, m in issues:
             print(f"  slide {n} [{pid}] {m}")
     else:
-        print("layout check: no overlaps or overflow found")
+        print("Pre-save checks clear. Review the saved-file report and render every page.")
     return left, issues
 
 

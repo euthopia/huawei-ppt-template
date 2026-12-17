@@ -78,7 +78,7 @@ s = d.blank("Aster Cloud Brings Core, Data and AI onto One Governed Platform")
 s.section_tabs(TABS, 1)
 s.solution_overview(
     scenarios=[{"title": "Retail customers", "lines": ["Instant loans", "24/7 service agent", "Real-time alerts"]},
-               {"title": "Relationship managers", "lines": ["Tailored offers", "Portfolio insight", "Meeting briefs"]},
+               {"title": "Client advisors", "lines": ["Tailored offers", "Portfolio insight", "Meeting briefs"]},
                {"title": "Risk and finance", "lines": ["Real-time fraud", "Stress testing", "Regulatory reports"]}],
     banner="One platform from customer channel to ledger",
     flow=["Connect", "Govern", "Analyze", "Act"],
@@ -185,9 +185,9 @@ s.key_message("Each wave pays for part of the next", w=6.0, y=yk + 0.45)
 s.source(NOTE)
 
 # 13 Chart + side stats
-s = d.blank("The Pilot Wave Cut Card Fraud Losses by Half in Two Quarters")
+s = d.blank("Card Fraud Losses Fell 52% from Q1 to Q6")
 s.section_tabs(TABS, 2)
-s.heading(L, 1.55, 7.6, "Card fraud losses per quarter, USD million", align="l", size=13)
+s.heading(L, 1.55, 7.6, "Card fraud losses per quarter, USD million", align="l", size=12)
 s.chart("bar", L, 1.95, 7.6, 4.05, ["Q1", "Q2", "Q3", "Q4", "Q5", "Q6"],
         {"Fraud losses (USD M)": [4.8, 4.6, 4.7, 3.4, 2.6, 2.3]})
 s.panel(L + 7.95, 1.55, W - 7.95, 4.5, "Pilot results")
@@ -198,7 +198,7 @@ s.features(L + 8.15, 3.45, W - 8.35, [
     {"title": "What we changed", "body": "Analysts review only the top 2% of alerts"},
     {"title": "What is next", "body": "Same model on instant payments, with a weekly retrain"},
 ], h=2.4)
-s.key_message("Scale real-time scoring to payments in Wave 2", w=6.6, y=6.22)
+s.key_message("Scale real-time scoring to payments in Wave 2", w=6.6, y=6.22, size=12)
 s.source(NOTE)
 
 # 14 Strategy house

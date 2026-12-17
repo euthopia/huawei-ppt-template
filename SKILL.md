@@ -1,15 +1,21 @@
 ---
 name: huawei-ppt-template
-description: Build editable Huawei-style PowerPoint (.pptx) decks or single dense slides in English or Chinese from the Huawei template (masters, cover, section dividers, Thank-you page, 60 patterns, logo, footer), with auto-layout recipes (solution overview, matrix, hub-and-spoke, staircase, world map, timeline, KPIs ...), icons and flags, and a built-in check against AI-looking design and copy. Use for any Huawei or Huawei Cloud presentation, 汇报/专项/一页纸 slides in Huawei style, or to polish (unslop) a Huawei deck.
+description: Build and check editable Huawei and Huawei Cloud PowerPoint (.pptx) decks in English or Chinese from the Huawei template (cover, section dividers, Thank-you page, 60 patterns, logo, footer) - dense business reviews and evidence tables, solution overviews, matrices, hub-and-spoke, roadmaps, world maps, KPIs and native charts, plus 汇报/专项/一页纸 slides. Use for any Huawei-style presentation, for layout, pagination, wording and overlap checks, or to polish (unslop) a Huawei deck.
 ---
 
 # Huawei PPT template
 
-This skill makes **editable .pptx** files in Huawei style, in **English or Chinese**. Every slide inherits the masters, theme, footer, page numbers and logo of the library in `assets/library/`: the original cover (mountain above clouds), two section dividers (clouds, AI), the Thank-you page and 60 pattern slides. Content goes in through named slots or through auto-layout **recipes** that measure every text block (with Chinese-aware line breaking), so nothing overflows or collides.
+This skill makes **editable .pptx** files in Huawei style, in **English or Chinese**. Every slide inherits the masters, theme, footer, page numbers and logo of the library in `assets/library/`: the original cover (mountain above clouds), two section dividers (clouds, AI), the Thank-you page and 60 pattern slides. Content goes in through named slots or through auto-layout **recipes** that measure every text block (with Chinese-aware line breaking), to reduce overflow and collisions.
 
 It builds both:
 - **Full decks**: cover → agenda → dividers and content slides → closing.
 - **Single slides or short sets** (一页纸, a 专项 page for a review meeting): one or a few dense content slides on `blank`, with no cover or closing unless asked.
+
+## Default for substantive slides
+
+Prefer a dense business review unless the user requests a different style. Read [the review workflow](references/dense-review.md) before planning. Start with a finding, compare evidence on a common basis and close with the implication or decision. Use only supplied or verified details. Combine related fragments, remove repeated prose and keep the body at 10.5 pt where possible. Preserve diagrams and charts when they explain relationships better.
+
+For comparable records use **Deck.review** or the JSON review pattern in [the English and Chinese example](examples/review.json). It builds native editable tables, measures rows and repeats headings on continuation pages. Run the saved-file audit on every deck, including existing decks. Do not promise collision-free output from code alone.
 
 ## Files
 
@@ -31,9 +37,15 @@ It builds both:
 | `scripts/import_library.py` | Build a **private** library from a template you are allowed to use |
 | `scripts/inspect_pattern.py` | List patterns, or one pattern's named slots |
 | `scripts/render.py` | Render to JPG plus a contact sheet (needs LibreOffice and poppler) |
+| `scripts/review.py` | `Deck.review(...)`: measured, editable evidence tables that continue on extra pages with the header repeated |
+| `scripts/audit.py` | Saved-file audit: text fit in shapes and table cells, bounds, footer zone, overlaps, wording, plus the unslop check (`--strict`, `--json`) |
+| `scripts/powerpoint_qa.py` | Optional: render and check text bounds in desktop PowerPoint (Windows + pywin32), read-only |
 | `scripts/unslop_check.py` | Checker: hype (EN + 中文), punctuation, emoji, placeholder data, unsourced claims, red overuse, off-scale type, empty containers |
+| `scripts/test_review.py` | Tests for the review tables (`python scripts/test_review.py`) |
+| `references/dense-review.md` | The dense business-review workflow: arrangement by material, build, review the saved deck |
 | `examples/demo_aster_cloud.py` | A complete English deck (16 slides, fictional company) |
 | `examples/demo_chinese.py` | A short Chinese set: solution-overview 专项 slide and matrix slide |
+| `examples/review.json` | A review table in English and Chinese, built with `build.py` |
 
 Requirements: Python 3.9+, `pip install python-pptx lxml pillow`. LibreOffice + poppler only for `render.py`.
 
@@ -43,17 +55,17 @@ Requirements: Python 3.9+, `pip install python-pptx lxml pillow`. LibreOffice + 
 2. **Write the direction** (`references/unslop.md` §1): product, audience, character, moments, signature.
 3. **Check the facts before writing them** (`references/content-guide.md`, "Fact check"). Look up anything about the current state (availability, prices, policies, customer names). Record the source of every figure with `s.source(...)`: it goes into the speaker notes, not onto the slide.
 4. **Plan the story.** Deck: cover → agenda → for each part a divider and content slides → closing. One message per slide. Titles are claims with no final period, at most 2 lines: `Topic: What It Means` in English, `专项名：结论` in Chinese (use `prefix=` for the red bold lead-in).
-5. **Choose a recipe for each slide** from the mapping table in the content guide. Plan dense slides region by region before building.
+5. **Start with the dense review workflow above**, then choose a recipe for each slide from the mapping table in the content guide. Plan dense slides region by region before building.
 6. **Build** with `python scripts/build.py spec.json out.pptx` or in Python (below). Keep text compact: 10.5 pt body, 9 pt small; don't inflate fonts to fill space.
 7. **Fix every warning** from `d.check()` / `build.py`: overflow, overlaps, titles over 2 lines, shapes outside the safe area, leftover sample text, mostly empty containers.
-8. **Unslop.** `python scripts/unslop_check.py out.pptx` (build.py runs it). Fix errors and warnings; read the notes. Template test: if another company's name would fit the slide, rewrite it.
-9. **Visual QA:** `python scripts/render.py out.pptx` and look at every slide. Fix and render again.
+8. **Unslop.** `python scripts/audit.py out.pptx --strict` (build.py runs it). Fix errors and warnings; read the notes. Template test: if another company's name would fit the slide, rewrite it.
+9. **Visual QA:** Prefer `python scripts/powerpoint_qa.py out.pptx preview` on Windows with PowerPoint and pywin32. Otherwise use `python scripts/render.py out.pptx` and look at every slide. Fix and render again.
 
 ```python
 import sys; sys.path.insert(0, "<skill>/scripts")
 from hwppt import Deck, GRID
 d = Deck()                                    # Arial + 微软雅黑; Deck(font="Huawei Sans") if installed
-d.set_footer("Huawei Confidential")           # optional; the footer label is "Confidential" by default
+# The Huawei default is "Huawei Confidential". Use d.set_footer("Internal use only") to override it.
 
 s = d.add("cover"); s.set("title", "Deck Title: The Main Message"); s.subtitle("Audience · Date")
 d.blank("Agenda").agenda(["Why change", "The platform", "Roll-out"])
@@ -90,6 +102,8 @@ d.save("out.pptx")
 | `world_map(regions, kpis)` | Map pins with callouts; regions by name (`REGIONS`: countries and regions) or `{"lon", "lat"}` |
 | `agenda(items, active=None)` | Numbered agenda list; `active=n` dims the other parts |
 
+**Evidence tables:** `d.review(title, headers, rows, summary="", decision="", source="", widths=None, notes="")` on the deck (not a slide) returns one or more slides; see `references/dense-review.md`.
+
 **General:** `cards`, `kpis`, `process`, `timeline`, `compare`, `features`, `layers`, `table` (next block starts at `s.last_bottom`), `chart` (native, editable), `key_message`, `source`, `section_tabs`.
 
 **Building blocks:** `panel`, `titled_box`, `flow`, `capability`, `tiles`, `platform`, `banner`, `highlights`, `tag`, `card`, `band`, `pill`, `icon`, `heading`, `stat`, `bullets` (also `numbered=True`), `fit_text`, `text`, `line`, `arrow`, `image`.
@@ -124,8 +138,8 @@ When asked to unslop, de-AI or polish a deck, follow `references/unslop.md`: run
 
 ## Density, fonts, icons
 
-- One type scale: 6 section tabs · 8 source · 9 small · 10.5 body · 12–13 heading · 15 column title · 18 · 22–28 figures · 24 title · 32 cover · 48 dividers. `compact` is the default; `set_density("comfortable")` for keynote-style decks.
-- Latin text is **Arial** by default (installed everywhere). `Deck(font="Huawei Sans")` or `HW_FONT="Huawei Sans"` switches it, if that font is installed on every presenting PC. Chinese uses **微软雅黑**.
+- One type scale: 8 section tabs · 8 source · 9 small · 10.5 body · 12–13 heading · 15 column title · 18 · 22–28 figures · 24 title · 32 cover · 48 dividers. `compact` is the default; `set_density("comfortable")` for keynote-style decks.
+- Latin text is **Arial** by default (when installed). `Deck(font="Huawei Sans")` or `HW_FONT="Huawei Sans"` switches it, if that font is installed on every presenting PC. Chinese uses **微软雅黑**.
 - Icons: Huawei icons with an `hw:` prefix by id or name (`"hw:i034"`, `"hw:ascend-910c-chip"`, `"hw:flag-china"`; browse `assets/library/icons/catalog-1.jpg`, `catalog-2.jpg`), or Lucide line icons and flags by name (`"cloud"`, `"shield-check-red"`, `"flag-malaysia"`; `assets/icons/catalog-icons.jpg`, `catalog-flags.jpg`). Pass them to `icon()` or as `"icon"` in a recipe item.
 
 ## Options and limits

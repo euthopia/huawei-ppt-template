@@ -1,0 +1,142 @@
+{
+  "slides": [
+    {
+      "pattern": "review",
+      "title": "Two acceptance tests still block the pilot launch",
+      "summary": "Release review: 6 of 8 checks passed. Failover and access recovery need a second test.",
+      "headers": [
+        "Workstream",
+        "Evidence from the rehearsal",
+        "Next action",
+        "Owner / due"
+      ],
+      "widths": [
+        1.55,
+        4.25,
+        3.85,
+        1.8
+      ],
+      "rows": [
+        [
+          "Failover",
+          "Traffic resumed in 14 minutes against a 10-minute limit.",
+          "Retest with the standby pool already running.",
+          "Platform · 18 Dec"
+        ],
+        [
+          "Access recovery",
+          "Two of 12 operators could not reset their credentials.",
+          "Repair the group mapping and repeat both resets.",
+          "Identity · 18 Dec"
+        ],
+        [
+          "Data transfer",
+          "All 48 partitions matched the source checksums.",
+          "Keep the signed manifest with the release record.",
+          "Data · Complete"
+        ],
+        [
+          "Performance",
+          "Peak response time stayed below the agreed limit for 30 minutes.",
+          "Use this run as the baseline for the live traffic check.",
+          "SRE · Complete"
+        ],
+        [
+          "Audit trail",
+          "The log captured all 16 privileged actions and operator IDs.",
+          "Attach the export to the change request.",
+          "Security · Complete"
+        ],
+        [
+          "Rollback",
+          "The team restored the previous release in seven minutes.",
+          "Keep the recovery image until sign-off.",
+          "Platform · Complete"
+        ],
+        [
+          "Support",
+          "Both shifts resolved the mock incident without escalation.",
+          "Publish the tested contact list to the duty team.",
+          "Support · Complete"
+        ],
+        [
+          "Handover",
+          "The service owner accepted the runbook and escalation path.",
+          "Archive the signed version with the release record.",
+          "Service · Complete"
+        ]
+      ],
+      "decision": "Decision requested    Hold production traffic until both retests pass. Review the results on 19 Dec.",
+      "source": "Illustrative training scenario. All dates and results are fictional."
+    },
+    {
+      "pattern": "review",
+      "title": "试点上线前仍需完成故障切换与权限恢复复测",
+      "summary": "验收进展：8 项检查已通过 6 项。两项复测均达标后，再切换生产流量。",
+      "headers": [
+        "验收项",
+        "演练结果与判断依据",
+        "下一步安排",
+        "责任团队与期限"
+      ],
+      "widths": [
+        1.5,
+        4.4,
+        3.95,
+        1.88
+      ],
+      "rows": [
+        [
+          "故障切换",
+          "恢复流量用时14分钟，超过10分钟的验收上限。",
+          "提前启动备用资源池，再次测量恢复时间。",
+          "平台组 · 12月18日"
+        ],
+        [
+          "权限恢复",
+          "12名操作员中有2人无法重置凭据。",
+          "修正用户组映射，安排两人分别复测。",
+          "身份组 · 12月18日"
+        ],
+        [
+          "数据迁移",
+          "48个分区的校验值均与源端一致。",
+          "将签字确认的校验清单归入发布记录。",
+          "数据组 · 已通过"
+        ],
+        [
+          "性能验证",
+          "连续30分钟压测期间，峰值响应时间未超标。",
+          "以本次测试结果作为上线后的对比基准。",
+          "运维组 · 已通过"
+        ],
+        [
+          "日志审计",
+          "16次特权操作均可追溯到操作人。",
+          "将审计日志作为附件提交变更审批。",
+          "安全组 · 已通过"
+        ],
+        [
+          "版本回退",
+          "7分钟内完成回退，原版本服务恢复正常。",
+          "保留恢复镜像至上线验收结束。",
+          "平台组 · 已通过"
+        ],
+        [
+          "值班响应",
+          "两个班次均独立处理了模拟故障。",
+          "向值班人员同步已核实的联系人名单。",
+          "支持组 · 已通过"
+        ],
+        [
+          "运维交接",
+          "服务负责人已确认操作手册和升级路径。",
+          "将签字版本与发布记录一并归档。",
+          "服务组 · 已通过"
+        ]
+      ],
+      "decision": "提请决策    暂缓切换生产流量，12月19日根据两项复测结果决定是否上线。",
+      "source": "培训演示，数据与日期均为虚构。"
+    }
+  ]
+}

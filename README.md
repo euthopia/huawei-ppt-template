@@ -9,9 +9,10 @@
 ## What it does
 
 - **Native, editable .pptx.** Real text boxes, shapes and charts on the Huawei masters, with the original cover, section dividers, footer, page numbers, logo and Thank-you page.
+- **Dense review tables.** `d.review(...)` turns rows of evidence into native, editable tables with a summary line and a decision band. Row heights are measured, and long tables continue on extra pages with the header repeated.
 - **60 patterns and 20+ auto-layout recipes.** Solution overview, rows × columns matrix, hub and spoke, semicircle, strategy house, staircase, world map, timeline, process, KPIs, cards, tables and native charts. Every text block is measured, so nothing overflows or collides.
 - **English and Chinese.** 微软雅黑 for Chinese, labels that never split a Chinese word, no lone characters (孤字), red bold title lead-ins (`专项名：结论`), full-width punctuation.
-- **Quality checks.** A layout check (overflow, overlaps, empty boxes, long titles) and an **unslop** check against AI-looking design and copy: hype words, emoji, placeholder numbers, unsourced claims, too much red, off-scale type.
+- **Quality checks.** A saved-file audit (text fit in shapes and table cells, overlaps, footer zone, bounds, wording) and an **unslop** check against AI-looking design and copy: hype words, emoji, placeholder numbers, unsourced claims, too much red, off-scale type.
 - **Icons.** 171 Huawei icons (industries, products, chips, flags; use the `hw:` prefix) plus 172 line icons and 75 round flags.
 - **Any agent.** One folder with `SKILL.md`, Python scripts and assets. It works in Claude Code, the Claude apps, Codex, CodeArts Agent, Cursor, Copilot, Gemini CLI and others.
 
@@ -46,9 +47,10 @@ Tips:
 1. **One message per slide.** Ask for titles that state the conclusion (`Cloud Migration: 35% Lower Run Cost in Year One`), not just the topic.
 2. **Name the layout when you know the shape**: matrix, hub and spoke, staircase, world map, solution overview. The [content guide](references/content-guide.md) maps content to layouts.
 3. **Give real numbers, or ask the agent to research them** The sources go into the speaker notes, not onto the slides.
-4. **Review the render**, then ask for changes by slide number: "Slide 6: split it into two slides."
-5. **Unslop any deck**: "Unslop this deck" runs the check and fixes what it finds.
-6. **Keep the build script.** The agent writes a short Python file for each deck. Edit the text there and rebuild.
+4. **For status, delivery or comparison material, ask for a review table**: "Make it a review table with a decision at the bottom."
+5. **Review the render**, then ask for changes by slide number: "Slide 6: split it into two slides."
+6. **Unslop any deck**: "Unslop this deck" runs the check and fixes what it finds.
+7. **Keep the build script.** The agent writes a short Python file for each deck. Edit the text there and rebuild.
 
 ## In Python
 
@@ -68,7 +70,7 @@ d.add("closing")
 d.save("deck.pptx")
 ```
 
-To build without the Huawei logo and photos, use the neutral template: `Deck(library="huawei-ppt-template/assets")`. To change the footer label ("Confidential" by default), call `d.set_footer("Huawei Confidential")`.
+To build without the Huawei logo and photos, use the neutral template: `Deck(library="huawei-ppt-template/assets")`. The footer reads "Huawei Confidential"; change it with `d.set_footer("Internal use only")`.
 
 More examples are in [`examples/`](examples). Other useful files:
 - [`SKILL.md`](SKILL.md): the full workflow, all recipes and the language rules.
@@ -78,7 +80,9 @@ More examples are in [`examples/`](examples). Other useful files:
 | Command | Does |
 |---|---|
 | `python scripts/render.py deck.pptx` | Slide images and a contact sheet for review |
-| `python scripts/unslop_check.py deck.pptx` | Design and copy check |
+| `python scripts/audit.py deck.pptx --strict` | Saved-file audit: text fit, overlaps, footer zone, wording and design |
+| `python scripts/build.py examples/review.json review.pptx` | Build a review table deck from JSON |
+| `python scripts/powerpoint_qa.py deck.pptx preview` | Windows only: render and check text in desktop PowerPoint |
 | `python scripts/inspect_pattern.py [id]` | List patterns, or the slots of one pattern |
 | `python scripts/import_library.py ...` | Turn another template into a library |
 
