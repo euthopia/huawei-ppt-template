@@ -87,7 +87,7 @@ s.matrix(
     base="星海云 AI 全栈底座：超节点集群 · 模型开发平台 · MaaS")
 s.source("来源：示例数据，客户与路径均为虚构")
 
-d.add("closing").set("title", "谢谢").subtitle("下一步：两周内确认三家客户的迁移批次")
+d.add("closing").title("谢谢").subtitle("下一步：两周内确认三家客户的迁移批次")
 for n, p, m in d.check():
     print(f"slide {n} [{p}] {m}")
 d.save(out)

@@ -276,7 +276,9 @@ class HSlide:
         title("沿着三条路径突破", prefix="智算专项") -> **智算专项：**沿着三条路径突破
         (a full-width colon for Chinese, ': ' for English)."""
         if not self.title_id:
-            raise ValueError(f"pattern {self.pattern['id']} has no title slot")
+            # e.g. a closing slide whose "Thank you" lives on the master: nothing to set
+            _warn(self, f"pattern {self.pattern['id']} has no title slot; title ignored")
+            return self
         if prefix:
             sep = "：" if has_cjk(f"{prefix}{text}") else ": "
             text = f"[[**{prefix}{sep}**]]{text}"
