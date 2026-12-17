@@ -103,7 +103,7 @@ Slides get forwarded and quoted, so a claim that was true last year or true only
 
 ## Final QA checklist
 
-1. `build.py` prints no leftover sample text, no "does not fit" and no "mostly empty" warnings.
+1. `build.py` prints no leftover sample text, no "does not fit" and no spacing (`void`, `fill`, `space`) warnings.
 2. Render with `render.py` and look at every slide: no overflow past boxes, no text over icons, titles at the same position, red used sparingly.
 3. Numbers have sources, and units stay on the same line as their numbers.
 4. Agenda column headers match the divider titles exactly.

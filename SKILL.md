@@ -4,7 +4,7 @@ description: 华为PPT生成器 (Huawei PPT Builder). Build and check editable H
 metadata:
   display_name: Huawei PPT Builder
   display_name_zh: 华为PPT生成器
-  version: "1.1.2"
+  version: "1.2.0"
 ---
 
 # 华为PPT生成器 (Huawei PPT Builder)
@@ -42,7 +42,7 @@ For comparable records use **Deck.review** or the JSON review pattern in [the En
 | `scripts/inspect_pattern.py` | List patterns, or one pattern's named slots |
 | `scripts/render.py` | Render to JPG plus a contact sheet (needs LibreOffice and poppler) |
 | `scripts/review.py` | `Deck.review(...)`: measured, editable evidence tables that continue on extra pages with the header repeated |
-| `scripts/audit.py` | Saved-file audit: text fit in shapes and table cells, bounds, footer zone, overlaps, wording, plus the unslop check (`--strict`, `--json`) |
+| `scripts/audit.py` | Saved-file audit: text fit in shapes and table cells, bounds, footer zone, overlaps, spacing (voids in cards, early-ending slides, empty bands), wording, plus the unslop check (`--strict`, `--json`) |
 | `scripts/powerpoint_qa.py` | Optional: render and check text bounds in desktop PowerPoint (Windows + pywin32), read-only |
 | `scripts/unslop_check.py` | Checker: hype (EN + 中文), punctuation, emoji, placeholder data, unsourced claims, red overuse, off-scale type, empty containers |
 | `scripts/test_review.py` | Tests for the review tables (`python scripts/test_review.py`) |
@@ -61,7 +61,7 @@ Requirements: Python 3.9+, `pip install python-pptx lxml pillow`. LibreOffice + 
 4. **Plan the story.** Deck: cover → agenda → for each part a divider and content slides → closing. One message per slide. Titles are claims with no final period, at most 2 lines: `Topic: What It Means` in English, `专项名：结论` in Chinese (use `prefix=` for the red bold lead-in).
 5. **Start with the dense review workflow above**, then choose a recipe for each slide from the mapping table in the content guide. Plan dense slides region by region before building.
 6. **Build** with `python scripts/build.py spec.json out.pptx` or in Python (below). Keep text compact: 10.5 pt body, 9 pt small; don't inflate fonts to fill space.
-7. **Fix every warning** from `d.check()` / `build.py`: overflow, overlaps, titles over 2 lines, shapes outside the safe area, leftover sample text, mostly empty containers.
+7. **Fix every warning** from `d.check()` / `build.py`: overflow, overlaps, titles over 2 lines, shapes outside the safe area, leftover sample text, and spacing (see **Spacing** below).
 8. **Unslop.** `python scripts/audit.py out.pptx --strict` (build.py runs it). Fix errors and warnings; read the notes. Template test: if another company's name would fit the slide, rewrite it.
 9. **Visual QA:** Prefer `python scripts/powerpoint_qa.py out.pptx preview` on Windows with PowerPoint and pywin32. Otherwise use `python scripts/render.py out.pptx` and look at every slide. Fix and render again.
 
@@ -110,7 +110,7 @@ d.save("out.pptx")
 
 **General:** `cards`, `kpis`, `process`, `timeline`, `compare`, `features`, `layers`, `table` (next block starts at `s.last_bottom`), `chart` (native, editable), `key_message`, `source`, `section_tabs`.
 
-**Building blocks:** `panel`, `titled_box`, `flow`, `capability`, `tiles`, `platform`, `banner`, `highlights`, `tag`, `card`, `band`, `pill`, `icon`, `heading`, `stat`, `bullets` (also `numbered=True`), `fit_text`, `text`, `line`, `arrow`, `image`.
+**Building blocks:** `panel`, `panel_end`, `titled_box`, `flow`, `capability`, `tiles`, `platform`, `banner`, `highlights`, `tag`, `card`, `band`, `pill`, `icon`, `heading`, `stat`, `bullets` (also `numbered=True`), `fit_text`, `text`, `line`, `arrow`, `image`.
 
 Grid helpers: `columns(n, x, w)`, `rows(n, y, h)`. The content area runs from x 0.80 to 12.53 and from y 1.45 to 6.70.
 
@@ -146,8 +146,20 @@ When asked to unslop, de-AI or polish a deck, follow `references/unslop.md`: run
 - Latin text is **Arial** by default (when installed). `Deck(font="Huawei Sans")` or `HW_FONT="Huawei Sans"` switches it, if that font is installed on every presenting PC. Chinese uses **微软雅黑**.
 - Icons: Huawei icons with an `hw:` prefix by id or name (`"hw:i034"`, `"hw:ascend-910c-chip"`, `"hw:flag-china"`; browse `assets/library/icons/catalog-1.jpg`, `catalog-2.jpg`), or Lucide line icons and flags by name (`"cloud"`, `"shield-check-red"`, `"flag-malaysia"`; `assets/icons/catalog-icons.jpg`, `catalog-flags.jpg`). Pass them to `icon()` or as `"icon"` in a recipe item.
 
+## Spacing: compact, no voids
+
+A slide reads as finished when its blocks hug their content and the body runs down to the footer. The recipes size every card and panel to its content, and `d.check()` and `audit.py` report three spacing problems:
+
+| Warning | Means | Fix it by |
+|---|---|---|
+| `void` | A card or panel has a large empty stretch inside it: text at the top, tiles at the bottom, nothing between; rows drifting apart; a tall box with little in it | Give the card substance (2-3 bullets on what it does, a KPI, a tile row), move material into it from a duplicate block, or let it shrink. For a side `panel()` with `features()` in it, end it under the content: `s.panel_end(s.features(...))` |
+| `fill` | The body stops well above the footer, so the bottom of the slide is empty | Add a block that carries the message: a `key_message(...)` at `y = last_bottom + 0.3`, a comparison, a gate or criteria row, more detail per step. Or merge the slide with a neighbour |
+| `space` | An empty band between two blocks, often a block pinned at a fixed `y` | Place each block at the bottom y the previous recipe returned (+0.25 to 0.35 in), not at a fixed position |
+
+Never fix spacing by stretching boxes, enlarging fonts beyond the scale, or adding decoration. Cover, divider, agenda and closing pages are open by design and are not checked. Thresholds are in `SPACE` in `scripts/hwppt.py`.
+
 ## Options and limits
 
 - Charts inside patterns keep their sample data; put real data in `chart()` on `blank`.
-- Recipes warn rather than squeeze. If you see "does not fit" or "mostly empty", change the content or the recipe, not the font size.
+- Recipes warn rather than squeeze or stretch. If you see "does not fit" or a spacing warning, change the content or the recipe, not the font size.
 - Customer and partner logos go in only with permission.

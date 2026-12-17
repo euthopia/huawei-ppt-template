@@ -61,13 +61,15 @@ y = s.cards([
      "bullets": ["New rules on data residency", "Fraud is now real-time", "Audits need full lineage"]},
 ], y=1.55)
 s.heading(L, y + 0.18, W, "What the new platform must deliver", align="l")
-s.features(L, y + 0.6, W, [
+y = s.features(L, y + 0.6, W, [
     {"icon": "layers", "title": "One stack", "body": "Core, data and AI on one governed platform"},
     {"icon": "zap", "title": "Real time", "body": "Events instead of overnight batch"},
     {"icon": "lock-keyhole", "title": "Secure by design", "body": "Data stays in-country, encrypted end to end"},
     {"icon": "gauge", "title": "Cost visibility", "body": "Spend tracked by product and team"},
+    {"icon": "plug", "title": "Open by default", "body": "Standard APIs for partners and fintechs"},
+    {"icon": "user-check", "title": "Human oversight", "body": "Credit and payment decisions keep a human approver"},
 ], cols=2)
-s.key_message("Fix cost, speed and risk with one platform, not three projects", w=7.6, y=6.22)
+s.key_message("Fix cost, speed and risk with one platform, not three projects", w=7.6, y=y + 0.35)
 s.source(NOTE)
 
 # 6 Divider
@@ -83,10 +85,10 @@ s.solution_overview(
     banner="One platform from customer channel to ledger",
     flow=["Connect", "Govern", "Analyze", "Act"],
     capabilities=[
-        {"title": "Core modernization", "subtitle": "Cloud-native ledger", "tiles": ["Accounts", "Payments", "Lending", "Cards"]},
-        {"title": "Data platform", "subtitle": "One governed lake", "tiles": ["Streaming", "Catalog", "Lineage"]},
-        {"title": "AI services", "subtitle": "Models and agents", "tiles": ["Model hub", "Agents", "Guardrails", "Evaluation"]},
-        {"title": "Security", "subtitle": "Zero Trust", "tiles": ["Key management", "Residency", "Audit"]}],
+        {"title": "Core modernization", "subtitle": "Cloud-native ledger", "bullets": ["Real-time postings", "Products launched as configuration"], "tiles": ["Accounts", "Payments", "Lending", "Cards"]},
+        {"title": "Data platform", "subtitle": "One governed lake", "bullets": ["Streams from every channel", "One catalog with lineage"], "tiles": ["Streaming", "Catalog", "Lineage"]},
+        {"title": "AI services", "subtitle": "Models and agents", "bullets": ["Models served next to the data", "Agents under one policy"], "tiles": ["Model hub", "Agents", "Guardrails", "Evaluation"]},
+        {"title": "Security", "subtitle": "Zero Trust", "bullets": ["Bank-held keys", "Every access logged"], "tiles": ["Keys", "Residency", "Audit", "Access"]}],
     base="Aster Cloud infrastructure: 3 in-country availability zones",
     highlights=[
         {"heading": "Real time", "sub": "Event-driven core", "tag": "New",
@@ -111,12 +113,13 @@ s.hub_spoke("Agent layer", [
     {"title": "IT", "body": "Writes tests and reviews changes", "icon": "code"},
 ], x=L, y=1.5, w=7.7, h=4.95, label_w=1.75, center_sub="Governed by one policy")
 s.panel(L + 7.95, 1.55, W - 7.95, 5.05, "How the agents are governed")
-s.features(L + 8.15, 2.2, W - 8.35, [
+s.panel_end(s.features(L + 8.15, 2.2, W - 8.35, [
     {"title": "Policies", "body": "One rule set decides what each agent may read and do"},
     {"title": "Human in the loop", "body": "Credit, payments and customer letters need approval"},
     {"title": "Evaluation", "body": "Each agent is tested on bank data before release"},
     {"title": "Audit trail", "body": "Every prompt, tool call and answer is kept for 7 years"},
-], h=4.25)
+    {"title": "Cost control", "body": "Each agent has a budget and a usage report per team"},
+], h=4.25))
 s.source(NOTE)
 
 # 9 Process + compare
@@ -129,11 +132,13 @@ y = s.process([
     {"title": "Switch", "desc": "Move customers in small batches"},
     {"title": "Retire", "desc": "Turn off the old module once stable"},
 ], y=1.55)
-s.compare(
-    ["Big-bang cut-over on one weekend", "Months of frozen change", "Rollback is all or nothing", "Risk sits with one go-live date"],
-    ["One product line at a time", "Old and new run side by side", "Rollback per customer batch", "Risk spread across small steps"],
+y = s.compare(
+    ["Big-bang cut-over on one weekend", "Months of frozen change", "Rollback is all or nothing", "Risk sits with one go-live date",
+     "Value arrives only at the end", "Teams learn the new stack too late"],
+    ["One product line at a time", "Old and new run side by side", "Rollback per customer batch", "Risk spread across small steps",
+     "Each wave pays back before the next", "Teams learn on the first product line"],
     labels=("Big-bang replacement", "Wave-by-wave migration"), y=y + 0.25)
-s.key_message("Customers keep banking normally during every wave", w=6.8, y=6.15)
+s.key_message("Customers keep banking normally during every wave", w=6.8, y=y + 0.3)
 s.source(NOTE)
 
 # 10 Layers
@@ -146,11 +151,13 @@ s.layers(L, 1.55, 7.4, 4.95, [
     {"name": "Operations", "items": ["24/7 monitoring", "Audit logs", "Incident response"]},
 ], label_w=1.45)
 s.panel(L + 7.65, 1.55, W - 7.65, 4.95, "What this means for the bank")
-s.features(L + 7.85, 2.2, W - 8.05, [
+s.panel_end(s.features(L + 7.85, 2.2, W - 8.05, [
     {"icon": "lock", "title": "Keep control of keys", "body": "The bank holds the encryption keys; the provider cannot read data"},
     {"icon": "map-pin", "title": "Meet residency rules", "body": "Customer data never leaves the country"},
     {"icon": "file-text", "title": "Pass audits faster", "body": "Lineage and logs ready for the regulator"},
-], h=4.15)
+    {"icon": "shield-alert", "title": "Contain incidents", "body": "Each layer can be isolated without stopping the others"},
+    {"icon": "eye", "title": "See every access", "body": "One dashboard shows who touched which data, and when"},
+], h=4.15))
 s.source(NOTE)
 
 # 11 Map
@@ -177,11 +184,16 @@ y = s.timeline([
     {"date": "Q4 2027", "title": "Wave 2: Payments", "desc": "Instant payments and open banking APIs"},
     {"date": "Q2 2028", "title": "Wave 3: Lending", "desc": "Loan decisions in minutes with human approval"},
     {"date": "Q3 2028", "title": "Wave 4: Deposits", "desc": "Old core retired; one platform for all products"},
-], y=2.55)
+], y=2.1)
 yk = s.kpis([{"value": "18", "label": "months to retire the old core"},
              {"value": "35%", "label": "lower run cost (target)"},
              {"value": "10x", "label": "more releases per year"}], y=y + 0.4)
-s.key_message("Each wave pays for part of the next", w=6.0, y=yk + 0.45)
+yk = s.features(L, yk + 0.35, W, [
+    {"icon": "target", "title": "Business gate", "body": "Agreed KPIs met for the products already moved"},
+    {"icon": "shield-check", "title": "Risk gate", "body": "No open high-severity findings from audit or security"},
+    {"icon": "users", "title": "People gate", "body": "Bank teams run the moved services without the vendor"},
+], cols=3, title_size=13)
+s.key_message("Each wave pays for part of the next", w=6.0, y=yk + 0.3)
 s.source(NOTE)
 
 # 13 Chart + side stats
@@ -204,13 +216,14 @@ s.source(NOTE)
 # 14 Strategy house
 s = d.blank("The Target State: One Platform, Three Pillars, One Foundation")
 s.section_tabs(TABS, 2)
-s.strategy_house("An AI-ready bank that changes weekly, not yearly", [
-    {"title": "Real-time core", "bullets": ["Event-driven ledger", "Open APIs", "Weekly releases"], "icon": "server"},
-    {"title": "Governed data", "bullets": ["One catalog", "Full lineage", "Quality checks"], "icon": "database"},
-    {"title": "Trusted AI", "bullets": ["Agents in every line", "Human approval", "Explainable models"], "icon": "brain-circuit"},
+y = s.strategy_house("An AI-ready bank that changes weekly, not yearly", [
+    {"title": "Real-time core", "bullets": ["Event-driven ledger", "Open APIs", "Weekly releases", "Products as configuration", "No overnight batch"], "icon": "server"},
+    {"title": "Governed data", "bullets": ["One catalog", "Full lineage", "Quality checks", "Streams from every channel", "Data stays in country"], "icon": "database"},
+    {"title": "Trusted AI", "bullets": ["Agents in every line", "Human approval", "Explainable models", "Tested before release", "One policy for all agents"], "icon": "brain-circuit"},
 ], [{"title": "Security", "items": ["Zero Trust", "Bank-held keys", "In-country data"]},
     {"title": "Operations", "items": ["24/7 monitoring", "FinOps", "Audit logs"]}],
     roof_sub="Built with the bank's teams, not for them")
+s.key_message("Three pillars on one foundation: build once, reuse in every product line", w=8.0, y=y + 0.3)
 s.source(NOTE)
 
 # 15 Next steps
@@ -224,11 +237,12 @@ y = s.cards([
     {"icon": "rocket", "heading": "3. Start Wave 1",
      "bullets": ["Landing zone in 6 weeks", "Cards pilot with 5% of customers", "Review at day 90"]},
 ], y=1.55)
-s.highlights(L, y + 0.3, W, 6.05 - (y + 0.3), [
-    {"heading": "This month", "body": "Sponsor named and squad formed"},
-    {"heading": "Next 60 days", "body": "Landing zone live; baseline signed off"},
-    {"heading": "By end of Q2", "body": "Wave 1 results and a [[go decision for Wave 2]]"},
+y = s.highlights(L, y + 0.3, W, 6.05 - (y + 0.3), [
+    {"heading": "This month", "body": ["Sponsor named and squad formed", "Design workshop held", "Scope of Wave 1 agreed"]},
+    {"heading": "Next 60 days", "body": ["Landing zone live", "Baseline signed off", "Cards pilot group chosen"]},
+    {"heading": "By end of Q2", "body": ["Wave 1 results reviewed", "A [[go decision for Wave 2]]", "Wave 2 squad staffed"]},
 ], cols=3, title="Proposed timeline")
+s.key_message("Decision today: name the sponsor and book the design workshop", w=7.6, y=y + 0.3)
 s.source(NOTE)
 
 # 16 Closing

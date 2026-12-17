@@ -12,7 +12,7 @@
 - **Dense review tables.** `d.review(...)` turns rows of evidence into native, editable tables with a summary line and a decision band. Row heights are measured, and long tables continue on extra pages with the header repeated.
 - **60 patterns and 20+ auto-layout recipes.** Solution overview, rows × columns matrix, hub and spoke, semicircle, strategy house, staircase, world map, timeline, process, KPIs, cards, tables and native charts. Every text block is measured, so nothing overflows or collides.
 - **English and Chinese.** 微软雅黑 for Chinese, labels that never split a Chinese word, no lone characters (孤字), red bold title lead-ins (`专项名：结论`), full-width punctuation.
-- **Quality checks.** A saved-file audit (text fit in shapes and table cells, overlaps, footer zone, bounds, wording) and an **unslop** check against AI-looking design and copy: hype words, emoji, placeholder numbers, unsourced claims, too much red, off-scale type.
+- **Quality checks.** A saved-file audit (text fit in shapes and table cells, overlaps, footer zone, bounds, wording, and **spacing**: empty stretches inside cards and panels, slides that stop well above the footer, empty bands between blocks) and an **unslop** check against AI-looking design and copy: hype words, emoji, placeholder numbers, unsourced claims, too much red, off-scale type.
 - **Icons.** 171 Huawei icons (industries, products, chips, flags; use the `hw:` prefix) plus 172 line icons and 75 round flags.
 - **Any agent.** One folder with `SKILL.md`, Python scripts and assets. It works in Claude Code, the Claude apps, Codex, CodeArts Agent, Cursor, Copilot, Gemini CLI and others.
 
@@ -94,7 +94,7 @@ More examples are in [`examples/`](examples). Other useful files:
 | Command | Does |
 |---|---|
 | `python scripts/render.py deck.pptx` | Slide images and a contact sheet for review |
-| `python scripts/audit.py deck.pptx --strict` | Saved-file audit: text fit, overlaps, footer zone, wording and design |
+| `python scripts/audit.py deck.pptx --strict` | Saved-file audit: text fit, overlaps, footer zone, spacing, wording and design |
 | `python scripts/build.py examples/review.json review.pptx` | Build a review table deck from JSON |
 | `python scripts/powerpoint_qa.py deck.pptx preview` | Windows only: render and check text in desktop PowerPoint |
 | `python scripts/inspect_pattern.py [id]` | List patterns, or the slots of one pattern |

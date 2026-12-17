@@ -12,7 +12,7 @@
 - **高密度评审表**：`d.review(...)` 把逐条证据生成原生可编辑的表格，带结论行和决策栏。行高按内容测量，内容较多时自动续页并重复表头。
 - **60 个版式和 20 多个自动排版方法**：方案总览、行列矩阵、中心辐射、半圆、战略屋、阶梯、世界地图、时间线、流程、指标、卡片、表格和原生图表。每段文字都会测量尺寸，不会溢出或重叠。
 - **中英文都排得好**：中文用微软雅黑，标签不会把一个词拆到两行，避免孤字，标题可用红色加粗前缀（`专项名：结论`），全角标点。
-- **质量检查**：对保存后的文件做审查（文本框和表格单元格是否放得下、重叠、页脚区、越界、措辞），以及 **unslop** 检查，找出“AI 味”的设计和文案：空洞的夸张词、表情符号、占位数字、无来源的数据、红色过多、字号不统一。
+- **质量检查**：对保存后的文件做审查（文本框和表格单元格是否放得下、重叠、页脚区、越界、措辞，以及**留白检查**：卡片或面板内部的大块空白、页面内容在页脚之上过早结束、内容块之间的空白带），以及 **unslop** 检查，找出“AI 味”的设计和文案：空洞的夸张词、表情符号、占位数字、无来源的数据、红色过多、字号不统一。
 - **图标**：171 个华为图标（行业、产品、芯片、国旗，使用 `hw:` 前缀），另有 172 个线性图标和 75 个圆形国旗。
 - **适用于各种 Agent**：一个文件夹，包含 `SKILL.md`、Python 脚本和素材，可用于 Claude Code、Claude 应用、Codex、CodeArts Agent、Cursor、Copilot、Gemini CLI 等。
 
@@ -93,7 +93,7 @@ d.save("deck.pptx")
 | 命令 | 作用 |
 |---|---|
 | `python scripts/render.py deck.pptx` | 生成逐页预览图和总览图 |
-| `python scripts/audit.py deck.pptx --strict` | 审查保存后的文件：文字是否放得下、重叠、页脚区、措辞和设计 |
+| `python scripts/audit.py deck.pptx --strict` | 审查保存后的文件：文字是否放得下、重叠、页脚区、留白、措辞和设计 |
 | `python scripts/build.py examples/review.json review.pptx` | 用 JSON 生成评审表 |
 | `python scripts/powerpoint_qa.py deck.pptx preview` | 仅 Windows：在 PowerPoint 中渲染并检查文字 |
 | `python scripts/inspect_pattern.py [id]` | 列出版式，或查看某个版式的文字位 |

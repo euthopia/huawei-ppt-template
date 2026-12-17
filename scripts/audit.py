@@ -3,7 +3,7 @@ import argparse, json, re
 from itertools import combinations
 from pptx import Presentation
 from pptx.enum.shapes import MSO_SHAPE_TYPE as ST
-from hwppt import text_width_in, wrap_lines
+from hwppt import text_width_in, wrap_lines, spacing_findings, AGENDA_TITLES
 from unslop_check import check, report
 
 U=914400
@@ -96,15 +96,11 @@ def audit(path):
         # cover, section dividers and the closing page are open by design: no empty-band check
         texts=[o for o,_ in items if o.has_text_frame]
         structural=len(texts)<=3 and not any(o.has_table or o.has_chart for o,_ in items)
-        if len(body)>=2 and not structural:
-            end=.15*H
-            gap=0
-            for y,b in sorted(body):
-                gap=max(gap,y-end)
-                end=max(end,b)
-            gap=max(gap,.9*H-end)
-            if gap>.245*H:
-                flag('space',f'{gap:.2f} in empty horizontal band. Consolidate related material or tighten the composition','note')
+        heads={o.text_frame.text.strip().lower() for o,bx in items if o.has_text_frame and bx[1]<.18*H}
+        structural=structural or bool(heads & set(AGENDA_TITLES))   # agenda pages are open by design
+        if not any(o.shape_type==ST.PICTURE and (bx[2]-bx[0])*(bx[3]-bx[1])>.35*W*H for o,bx in items):
+            for level,kind,msg in spacing_findings(slide.shapes,W,H,structural=structural):
+                flag(kind,msg,level)
         for (a,A),(b,B) in combinations(items,2):
             if min(A[1],B[1])>.91*H and a.has_text_frame and b.has_text_frame:
                 if any(sh.text.strip().isdigit() for sh in (a,b)) and any(sh.text.strip().lower() in ('confidential','huawei confidential','华为保密') for sh in (a,b)):

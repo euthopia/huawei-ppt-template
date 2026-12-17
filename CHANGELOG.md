@@ -8,6 +8,24 @@ Versions follow [semantic versioning](https://semver.org): **MAJOR.MINOR.PATCH**
 
 The installed version is in the `VERSION` file inside the skill folder.
 
+## 1.2.0 - 2026-12-17
+
+Spacing awareness: slides come out compact, and the checks catch the voids they used to miss.
+
+- New spacing checker, shared by `d.check()` and `scripts/audit.py`:
+  - `void`: a card or panel with a large empty stretch inside it (text at the top, tiles at the bottom and nothing between; rows drifting apart; a tall box with little in it).
+  - `fill`: the body stops well above the footer, leaving the bottom of the slide empty.
+  - `space`: an empty horizontal band between two blocks.
+  Text is measured where it actually sits (anchor, wrapping, the type-scale size it is saved at), so the build check and the saved-file audit agree. Cover, divider, agenda and closing pages are skipped, and so are staircase bars. Thresholds are in `SPACE` in `scripts/hwppt.py`.
+- Recipes hug their content instead of stretching to fill:
+  - `solution_overview`: capability columns are as tall as their content; the left and right halves end on one line, with extra height going into the gaps between blocks first; tile blocks are balanced to the same height in every column.
+  - `highlights`: rows stay close; the panel ends under its last row (`fit=True` by default) and returns its bottom.
+  - `strategy_house`: pillars are as tall as their content, with the foundation right under them.
+  - `features`: rows loosen by at most a little instead of spreading over the whole height.
+- New `s.panel_end(bottom)`: ends the last `panel()` under its content, for example `s.panel_end(s.features(...))`.
+- SKILL.md has a Spacing section: what each warning means and how to fix it without stretching boxes or inflating fonts.
+- Both example decks updated so they pass the new checks.
+
 ## 1.1.2 - 2026-12-17
 
 - The Chinese name is now **华为PPT生成器** (it was 华为风格PPT生成器).

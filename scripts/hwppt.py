@@ -1389,6 +1389,7 @@ def _banner(self, x, y, w, value, size=None):
 def _panel(self, x, y, w, h, title=None, title_color=RED, style="soft"):
     """Large soft container (gray gradient frame). Returns the y where content can start."""
     sh = self._sp(MSO_SHAPE.RECTANGLE, x, y, w, h)
+    self._last_panel = sh
     if style == "soft":
         sh.fill.solid(); sh.fill.fore_color.rgb = RGBColor.from_string("F8F8F8")
     else:
@@ -1402,12 +1403,20 @@ def _panel(self, x, y, w, h, title=None, title_color=RED, style="soft"):
     return y + 0.1
 
 
-def _highlights(self, x, y, w, h, items, cols=2, title=None):
-    """'Key competitiveness' grid: items [{heading, sub, body, tag}] in a soft panel.
-    Body accepts [[red]] markup. Rows are sized to content; spare space is spread evenly."""
-    cy = _panel(self, x, y, w, h, title)
-    n = len(items)
-    rws = (n + cols - 1) // cols
+def _panel_end(self, bottom, pad=0.18):
+    """End the panel drawn last on this slide just under `bottom` (the y a recipe returned),
+    so a side panel hugs its content instead of leaving a void at its foot. Returns the new bottom."""
+    sh = getattr(self, "_last_panel", None)
+    if sh is None:
+        _warn(self, "panel_end() called before panel()")
+        return bottom
+    new_h = Inches(bottom + pad) - sh.top
+    if new_h < sh.height:
+        sh.height = new_h
+    return (sh.top + sh.height) / 914400
+
+
+def _highlights_plan(w, items, cols):
     pad = 0.18
     cw = (w - 2 * pad - 0.25 * (cols - 1)) / cols
     hs = STYLE["heading"] + 0.5
@@ -1421,14 +1430,35 @@ def _highlights(self, x, y, w, h, items, cols=2, title=None):
         body = it.get("body")
         bh = (_h(body, cw - 0.16, STYLE["body"], gap_pt=3) if isinstance(body, list) else _h(body, cw, STYLE["body"])) if body else 0
         plan.append((tag_w, hw, hh, sh_, bh))
+    rws = (len(items) + cols - 1) // cols
     head_h = [max(p[2] + p[3] for p in plan[r * cols:(r + 1) * cols]) for r in range(rws)]  # shared rule line per row
     row_need = [head_h[r] + 0.2 + max(p[4] for p in plan[r * cols:(r + 1) * cols]) for r in range(rws)]
+    return pad, cw, hs, ss, plan, rws, head_h, row_need
+
+
+def _highlights_need(w, items, cols=2, title=None):
+    """Height (in) a highlights panel needs: title, rows with a short gap, padding."""
+    *_, rws, head_h, row_need = _highlights_plan(w, items, cols)
+    head = (0.12 + STYLE["title"] / 72 * 1.35) if title else 0.1
+    return head + 0.12 + sum(row_need) + 0.28 * (rws - 1) + 0.18
+
+
+def _highlights(self, x, y, w, h, items, cols=2, title=None, fit=True):
+    """'Key competitiveness' grid: items [{heading, sub, body, tag}] in a soft panel.
+    Body accepts [[red]] markup. Rows sit close together; with fit=True (default) the panel ends
+    under its last row instead of stretching to h. Returns the panel's bottom y."""
+    pad, cw, hs, ss, plan, rws, head_h, row_need = _highlights_plan(w, items, cols)
+    n = len(items)
+    need = _highlights_need(w, items, cols, title)
+    if fit and need < h:
+        h = need
+    cy = _panel(self, x, y, w, h, title)
     avail = y + h - 0.12 - cy
     if sum(row_need) > avail + 0.02:
         _warn(self, f"highlights need {sum(row_need):.2f}in but the panel has {avail:.2f}in; shorten the text")
     free = max(0.0, avail - sum(row_need))
-    spare = min(0.9, free / rws) if rws > 1 else 0.0          # rows spread apart: no dead band at the bottom
-    ry = cy + 0.06 + min(0.25, (free - spare * (rws - 1)) / 2)  # first row stays close to the panel title
+    spare = min(0.6, free / rws) if rws > 1 else 0.0   # rows may loosen a little, never drift apart
+    ry = cy + 0.06 + min(0.5, max(0.0, (free - spare * (rws - 1)) / 2))  # shared above and below, top capped
     for r in range(rws):
         for c in range(cols):
             i = r * cols + c
@@ -1472,40 +1502,75 @@ def _solution_overview(self, scenarios=None, banner=None, flow=None, capabilitie
         highlights_title = "核心竞争力" if has_cjk(sample) else "Key competitiveness"
     x0 = GRID["left"]; top = GRID["top"] - 0.05; bottom = GRID["bottom"]
     lw = left_w if highlights else GRID["width"]
-    y = top
+    # 1) measure every block, so the two halves can be balanced before anything is drawn
     if scenarios:
         sc = columns(len(scenarios), x=x0, w=lw, gap=0.25)
-        need = max(_h([_plain(_keyword_lead(l)) for l in s_.get("lines", [])], cw - 0.24, STYLE["body"])
-                   for (_, cw), s_ in zip(sc, scenarios))
-        bh = need + 0.32
-        for (cx, cw), s_ in zip(sc, scenarios):
-            _titled_box(self, cx, y + 0.12, cw, bh, s_["title"], s_.get("lines"), align=s_.get("align", "auto"))
-        y += 0.12 + bh + 0.12
-    if banner:
-        y = _banner(self, x0, y, lw, banner) + 0.04
-    py = y
-    inner_top = _panel(self, x0, py, lw, bottom - py - (0.5 if base else 0)) + 0.02
-    cy = inner_top
-    ix, iw = x0 + 0.15, lw - 0.3
-    if flow:
-        cy = _flow(self, flow, ix, cy, iw) + 0.12
+        bh = max(_h([_plain(_keyword_lead(l)) for l in s_.get("lines", [])], cw - 0.24, STYLE["body"])
+                 for (_, cw), s_ in zip(sc, scenarios)) + 0.32
+    scen_h = (0.12 + bh + 0.12) if scenarios else 0
+    ban_h = (STYLE["title"] / 72 * 1.3 + 0.04) if banner else 0
+    base_h = 0.5 if base else 0
+    flow_h = (0.42 + 0.12) if flow else 0
+    ch = 0.0
     if capabilities:
-        cols = columns(len(capabilities), x=ix, w=iw, gap=0.12)
-        ch = bottom - (0.5 if base else 0) - 0.12 - cy
+        cols = columns(len(capabilities), x=x0 + 0.15, w=lw - 0.3, gap=0.12)
+        # the same tile-block height in every column (measured, since long labels wrap to their own
+        # row), so no column is left with a gap above its tiles
+        tiw = cols[0][1] - 2 * STYLE["pad"]
+        tile_h = lambda c, tc: tiles_layout(tiw, c["tiles"], tc)[-1] if c.get("tiles") else 0
+        tallest = max(tile_h(c, c.get("tile_cols", 2)) for c in capabilities)
+        balanced = []
+        for c in capabilities:
+            if c.get("tiles") and tile_h(c, c.get("tile_cols", 2)) < tallest - 0.05:
+                best = min(range(1, c.get("tile_cols", 2) + 1), key=lambda tc: abs(tallest - tile_h(c, tc)))
+                if tile_h(c, best) <= tallest + 0.02:
+                    c = dict(c, tile_cols=best)
+            balanced.append(c)
+        capabilities = balanced
         need = max(_capability_need(cw, cap["title"], cap.get("subtitle"), cap.get("tiles"), cap.get("tile_cols", 2),
                                     cap.get("note"), cap.get("bullets")) for (cx, cw), cap in zip(cols, capabilities))
-        if need > ch + 0.02:
-            _warn(self, f"capability columns need {need:.2f}in but have {ch:.2f}in; shorten bullets or drop a tile row")
+        room = bottom - top - scen_h - ban_h - 0.12 - flow_h - 0.12 - base_h
+        if need > room + 0.02:
+            _warn(self, f"capability columns need {need:.2f}in but have {room:.2f}in; shorten bullets or drop a tile row")
+        ch = min(room, need + 0.1)                         # columns hug their content: no void inside the cards
+    left_end = top + scen_h + ban_h + 0.12 + flow_h + ch + 0.12 + base_h
+    hx = x0 + lw + 0.25
+    hw_ = GRID["left"] + GRID["width"] - hx
+    hcols = 2 if highlights and len(highlights) > 2 else 1
+    right_end = (top + 0.12 + _highlights_need(hw_, highlights, hcols, highlights_title)) if highlights else 0
+    end = min(bottom, max(left_end, right_end))
+    # 2) when the right half is taller, the left half takes the difference in its gaps first and
+    #    only the rest in the cards, so no card opens a void between its text and its tiles
+    extra = end - left_end
+    slots = [k for k, on in (("scen", scenarios), ("ban", banner), ("flow", flow), ("base", base)) if on]
+    g = min(0.25, extra / len(slots)) if slots and extra > 0 else 0.0
+    gap = {k: g for k in slots}
+    ch += extra - g * len(slots)
+    # 3) draw
+    y = top
+    if scenarios:
+        for (cx, cw), s_ in zip(sc, scenarios):
+            _titled_box(self, cx, y + 0.12, cw, bh, s_["title"], s_.get("lines"), align=s_.get("align", "auto"))
+        y += scen_h + gap.get("scen", 0)
+    if banner:
+        y = _banner(self, x0, y, lw, banner) + 0.04 + gap.get("ban", 0)
+    py = y
+    panel_bottom = py + 0.12 + flow_h + gap.get("flow", 0) + ch + 0.12
+    _panel(self, x0, py, lw, panel_bottom - py)
+    cy = py + 0.12
+    ix, iw = x0 + 0.15, lw - 0.3
+    if flow:
+        cy = _flow(self, flow, ix, cy, iw) + 0.12 + gap.get("flow", 0)
+    if capabilities:
         for (cx, cw), cap in zip(cols, capabilities):
             _capability(self, cx, cy, cw, ch, cap["title"], cap.get("subtitle"), cap.get("tiles"),
                         cap.get("tile_cols", 2), cap.get("note"), cap.get("bullets"))
     if base:
-        _platform(self, x0, bottom - 0.44, lw, base)
+        _platform(self, x0, panel_bottom + 0.06 + gap.get("base", 0), lw, base)
     if highlights:
-        hx = x0 + lw + 0.25
-        _highlights(self, hx, top + 0.12, GRID["left"] + GRID["width"] - hx, bottom - top - 0.12, highlights,
-                    cols=2 if len(highlights) > 2 else 1, title=highlights_title)
-    return bottom
+        _highlights(self, hx, top + 0.12, hw_, end - top - 0.12, highlights, cols=hcols,
+                    title=highlights_title, fit=False)
+    return end
 
 
 # ---- compact versions of the general recipes --------------------------------
@@ -1637,8 +1702,8 @@ def _features(self, x, y, w, items, h=None, icon_size=0.42, title_size=None, bod
         heights.append(max(hh, icon_size) + gap)
     rws = (len(items) + cols - 1) // cols
     row_h = [max(heights[r * cols:(r + 1) * cols]) for r in range(rws)]
-    if h:  # spread rows to fill h
-        extra = max(0, (h - sum(row_h)) / rws)
+    if h:  # loosen rows a little to use h, but never stretch them apart (a void reads as unfinished)
+        extra = min(SPACE["row_extra"], max(0, (h - sum(row_h)) / rws))
         row_h = [rh + extra for rh in row_h]
     cy = y
     for r in range(rws):
@@ -1868,7 +1933,7 @@ def _matrix(self, columns_, rows_, base=None, x=None, y=None, w=None, h=None, la
 _RECIPES = (("fit_text", _rec_text), ("matrix", _matrix), ("cards", _cards), ("kpis", _kpis), ("process", _process),
             ("features", _features), ("layers", _layers), ("timeline", _timeline), ("compare", _compare),
             ("titled_box", _titled_box), ("tag", _tag), ("flow", _flow), ("tiles", _tiles),
-            ("capability", _capability), ("platform", _platform), ("banner", _banner), ("panel", _panel),
+            ("capability", _capability), ("platform", _platform), ("banner", _banner), ("panel", _panel), ("panel_end", _panel_end),
             ("highlights", _highlights), ("solution_overview", _solution_overview))
 for _n, _f in _RECIPES:
     setattr(HSlide, _n, _f)
@@ -1899,6 +1964,234 @@ def _first_pt(sh, default=12):
         if r.get("sz"):
             return int(r.get("sz")) / 100
     return default
+
+
+# ---- spacing analysis (shared by Deck.check and scripts/audit.py) -----------
+# Thresholds in inches. A card may breathe, but an empty stretch inside it that is both
+# large in absolute terms and a big share of its height reads as unfinished.
+SPACE = dict(
+    card_gap=0.50,     # an empty stretch inside a card at least this tall ...
+    card_ratio=0.33,   # ... and at least a third of the card's height
+    any_gap=0.90,      # an empty stretch this tall is too much inside any panel
+    edge_ratio=0.32,   # empty space under (or above) the last item in a card
+    fill_gap=0.75,     # the body should run to within this distance of the footer zone
+    fill_ratio=0.14,   # ... or this share of the body height, whichever is larger
+    band_gap=0.90,     # an empty horizontal band between blocks of the body
+    row_extra=0.22,    # most extra space a recipe may add between rows to use its height
+)
+_FRAME_GEOMS = {"rect", "roundRect", "snipRoundRect", "round2SameRect", "snip1Rect", "snip2SameRect",
+                "round1Rect", "flowChartAlternateProcess", "flowChartProcess", "plaque"}
+
+
+def _flat(shapes, tf=(0.0, 0.0, 1.0, 1.0)):
+    """(shape, box) for every non-group shape, in slide inches, through nested groups."""
+    ox, oy, sx, sy = tf
+    for s in shapes:
+        if s.left is None or s.width is None:
+            continue
+        x, y = ox + s.left * sx / 914400, oy + s.top * sy / 914400
+        w, h = s.width * sx / 914400, s.height * sy / 914400
+        if s.shape_type == 6:
+            t = s._element.grpSpPr.xfrm
+            if t is None or t.chExt is None:
+                continue
+            ax, ay = w * 914400 / (t.chExt.cx or 1), h * 914400 / (t.chExt.cy or 1)
+            yield from _flat(s.shapes, (x - t.chOff.x * ax / 914400, y - t.chOff.y * ay / 914400, ax, ay))
+        else:
+            yield s, (x, y, x + w, y + h)
+
+
+def _paints(sp_pr, style, tag):
+    """Whether a fill ('fill') or outline ('ln') of a shape shows."""
+    if sp_pr is None:
+        return False
+    if tag == "fill":
+        if sp_pr.find(qn("a:noFill")) is not None:
+            return False
+        if any(sp_pr.find(qn(t)) is not None for t in ("a:solidFill", "a:gradFill", "a:pattFill", "a:blipFill")):
+            return True
+        ref = style.find(qn("a:fillRef")) if style is not None else None
+        return ref is not None and ref.get("idx", "0") != "0"
+    ln = sp_pr.find(qn("a:ln"))
+    if ln is not None:
+        if ln.find(qn("a:noFill")) is not None:
+            return False
+        if any(ln.find(qn(t)) is not None for t in ("a:solidFill", "a:gradFill", "a:pattFill")):
+            return True
+    ref = style.find(qn("a:lnRef")) if style is not None else None
+    return ref is not None and ref.get("idx", "0") != "0"
+
+
+def _is_frame(s, box, W, H):
+    """A visible card or panel big enough to hold other content."""
+    if s.shape_type in (13, 3) or getattr(s, "has_table", False) or getattr(s, "has_chart", False):
+        return False
+    el = s._element
+    geom = el.find(".//" + qn("a:prstGeom"))
+    if geom is None or geom.get("prst") not in _FRAME_GEOMS:
+        return False
+    w, h = box[2] - box[0], box[3] - box[1]
+    if w < 0.8 or h < 0.8 or w * h > 0.7 * W * H:
+        return False
+    sp_pr, style = el.find(qn("p:spPr")), el.find(qn("p:style"))
+    return _paints(sp_pr, style, "fill") or _paints(sp_pr, style, "ln")
+
+
+def _text_span(s, box):
+    """Vertical extent of the text actually set in a shape, from its anchor, size and wrapping."""
+    tf = s.text_frame
+    if not tf.text.strip():
+        return None
+    E_ = 914400
+    ml = (tf.margin_left if tf.margin_left is not None else 91440) / E_
+    mr = (tf.margin_right if tf.margin_right is not None else 91440) / E_
+    mt = (tf.margin_top if tf.margin_top is not None else 45720) / E_
+    mb = (tf.margin_bottom if tf.margin_bottom is not None else 45720) / E_
+    w = max(0.2, box[2] - box[0] - ml - mr)
+    avail = max(0.0, box[3] - box[1] - mt - mb)
+    need = 0.0
+    for p in tf.paragraphs:
+        size = next((r.font.size.pt for r in p.runs if r.font.size), None) or \
+            (p.font.size.pt if p.font.size else _first_pt(s))
+        size = snap(size)  # Deck.save snaps sizes to the type scale: measure what will be saved
+        bold = any(r.font.bold for r in p.runs)
+        ls = p.line_spacing
+        line = size * 1.2 * ls if isinstance(ls, float) else (ls.pt if ls is not None else size * 1.2)
+        lines = sum(1 if tf.word_wrap is False else wrap_lines(part, w, size, bold) for part in p.text.split("\v"))
+        need += line * max(1, lines) / 72 + ((p.space_before or 0) + (p.space_after or 0)) / E_
+    need = min(need, avail) if avail else need
+    bp = tf._txBody.find(qn("a:bodyPr"))
+    anchor = bp.get("anchor") if bp is not None else None
+    if anchor is None:
+        nv = s._element.find(".//" + qn("p:cNvSpPr"))
+        anchor = "t" if nv is not None and nv.get("txBox") == "1" else "ctr"
+    if anchor == "t":
+        top = box[1] + mt
+    elif anchor == "b":
+        top = box[3] - mb - need
+    else:
+        top = box[1] + mt + (avail - need) / 2
+    return (box[0], top, box[2], top + need)
+
+
+def _snip(s, n=26):
+    t = " ".join(s.text_frame.text.split()) if s.has_text_frame else ""
+    return repr(t[:n] + ("…" if len(t) > n else "")) if t else s.name
+
+
+def spacing_findings(shapes, W, H, structural=False):
+    """Spacing problems on one slide: [(level, kind, message)].
+
+    - 'void': a card or panel with a large empty stretch inside it (content pinned to the top
+      and bottom with nothing between, or rows spread apart, or a tall box with little in it).
+    - 'fill': the body stops well above the footer, leaving the bottom of the slide empty.
+    - 'space': an empty horizontal band between two blocks of the body.
+    Cover, divider and closing pages (structural=True) are open by design and skipped."""
+    out = []
+    if structural:
+        return out
+    top_cut, foot = 0.18 * H, 0.893 * H        # below the title and section tabs; above the footer
+    frames, items = [], []                       # items: (box, label) of things that occupy space
+    for s, box in _flat(shapes):
+        if box[1] >= 0.9 * H or box[3] <= top_cut or _is_footer(s):
+            continue                             # footer, page number, logo, title, tabs
+        if (box[2] - box[0]) * (box[3] - box[1]) > 0.7 * W * H:
+            continue                             # full-slide background art
+        frame = _is_frame(s, box, W, H)
+        if frame:
+            frames.append((s, box))
+        span = _text_span(s, box) if s.has_text_frame else None
+        if span:
+            items.append((span, _snip(s), s))
+        if frame or (not s.has_text_frame or not s.text_frame.text.strip()):
+            if s.shape_type == 9 or (box[3] - box[1]) < 0.03:  # lines and rules: decoration, not content
+                continue
+            items.append((box, s.name if not span else _snip(s), s))
+    # 1) voids inside cards and panels
+    # Bars that stand on one baseline at different heights (staircase, bar-like steps) are a chart,
+    # not cards: their empty lower part is the design.
+    def _bar(fb):
+        same = [ob for _, ob in frames if abs(ob[3] - fb[3]) < 0.05 and ob != fb]
+        return len(same) >= 2 and len({round(ob[3] - ob[1], 1) for ob in same + [fb]}) >= 3
+    grouped = {}
+    for f, fb in frames:
+        if _bar(fb):
+            continue
+        fh = fb[3] - fb[1]
+        kids = [(b, lab) for b, lab, o in items
+                if not (o is f and b == fb) and _contains(fb, b, tol=0.04)
+                and (b[2] - b[0]) * (b[3] - b[1]) < 0.95 * (fb[2] - fb[0]) * fh]
+        if not kids:
+            continue
+        spans = sorted(kids, key=lambda k: k[0][1])
+        merged = []                              # [y0, y1, first label, last label]
+        for b, lab in spans:
+            if merged and b[1] <= merged[-1][1] + 0.02:
+                if b[3] > merged[-1][1]:
+                    merged[-1][1], merged[-1][3] = b[3], lab
+            else:
+                merged.append([b[1], b[3], lab, lab])
+        worst = None
+        for a, b in zip(merged, merged[1:]):
+            g = b[0] - a[1]
+            if g >= SPACE["card_gap"] and (g / fh >= SPACE["card_ratio"] or g >= SPACE["any_gap"]):
+                if not worst or g > worst[0]:
+                    worst = (g, f"between {a[3]} and {b[2]}")
+        bottom = fb[3] - merged[-1][1]
+        if bottom >= SPACE["card_gap"] and (bottom / fh >= SPACE["edge_ratio"] or bottom >= SPACE["any_gap"] + 0.2):
+            if not worst or bottom > worst[0]:
+                worst = (bottom, f"under {merged[-1][3]}")
+        top = merged[0][0] - fb[1]
+        if top >= SPACE["card_gap"] + 0.1 and top / fh >= SPACE["edge_ratio"] + 0.05:
+            if not worst or top > worst[0]:
+                worst = (top, f"above {merged[0][2]}")
+        if worst:
+            key = (round(fb[1], 1), round(fh, 1), round(worst[0], 1))
+            grouped.setdefault(key, []).append((f, fb, worst))
+    for (_, fh, g), hits in grouped.items():
+        f, fb, (gap, where) = hits[0]
+        size = f"{fb[2] - fb[0]:.1f}x{fh:.1f}in"
+        if len(hits) > 1:
+            what = f"{len(hits)} cards in a row ({size}) each have"
+        elif f.has_text_frame and f.text_frame.text.strip():
+            what = f"Card {_snip(f)} ({size}) has"
+        else:
+            what = f"A {size} {'panel' if fh >= 3 else 'card'} has"
+        out.append(("warn", "void",
+                    f"{what} {gap:.2f}in of empty space {where} ({gap / fh:.0%} of its height). "
+                    f"Size the card to its content and move the freed space to the slide, or fill it with "
+                    f"substance (2-3 bullets, a KPI, a tile row)"))
+    # 2) the body stops early; 3) an empty band between blocks
+    body = sorted((b[1], min(b[3], foot)) for b, _, _ in items if b[1] < foot)
+    if len(body) >= 2:
+        start = max(top_cut, min(y for y, _ in body))
+        end = max(b for _, b in body)
+        gap = foot - end
+        if gap >= max(SPACE["fill_gap"], SPACE["fill_ratio"] * (foot - start)):
+            out.append(("warn", "fill",
+                        f"content ends {gap:.2f}in above the footer zone ({gap / (foot - start):.0%} of the body is "
+                        f"empty at the bottom). Add a block that carries the message (key message, table, "
+                        f"comparison, more detail per step), give the existing blocks more substance, or merge "
+                        f"this slide with its neighbour"))
+        reach, band = start, (0.0, 0.0)
+        for y0, y1 in body:
+            if y0 - reach > band[0]:
+                band = (y0 - reach, reach)
+            reach = max(reach, y1)
+        if band[0] >= max(SPACE["band_gap"], 0.17 * (foot - start)):
+            out.append(("warn", "space",
+                        f"{band[0]:.2f}in empty horizontal band at y={band[1]:.2f}in between blocks. "
+                        f"Move the blocks together and use the space below, or fill the band"))
+    return out
+
+
+AGENDA_TITLES = ("agenda", "contents", "议程", "目录", "目 录")
+
+
+def _structural(hs):
+    pid = hs.pattern.get("id", "")
+    return hs.pattern.get("category") in ("opening", "closing") or pid.startswith(("cover", "divider")) \
+        or pid in ("closing", "thanks", "thank-you", "contents-3col") or getattr(hs, "_agenda", False)
 
 
 def check_slide(hs):
@@ -1949,24 +2242,10 @@ def check_slide(hs):
         for p in pics:
             if _overlap(_box(t), _box(p), tol=0.05):
                 out.append(f"text overlaps an icon/image: {t.text_frame.text[:40]!r}")
-    # 3) containers that are mostly empty (a stretched box with little inside)
-    boxes = [(s_, _box(s_)) for s_ in new]
-    for c, cb in boxes:
-        if c.has_text_frame and c.text_frame.text.strip():
-            continue
-        if _geom(c) not in ("rect", "roundRect") or c.shape_type == 13:
-            continue
-        cw_, ch_ = cb[2] - cb[0], cb[3] - cb[1]
-        if ch_ < 1.2 or cw_ < 1.0:
-            continue
-        inner = [b for o, b in boxes if o is not c and _contains(cb, b) and b != cb
-                 and (b[3] - b[1]) < ch_ * 0.98]
-        if not inner:
-            continue
-        used = max(b[3] for b in inner) - cb[1]
-        if used / ch_ < 0.55:
-            out.append(f"container {cw_:.1f}x{ch_:.1f}in is {1 - used / ch_:.0%} empty below its content; "
-                       f"add substance, size it to the content, or use a denser recipe")
+    # 3) spacing: voids inside cards, a body that stops early, empty bands between blocks
+    W_, H_ = hs.deck.prs.slide_width / 914400, hs.deck.prs.slide_height / 914400
+    for _lvl, _kind, msg in spacing_findings(slide.shapes, W_, H_, structural=_structural(hs)):
+        out.append(f"spacing ({_kind}): {msg}")
     # 4) bounds: content must stay on the slide and above the footer
     for s in new:
         g = s._element.find(".//" + qn("a:prstGeom"))
@@ -2374,8 +2653,17 @@ def _strategy_house(self, roof, pillars, foundations=(), y=None, h=None, roof_su
     fh = 0.42
     fz = len(foundations) * (fh + 0.06)
     py = y + rh + 0.1
-    ph = y + h - fz - py - 0.06
     cols = columns(len(pillars), x=x + 0.1, w=w - 0.2, gap=0.12)
+
+    def _pillar_need(p, cw):
+        n = 0.12 + (0.58 if p.get("icon") else 0) + _h(p["title"], cw - 0.24, STYLE["heading"] + 0.5, True) + 0.06
+        body = p.get("bullets") or p.get("body")
+        if body:
+            n += (_h(body, cw - 0.4, STYLE["body"], gap_pt=2) if p.get("bullets") else _h(body, cw - 0.24, STYLE["body"])) + 0.06
+        return n + 0.16
+    ph_max = y + h - fz - py - 0.06
+    ph = min(ph_max, max(_pillar_need(p, cw) for (cx, cw), p in zip(cols, pillars)))  # pillars hug their content
+    h = py + ph + 0.06 + fz - y
     for (cx, cw), p in zip(cols, pillars):
         self.card(cx, py, cw, ph, "gray")
         iy = py + 0.12
@@ -2631,6 +2919,7 @@ def _agenda(self, items, y=None, h=None, x=None, w=None, active=None):
     optional one-line description per row, split by hairlines. items: ["Title", ...] or
     [{"title", "body"}], 2-7 items. active (1-based) highlights one item and dims the rest,
     so the same slide can open each section."""
+    self._agenda = True  # an agenda is open by design: no fill check
     items = [i if isinstance(i, dict) else {"title": i} for i in items]
     if not 2 <= len(items) <= 7:
         _warn(self, "agenda: use 2-7 items"); items = items[:7]
