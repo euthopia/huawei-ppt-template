@@ -4,7 +4,7 @@
 
 **An AI agent skill that builds editable Huawei-style PowerPoint decks in English or Chinese.** Use it for product briefings, solution overviews, 汇报 and 专项 pages, one-page summaries and customer proposals.
 
-![Template frames: cover, section divider, content page and Thank-you page](docs/preview.jpg)
+![Template frames: cover, section divider, content page and Thank-you page](docs/template-preview.jpg)
 
 ## What it does
 
