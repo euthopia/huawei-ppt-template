@@ -17,3 +17,6 @@ library.pptx
 node_modules/
 land.geojson
 dist/
+
+# a private library installed next to the skill
+assets/private_library/

@@ -53,8 +53,11 @@ ICONS = ROOT / "assets" / "icons"
 
 def resolve_library(library=None):
     """(pptx, patterns.json, pattern_schema.json) for a library dir or .pptx path.
-    Order: the argument, $HWPPT_LIBRARY, then the bundled assets/ folder."""
-    lib = Path(library or os.environ.get("HWPPT_LIBRARY") or (ROOT / "assets")).expanduser()
+    Order: the argument, $HWPPT_LIBRARY, assets/private_library/ (a private library you
+    installed next to the skill; never committed), then the bundled assets/ folder."""
+    private = ROOT / "assets" / "private_library"
+    default = private if (private / "library.pptx").exists() else ROOT / "assets"
+    lib = Path(library or os.environ.get("HWPPT_LIBRARY") or default).expanduser()
     if lib.is_dir():
         pptx = next((lib / n for n in ("library.pptx", "template.pptx") if (lib / n).exists()), None)
         if pptx is None:
@@ -658,12 +661,13 @@ class HSlide:
 
 
 # ---- deck -----------------------------------------------------------------
-def _icon_dir():
-    """Icons ship as one archive (assets/icons/icons.zip) to stay under the skill's file limit.
+def _icon_dir(folder=None):
+    """Icons ship as one archive (icons.zip) to stay under the skill's file limit.
     They are unpacked once into a cache folder next to the system temp dir."""
-    z = ICONS / "icons.zip"
+    folder = Path(folder or ICONS)
+    z = folder / "icons.zip"
     if not z.exists():
-        return ICONS
+        return folder
     import tempfile, zipfile
     st = z.stat()
     cache = Path(tempfile.gettempdir()) / f"hwppt_icons_{st.st_size}_{int(st.st_mtime)}"
@@ -678,18 +682,32 @@ def _icon_dir():
     return cache
 
 
-def find_icon(icon):
-    """Path to an icon by id ('i034'), name ('globe', 'flag-malaysia') or file path."""
-    p = Path(str(icon))
-    if p.exists():
-        return p
-    d = _icon_dir()
+PRIVATE_ICONS = ROOT / "assets" / "private_library" / "icons"
+
+
+def _find_in(d, icon):
     hits = sorted(d.glob(f"{icon}-*.png")) + sorted(d.glob(f"{icon}*.png")) + sorted(d.glob(f"{icon}*.jpeg")) + sorted(d.glob(f"{icon}*.jpg"))
     if not hits:
         hits = sorted(d.glob(f"i[0-9][0-9][0-9]-{icon}.png")) or sorted(d.glob(f"*{icon}*.png"))
-    if not hits:
+    return hits[0] if hits else None
+
+
+def find_icon(icon):
+    """Path to an icon by name ('globe', 'cloud-red', 'flag-malaysia'), id or file path.
+    With a private icon set installed (assets/private_library/icons), 'hw:<name or id>' picks
+    from it, and names the public set lacks are looked up there too."""
+    p = Path(str(icon))
+    if p.exists():
+        return p
+    icon = str(icon)
+    private = PRIVATE_ICONS if (PRIVATE_ICONS / "icons.zip").exists() or (PRIVATE_ICONS / "icons.json").exists() else None
+    if icon.startswith("hw:"):
+        hit = _find_in(_icon_dir(private), icon[3:]) if private else None
+    else:
+        hit = _find_in(_icon_dir(), icon) or (_find_in(_icon_dir(private), icon) if private else None)
+    if hit is None:
         raise FileNotFoundError(f"icon {icon!r} not found; see assets/icons/catalog-icons.jpg, catalog-flags.jpg and icons.json")
-    return hits[0]
+    return hit
 
 
 class Deck:

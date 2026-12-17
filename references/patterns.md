@@ -32,6 +32,8 @@ python scripts/inspect_pattern.py --library ~/.hwppt/our_lib slide-7
 
 Use it with `Deck(library="~/.hwppt/our_lib")`, `HWPPT_LIBRARY=~/.hwppt/our_lib`, or `"library"` in a `build.py` spec.
 
+To make it the default for an installed skill, put the library folder at `assets/private_library/` inside your local copy of the skill (that path is git-ignored). A private icon set can sit in `assets/private_library/icons/` (`icons.zip` + `icons.json`); pick from it with an `hw:` prefix, e.g. `icon("hw:globe")`.
+
 ## Filling a pattern
 
 ```python
