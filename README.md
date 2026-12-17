@@ -24,8 +24,8 @@ Open the [latest release](https://github.com/euthopia/huawei-ppt-template/releas
 
 | File | Use it for |
 |---|---|
-| `huawei-ppt-template-vX.Y.Z.zip` | Any AI assistant (ChatGPT, Gemini, Copilot, Codex, Cursor, Trae, CodeArts Agent, Claude Code). Upload it to a skill or chat page as it is (`SKILL.md` is at the top level of the zip), or make a `huawei-ppt-template` folder in your tool's skills folder and unzip into it. [START-HERE.md](START-HERE.md) has the steps and a first prompt. |
-| `huawei-ppt-template-vX.Y.Z.skill` | The Claude app. Upload it under **Settings → Capabilities → Skills**. |
+| `huawei-ppt-builder-vX.Y.Z.zip` | Any AI assistant (ChatGPT, Gemini, Copilot, Codex, Cursor, Trae, CodeArts Agent, Claude Code). Upload it to a skill or chat page as it is (`SKILL.md` is at the top level of the zip), or make a `huawei-ppt-builder` folder in your tool's skills folder and unzip into it. [START-HERE.md](START-HERE.md) has the steps and a first prompt. |
+| `huawei-ppt-builder-vX.Y.Z.skill` | The Claude app. Upload it under **Settings → Capabilities → Skills**. |
 | `SKILL.md` | Only the instructions, for a Custom GPT, Gem or Project instruction box. Without the zip there are no templates or scripts, so use the zip when you can. |
 
 Older versions stay on the [releases page](https://github.com/euthopia/huawei-ppt-template/releases). To see which version you have, open the `VERSION` file in the skill folder.
@@ -42,19 +42,19 @@ LibreOffice and poppler are optional. With them, the agent can render slide prev
 
 | Tool | Install |
 |---|---|
-| **Claude Code** | `git clone https://github.com/euthopia/huawei-ppt-template ~/.claude/skills/huawei-ppt-template` |
-| **Claude app** (desktop / claude.ai) | Download `huawei-ppt-template-vX.Y.Z.skill` from the [latest release](https://github.com/euthopia/huawei-ppt-template/releases/latest), or run `python tools/package_skill.py --claude` and use the file in `dist/`. Upload it under **Settings → Capabilities → Skills**. (The app accepts at most 200 files and no .zip inside, so this packs the icons into sprite images.) |
-| **Codex** | `git clone https://github.com/euthopia/huawei-ppt-template ~/.agents/skills/huawei-ppt-template`, restart Codex, then type `$huawei-ppt-template` |
-| **CodeArts Agent** | `git clone https://github.com/euthopia/huawei-ppt-template ~/.codeartsdoer/skills/huawei-ppt-template`, or `npx skills add euthopia/huawei-ppt-template -a codearts-agent` |
-| **Cursor / Copilot / Gemini CLI / others** | Clone into your project (for example `.agents/skills/huawei-ppt-template`) and add one line to your rules, `AGENTS.md` or `GEMINI.md`: *"For slides, follow .agents/skills/huawei-ppt-template/SKILL.md."* |
+| **Claude Code** | `git clone https://github.com/euthopia/huawei-ppt-template ~/.claude/skills/huawei-ppt-builder` |
+| **Claude app** (desktop / claude.ai) | Download `huawei-ppt-builder-vX.Y.Z.skill` from the [latest release](https://github.com/euthopia/huawei-ppt-template/releases/latest), or run `python tools/package_skill.py --claude` and use the file in `dist/`. Upload it under **Settings → Capabilities → Skills**. (The app accepts at most 200 files and no .zip inside, so this packs the icons into sprite images.) |
+| **Codex** | `git clone https://github.com/euthopia/huawei-ppt-template ~/.agents/skills/huawei-ppt-builder`, restart Codex, then type `$huawei-ppt-builder` |
+| **CodeArts Agent** | `git clone https://github.com/euthopia/huawei-ppt-template ~/.codeartsdoer/skills/huawei-ppt-builder`, or `npx skills add euthopia/huawei-ppt-template -a codearts-agent` |
+| **Cursor / Copilot / Gemini CLI / others** | Clone into your project (for example `.agents/skills/huawei-ppt-builder`) and add one line to your rules, `AGENTS.md` or `GEMINI.md`: *"For slides, follow .agents/skills/huawei-ppt-builder/SKILL.md."* |
 
 ## How to use it
 
 Tell the agent the audience, the content, the language and the format.
 
-> Use the huawei-ppt-template skill. Make a 12-slide English deck for a bank CIO: "Moving card processing to the cloud in 18 months". Story: why now → the platform → roll-out → next steps. Use a solution overview, a hub-and-spoke for the AI agents and a timeline with KPIs. Numbers are in the notes below. Render it and fix every warning.
+> Use the huawei-ppt-builder skill. Make a 12-slide English deck for a bank CIO: "Moving card processing to the cloud in 18 months". Story: why now → the platform → roll-out → next steps. Use a solution overview, a hub-and-spoke for the AI agents and a timeline with KPIs. Numbers are in the notes below. Render it and fix every warning.
 
-> 用 huawei-ppt-template 技能做一页中文专项汇报：「智算专项：沿着三条路径突破」。用矩阵版式，行为场景 / 目标客户 / 突破路径 / 竞争力，三列场景。内容如下：……
+> 用 huawei-ppt-builder 技能做一页中文专项汇报：「智算专项：沿着三条路径突破」。用矩阵版式，行为场景 / 目标客户 / 突破路径 / 竞争力，三列场景。内容如下：……
 
 Tips:
 
@@ -69,7 +69,7 @@ Tips:
 ## In Python
 
 ```python
-import sys; sys.path.insert(0, "huawei-ppt-template/scripts")
+import sys; sys.path.insert(0, "huawei-ppt-builder/scripts")
 from hwppt import Deck
 
 d = Deck()
@@ -84,7 +84,7 @@ d.add("closing")
 d.save("deck.pptx")
 ```
 
-To build without the Huawei logo and photos, use the neutral template: `Deck(library="huawei-ppt-template/assets")`. The footer reads "Huawei Confidential"; change it with `d.set_footer("Internal use only")`.
+To build without the Huawei logo and photos, use the neutral template: `Deck(library="huawei-ppt-builder/assets")`. The footer reads "Huawei Confidential"; change it with `d.set_footer("Internal use only")`.
 
 More examples are in [`examples/`](examples). Other useful files:
 - [`SKILL.md`](SKILL.md): the full workflow, all recipes and the language rules.
@@ -131,16 +131,16 @@ Versions follow **MAJOR.MINOR.PATCH** ([semantic versioning](https://semver.org)
 **To update:**
 
 - **Installed with `git clone`:** run `git pull` in the skill folder.
-- **Installed from a zip:** download the new zip, empty the old `huawei-ppt-template` folder and unzip the new one into it.
+- **Installed from a zip:** download the new zip, empty the old `huawei-ppt-builder` folder and unzip the new one into it.
 - **Claude app:** download the new `.skill` file and upload it again. It replaces the old version.
 
 To be told about new versions, click **Watch → Custom → Releases** at the top of the GitHub page.
 
 ### Publishing a new version (maintainers)
 
-1. Change `VERSION` (for example to `1.1.0`) and add a section at the top of `CHANGELOG.md`.
+1. Change `VERSION` (for example to `1.2.0`) and add a section at the top of `CHANGELOG.md`.
 2. Commit and push to `main`.
-3. On GitHub, open **Releases → Draft a new release**, create the tag `v1.1.0` (the letter v and the same number as `VERSION`), paste the changelog section as the notes and click **Publish release**.
+3. On GitHub, open **Releases → Draft a new release**, create the tag `v1.2.0` (the letter v and the same number as `VERSION`), paste the changelog section as the notes and click **Publish release**.
 
-The **Release downloads** workflow then builds `huawei-ppt-template-v1.1.0.zip`, the `.skill` file and `SKILL.md`, tests them, and attaches them to the release within a few minutes. If `VERSION` and the tag don't match, it stops and says so. To rebuild the files for an existing release, run the workflow by hand under **Actions → Release downloads → Run workflow** with the tag.
+The **Release downloads** workflow then builds `huawei-ppt-builder-v1.2.0.zip`, the `.skill` file and `SKILL.md`, tests them, and attaches them to the release within a few minutes. If `VERSION` and the tag don't match, it stops and says so. To rebuild the files for an existing release, run the workflow by hand under **Actions → Release downloads → Run workflow** with the tag.
 

@@ -24,8 +24,8 @@
 
 | 文件 | 用途 |
 |---|---|
-| `huawei-ppt-template-vX.Y.Z.zip` | 适用于各类 AI 助手（ChatGPT、Gemini、Copilot、Codex、Cursor、Trae、CodeArts Agent、Claude Code）。可直接上传到技能或对话页面（`SKILL.md` 位于压缩包根目录），也可以在工具的技能目录中新建 `huawei-ppt-template` 文件夹并解压到其中。步骤和第一句提示词见 [START-HERE.md](START-HERE.md)。 |
-| `huawei-ppt-template-vX.Y.Z.skill` | Claude 应用。在 **Settings → Capabilities → Skills** 上传。 |
+| `huawei-ppt-builder-vX.Y.Z.zip` | 适用于各类 AI 助手（ChatGPT、Gemini、Copilot、Codex、Cursor、Trae、CodeArts Agent、Claude Code）。可直接上传到技能或对话页面（`SKILL.md` 位于压缩包根目录），也可以在工具的技能目录中新建 `huawei-ppt-builder` 文件夹并解压到其中。步骤和第一句提示词见 [START-HERE.md](START-HERE.md)。 |
+| `huawei-ppt-builder-vX.Y.Z.skill` | Claude 应用。在 **Settings → Capabilities → Skills** 上传。 |
 | `SKILL.md` | 只有说明文字，可粘贴到 Custom GPT、Gem 或 Project 的指令框。没有模板和脚本，能用 zip 时请用 zip。 |
 
 旧版本保留在[发布页面](https://github.com/euthopia/huawei-ppt-template/releases)。想知道已安装的版本，打开技能目录中的 `VERSION` 文件即可。
@@ -42,19 +42,19 @@ LibreOffice 和 poppler 为可选项，安装后 Agent 可以渲染预览图并�
 
 | 工具 | 安装方法 |
 |---|---|
-| **Claude Code** | `git clone https://github.com/euthopia/huawei-ppt-template ~/.claude/skills/huawei-ppt-template` |
-| **Claude 应用**（桌面版 / claude.ai） | 从[最新发布版本](https://github.com/euthopia/huawei-ppt-template/releases/latest)下载 `huawei-ppt-template-vX.Y.Z.skill`，或运行 `python tools/package_skill.py --claude` 使用 `dist/` 中的文件，然后在 **Settings → Capabilities → Skills** 上传。（Claude 应用的技能最多 200 个文件且不能包含 .zip，此命令会把图标打包成拼图图片。） |
-| **Codex** | `git clone https://github.com/euthopia/huawei-ppt-template ~/.agents/skills/huawei-ppt-template`，重启 Codex 后输入 `$huawei-ppt-template` |
-| **CodeArts Agent** | `git clone https://github.com/euthopia/huawei-ppt-template ~/.codeartsdoer/skills/huawei-ppt-template`，或 `npx skills add euthopia/huawei-ppt-template -a codearts-agent` |
-| **Cursor / Copilot / Gemini CLI 等** | 克隆到项目中（例如 `.agents/skills/huawei-ppt-template`），在规则文件、`AGENTS.md` 或 `GEMINI.md` 中加一句：*“制作幻灯片时，按照 .agents/skills/huawei-ppt-template/SKILL.md 执行。”* |
+| **Claude Code** | `git clone https://github.com/euthopia/huawei-ppt-template ~/.claude/skills/huawei-ppt-builder` |
+| **Claude 应用**（桌面版 / claude.ai） | 从[最新发布版本](https://github.com/euthopia/huawei-ppt-template/releases/latest)下载 `huawei-ppt-builder-vX.Y.Z.skill`，或运行 `python tools/package_skill.py --claude` 使用 `dist/` 中的文件，然后在 **Settings → Capabilities → Skills** 上传。（Claude 应用的技能最多 200 个文件且不能包含 .zip，此命令会把图标打包成拼图图片。） |
+| **Codex** | `git clone https://github.com/euthopia/huawei-ppt-template ~/.agents/skills/huawei-ppt-builder`，重启 Codex 后输入 `$huawei-ppt-builder` |
+| **CodeArts Agent** | `git clone https://github.com/euthopia/huawei-ppt-template ~/.codeartsdoer/skills/huawei-ppt-builder`，或 `npx skills add euthopia/huawei-ppt-template -a codearts-agent` |
+| **Cursor / Copilot / Gemini CLI 等** | 克隆到项目中（例如 `.agents/skills/huawei-ppt-builder`），在规则文件、`AGENTS.md` 或 `GEMINI.md` 中加一句：*“制作幻灯片时，按照 .agents/skills/huawei-ppt-builder/SKILL.md 执行。”* |
 
 ## 怎么用效果最好
 
 告诉 Agent 受众、内容、语言和形式。
 
-> 用 huawei-ppt-template 技能做一页中文专项汇报：「智算专项：沿着三条路径突破」。用矩阵版式，行为场景 / 目标客户 / 突破路径 / 竞争力，三列场景。内容如下：……
+> 用 huawei-ppt-builder 技能做一页中文专项汇报：「智算专项：沿着三条路径突破」。用矩阵版式，行为场景 / 目标客户 / 突破路径 / 竞争力，三列场景。内容如下：……
 
-> 用 huawei-ppt-template 技能为银行 CIO 做 12 页中文汇报：「18 个月完成信用卡系统上云」。结构：为什么现在做 → 平台方案 → 实施路径 → 下一步。用方案总览页、AI Agent 的中心辐射图、带指标的时间线。数据见下方备注。渲染后修正所有警告。
+> 用 huawei-ppt-builder 技能为银行 CIO 做 12 页中文汇报：「18 个月完成信用卡系统上云」。结构：为什么现在做 → 平台方案 → 实施路径 → 下一步。用方案总览页、AI Agent 的中心辐射图、带指标的时间线。数据见下方备注。渲染后修正所有警告。
 
 建议：
 
@@ -69,7 +69,7 @@ LibreOffice 和 poppler 为可选项，安装后 Agent 可以渲染预览图并�
 ## 在 Python 中使用
 
 ```python
-import sys; sys.path.insert(0, "huawei-ppt-template/scripts")
+import sys; sys.path.insert(0, "huawei-ppt-builder/scripts")
 from hwppt import Deck
 
 d = Deck()
@@ -83,7 +83,7 @@ d.add("closing")
 d.save("deck.pptx")
 ```
 
-如果不需要华为 Logo 和图片，可以使用中性模板：`Deck(library="huawei-ppt-template/assets")`。页脚为 "Huawei Confidential"，可用 `d.set_footer("Internal use only")` 修改。
+如果不需要华为 Logo 和图片，可以使用中性模板：`Deck(library="huawei-ppt-builder/assets")`。页脚为 "Huawei Confidential"，可用 `d.set_footer("Internal use only")` 修改。
 
 更多示例见 [`examples/`](examples)。其他有用的文件：
 - [`SKILL.md`](SKILL.md)：完整流程、所有排版方法和语言规则。
@@ -130,16 +130,16 @@ tools/            生成中性模板、图标、地图和技能 ZIP 的脚本
 **如何更新：**
 
 - **用 `git clone` 安装的：**在技能目录运行 `git pull`。
-- **用 zip 安装的：**下载新的 zip，清空旧的 `huawei-ppt-template` 文件夹，再把新版本解压到其中。
+- **用 zip 安装的：**下载新的 zip，清空旧的 `huawei-ppt-builder` 文件夹，再把新版本解压到其中。
 - **Claude 应用：**下载新的 `.skill` 文件重新上传，会替换旧版本。
 
 想收到新版本通知，可在 GitHub 页面顶部点击 **Watch → Custom → Releases**。
 
 ### 发布新版本（维护者）
 
-1. 修改 `VERSION`（例如改为 `1.1.0`），并在 `CHANGELOG.md` 顶部新增一节。
+1. 修改 `VERSION`（例如改为 `1.2.0`），并在 `CHANGELOG.md` 顶部新增一节。
 2. 提交并推送到 `main`。
-3. 在 GitHub 打开 **Releases → Draft a new release**，新建标签 `v1.1.0`（字母 v 加上与 `VERSION` 相同的数字），把更新日志粘贴为说明，点击 **Publish release**。
+3. 在 GitHub 打开 **Releases → Draft a new release**，新建标签 `v1.2.0`（字母 v 加上与 `VERSION` 相同的数字），把更新日志粘贴为说明，点击 **Publish release**。
 
-随后 **Release downloads** 工作流会自动构建 `huawei-ppt-template-v1.1.0.zip`、`.skill` 文件和 `SKILL.md`，测试通过后在几分钟内附加到该版本。如果 `VERSION` 与标签不一致，工作流会停止并提示。要为已有版本重新生成文件，可在 **Actions → Release downloads → Run workflow** 中输入标签手动运行。
+随后 **Release downloads** 工作流会自动构建 `huawei-ppt-builder-v1.2.0.zip`、`.skill` 文件和 `SKILL.md`，测试通过后在几分钟内附加到该版本。如果 `VERSION` 与标签不一致，工作流会停止并提示。要为已有版本重新生成文件，可在 **Actions → Release downloads → Run workflow** 中输入标签手动运行。
 

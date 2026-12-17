@@ -50,14 +50,14 @@ jobs:
       - name: Check the packages
         run: |
           v="$(tr -d '[:space:]' < VERSION)"
-          n=$(python -c "import zipfile,sys;print(len(zipfile.ZipFile(sys.argv[1]).namelist()))" "dist/huawei-ppt-template-v$v.skill")
-          z=$(python -c "import zipfile,sys;print(sum(f.endswith('.zip') for f in zipfile.ZipFile(sys.argv[1]).namelist()))" "dist/huawei-ppt-template-v$v.skill")
+          n=$(python -c "import zipfile,sys;print(len(zipfile.ZipFile(sys.argv[1]).namelist()))" "dist/huawei-ppt-builder-v$v.skill")
+          z=$(python -c "import zipfile,sys;print(sum(f.endswith('.zip') for f in zipfile.ZipFile(sys.argv[1]).namelist()))" "dist/huawei-ppt-builder-v$v.skill")
           echo "Claude package: $n files, $z zip files inside"
           [ "$n" -le 200 ] && [ "$z" -eq 0 ]
           for f in zip skill; do
-            python -c "import zipfile,sys;n=zipfile.ZipFile(sys.argv[1]).namelist();assert 'SKILL.md' in n,'SKILL.md is not at the top level'" "dist/huawei-ppt-template-v$v.$f"
+            python -c "import zipfile,sys;n=zipfile.ZipFile(sys.argv[1]).namelist();assert 'SKILL.md' in n,'SKILL.md is not at the top level'" "dist/huawei-ppt-builder-v$v.$f"
           done
-          mkdir -p /tmp/t/huawei-ppt-template && cd /tmp/t/huawei-ppt-template && unzip -q "$GITHUB_WORKSPACE/dist/huawei-ppt-template-v$v.zip"
+          mkdir -p /tmp/t/huawei-ppt-builder && cd /tmp/t/huawei-ppt-builder && unzip -q "$GITHUB_WORKSPACE/dist/huawei-ppt-builder-v$v.zip"
           python scripts/build.py examples/review.json /tmp/t/review.pptx
           python scripts/audit.py /tmp/t/review.pptx --strict
 

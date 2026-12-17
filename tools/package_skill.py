@@ -1,7 +1,7 @@
 """Zip the skill for upload or copying. The version comes from the VERSION file.
 
-    python tools/package_skill.py            # dist/huawei-ppt-template-v<VERSION>.zip, for any AI assistant
-    python tools/package_skill.py --claude   # dist/huawei-ppt-template-v<VERSION>.skill for the Claude app:
+    python tools/package_skill.py            # dist/huawei-ppt-builder-v<VERSION>.zip, for any AI assistant
+    python tools/package_skill.py --claude   # dist/huawei-ppt-builder-v<VERSION>.skill for the Claude app:
                                              # icon archives replaced by sprites (no .zip inside, < 200 files)
 
 SKILL.md sits at the top level of the zip (skill uploaders look for it there), with only the files
@@ -11,7 +11,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-NAME = "huawei-ppt-template"
+NAME = "huawei-ppt-builder"
 KEEP = ["SKILL.md", "VERSION", "CHANGELOG.md", "START-HERE.md", "AGENTS.md", "README.md", "README.zh-CN.md", "LICENSE", "THIRD_PARTY_NOTICES.md",
         "assets", "scripts", "references", "examples"]
 

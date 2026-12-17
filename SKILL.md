@@ -1,5 +1,5 @@
 ---
-name: huawei-ppt-template
+name: huawei-ppt-builder
 description: Build and check editable Huawei and Huawei Cloud PowerPoint (.pptx) decks in English or Chinese from the Huawei template (cover, section dividers, Thank-you page, 60 patterns, logo, footer) - dense business reviews and evidence tables, solution overviews, matrices, hub-and-spoke, roadmaps, world maps, KPIs and native charts, plus 汇报/专项/一页纸 slides. Use for any Huawei-style presentation, for layout, pagination, wording and overlap checks, or to polish (unslop) a Huawei deck.
 ---
 
