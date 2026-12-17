@@ -29,7 +29,7 @@ LibreOffice 和 poppler 为可选项，安装后 Agent 可以渲染预览图并�
 | 工具 | 安装方法 |
 |---|---|
 | **Claude Code** | `git clone https://github.com/euthopia/huawei-ppt-template ~/.claude/skills/huawei-ppt-template` |
-| **Claude 应用**（桌面版 / claude.ai） | 下载 ZIP（**Code → Download ZIP**）或运行 `python tools/package_skill.py`，然后在 **Settings → Capabilities → Skills** 上传 |
+| **Claude 应用**（桌面版 / claude.ai） | 运行 `python tools/package_skill.py --claude`，在 **Settings → Capabilities → Skills** 上传 `dist/huawei-ppt-template.skill`。（Claude 应用的技能最多 200 个文件且不能包含 .zip，此命令会把图标打包成拼图图片。） |
 | **Codex** | `git clone https://github.com/euthopia/huawei-ppt-template ~/.agents/skills/huawei-ppt-template`，重启 Codex 后输入 `$huawei-ppt-template` |
 | **CodeArts Agent** | `git clone https://github.com/euthopia/huawei-ppt-template ~/.codeartsdoer/skills/huawei-ppt-template`，或 `npx skills add euthopia/huawei-ppt-template -a codearts-agent` |
 | **Cursor / Copilot / Gemini CLI 等** | 克隆到项目中（例如 `.agents/skills/huawei-ppt-template`），在规则文件、`AGENTS.md` 或 `GEMINI.md` 中加一句：*“制作幻灯片时，按照 .agents/skills/huawei-ppt-template/SKILL.md 执行。”* |

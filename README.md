@@ -29,7 +29,7 @@ LibreOffice and poppler are optional. With them, the agent can render slide prev
 | Tool | Install |
 |---|---|
 | **Claude Code** | `git clone https://github.com/euthopia/huawei-ppt-template ~/.claude/skills/huawei-ppt-template` |
-| **Claude app** (desktop / claude.ai) | Download the ZIP (**Code → Download ZIP**) or run `python tools/package_skill.py`, then upload it under **Settings → Capabilities → Skills** |
+| **Claude app** (desktop / claude.ai) | Run `python tools/package_skill.py --claude` and upload `dist/huawei-ppt-template.skill` under **Settings → Capabilities → Skills**. (The app accepts at most 200 files and no .zip inside, so this packs the icons into sprite images.) |
 | **Codex** | `git clone https://github.com/euthopia/huawei-ppt-template ~/.agents/skills/huawei-ppt-template`, restart Codex, then type `$huawei-ppt-template` |
 | **CodeArts Agent** | `git clone https://github.com/euthopia/huawei-ppt-template ~/.codeartsdoer/skills/huawei-ppt-template`, or `npx skills add euthopia/huawei-ppt-template -a codearts-agent` |
 | **Cursor / Copilot / Gemini CLI / others** | Clone into your project (for example `.agents/skills/huawei-ppt-template`) and add one line to your rules, `AGENTS.md` or `GEMINI.md`: *"For slides, follow .agents/skills/huawei-ppt-template/SKILL.md."* |

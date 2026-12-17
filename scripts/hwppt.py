@@ -681,6 +681,9 @@ def _icon_dir(folder=None):
     folder = Path(folder or ICONS)
     z = folder / "icons.zip"
     if not z.exists():
+        sprite = folder / "icons-sprite.json"
+        if sprite.exists():  # packages without archives: one sprite image plus an index
+            return _sprite_dir(folder)
         return folder
     import tempfile, zipfile
     st = z.stat()
@@ -692,6 +695,23 @@ def _icon_dir(folder=None):
                 if "/" in n or "\\" in n or n.startswith("."):
                     continue  # flat archive only
                 (cache / n).write_bytes(zf.read(n))
+        (cache / ".ok").write_text("ok")
+    return cache
+
+
+def _sprite_dir(folder):
+    """Cut icons-sprite.png into one PNG per icon, once, in a cache folder."""
+    import tempfile
+    from PIL import Image
+    idx = folder / "icons-sprite.json"
+    st = (folder / "icons-sprite.png").stat()
+    cache = Path(tempfile.gettempdir()) / f"hwppt_sprite_{st.st_size}_{int(st.st_mtime)}"
+    if not (cache / ".ok").exists():
+        cache.mkdir(parents=True, exist_ok=True)
+        boxes = json.loads(idx.read_text(encoding="utf-8"))
+        with Image.open(folder / "icons-sprite.png") as sheet:
+            for name, (x, y, w, h) in boxes.items():
+                sheet.crop((x, y, x + w, y + h)).save(cache / name)
         (cache / ".ok").write_text("ok")
     return cache
 
