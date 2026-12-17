@@ -1,0 +1,130 @@
+{
+"cover": {
+"n": 1,
+"slots": {
+"title": {
+"id": 2,
+"role": "title",
+"max_chars": 92,
+"pt": 32.0,
+"paras": 1,
+"box": [
+1.2,
+1.35,
+10.93,
+1.2
+],
+"sample": "Presentation Title: State the Main Message in One or Two Lines"
+},
+"subtitle_1": {
+"id": 3,
+"role": "subtitle",
+"max_chars": 92,
+"pt": 16.0,
+"paras": 1,
+"box": [
+1.2,
+2.7,
+10.93,
+0.5
+],
+"sample": "Subtitle · Audience · Date"
+}
+},
+"units": {}
+},
+"divider": {
+"n": 2,
+"slots": {
+"title": {
+"id": 2,
+"role": "title",
+"max_chars": 40,
+"pt": 48.0,
+"paras": 1,
+"box": [
+0.95,
+2.8,
+7.5,
+1.0
+],
+"sample": "Section Name"
+}
+},
+"units": {}
+},
+"divider-tech": {
+"n": 3,
+"slots": {
+"title": {
+"id": 2,
+"role": "title",
+"max_chars": 40,
+"pt": 48.0,
+"paras": 1,
+"box": [
+0.95,
+2.8,
+7.5,
+1.0
+],
+"sample": "Section Name"
+}
+},
+"units": {}
+},
+"blank": {
+"n": 4,
+"slots": {
+"title": {
+"id": 2,
+"role": "title",
+"max_chars": 130,
+"pt": 24.0,
+"paras": 1,
+"box": [
+0.8,
+0.4,
+11.73,
+0.6
+],
+"sample": "Slide Title: State the Key Message of This Slide in One Line"
+}
+},
+"units": {}
+},
+"closing": {
+"n": 5,
+"slots": {
+"title": {
+"id": 105,
+"role": "title",
+"max_chars": 44,
+"pt": 48.0,
+"paras": 1,
+"box": [
+0.95,
+2.55,
+8.0,
+1.0
+],
+"sample": "Thank you"
+},
+"subheading_1": {
+"id": 106,
+"role": "subheading",
+"max_chars": 71,
+"pt": 15.0,
+"paras": 1,
+"box": [
+0.97,
+4.05,
+8.0,
+0.4
+],
+"sample": "One line on what happens next, or a contact"
+}
+},
+"units": {}
+}
+}

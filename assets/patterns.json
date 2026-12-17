@@ -1,0 +1,23 @@
+{
+ "meta": {"name": "Bundled original template", "footers": ["Confidential"]},
+ "patterns": [
+  {"n": 1, "id": "cover", "name": "Cover", "category": "opening", "title_id": 2,
+   "looks": "Centered title and gray subtitle above soft gray ridgelines with one small red sun.",
+   "use_when": "Always slide 1. Title up to ~70 characters (2 lines); subtitle one line: audience, date.",
+   "text_slots": 2, "thumb": "assets/thumbs/patterns.jpg"},
+  {"n": 2, "id": "divider", "name": "Section divider (rings)", "category": "structure", "title_id": 2,
+   "looks": "Large section name with a short red rule, concentric gray rings on the right.",
+   "use_when": "Start of each major section. 1-4 words.", "text_slots": 1, "thumb": "assets/thumbs/patterns.jpg"},
+  {"n": 3, "id": "divider-tech", "name": "Section divider (dotted sphere)", "category": "structure", "title_id": 2,
+   "looks": "Large section name with a short red rule, a dotted sphere with red nodes on the right.",
+   "use_when": "Sections about technology, AI, data or networks. 1-4 words.", "text_slots": 1, "thumb": "assets/thumbs/patterns.jpg"},
+  {"n": 4, "id": "blank", "name": "Title only (content canvas)", "category": "content", "title_id": 2,
+   "looks": "Title top-left, page number and classification footer bottom-left, everything else free.",
+   "use_when": "Every content slide: draw the body with the recipes (cards, kpis, process, matrix ...).",
+   "text_slots": 1, "thumb": "assets/thumbs/patterns.jpg"},
+  {"n": 5, "id": "closing", "name": "Closing", "category": "closing", "title_id": 105,
+   "looks": "'Thank you' at 48pt with a short red rule and one gray line underneath.",
+   "use_when": "Last slide. Replace the line with the next step or a contact; keep it short.",
+   "text_slots": 2, "thumb": "assets/thumbs/patterns.jpg"}
+ ]
+}

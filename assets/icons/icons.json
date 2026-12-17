@@ -1,0 +1,3354 @@
+[
+ {
+  "id": "i001",
+  "name": "cloud",
+  "file": "i001-cloud.png",
+  "svg": "i001-cloud.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i002",
+  "name": "cloud-red",
+  "file": "i002-cloud-red.png",
+  "svg": "i002-cloud-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i003",
+  "name": "cloud-cog",
+  "file": "i003-cloud-cog.png",
+  "svg": "i003-cloud-cog.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i004",
+  "name": "cloud-cog-red",
+  "file": "i004-cloud-cog-red.png",
+  "svg": "i004-cloud-cog-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i005",
+  "name": "cloud-upload",
+  "file": "i005-cloud-upload.png",
+  "svg": "i005-cloud-upload.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i006",
+  "name": "cloud-upload-red",
+  "file": "i006-cloud-upload-red.png",
+  "svg": "i006-cloud-upload-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i007",
+  "name": "cloud-download",
+  "file": "i007-cloud-download.png",
+  "svg": "i007-cloud-download.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i008",
+  "name": "cloud-download-red",
+  "file": "i008-cloud-download-red.png",
+  "svg": "i008-cloud-download-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i009",
+  "name": "server",
+  "file": "i009-server.png",
+  "svg": "i009-server.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i010",
+  "name": "server-red",
+  "file": "i010-server-red.png",
+  "svg": "i010-server-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i011",
+  "name": "server-cog",
+  "file": "i011-server-cog.png",
+  "svg": "i011-server-cog.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i012",
+  "name": "server-cog-red",
+  "file": "i012-server-cog-red.png",
+  "svg": "i012-server-cog-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i013",
+  "name": "database",
+  "file": "i013-database.png",
+  "svg": "i013-database.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i014",
+  "name": "database-red",
+  "file": "i014-database-red.png",
+  "svg": "i014-database-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i015",
+  "name": "database-zap",
+  "file": "i015-database-zap.png",
+  "svg": "i015-database-zap.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i016",
+  "name": "database-zap-red",
+  "file": "i016-database-zap-red.png",
+  "svg": "i016-database-zap-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i017",
+  "name": "hard-drive",
+  "file": "i017-hard-drive.png",
+  "svg": "i017-hard-drive.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i018",
+  "name": "hard-drive-red",
+  "file": "i018-hard-drive-red.png",
+  "svg": "i018-hard-drive-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i019",
+  "name": "cpu",
+  "file": "i019-cpu.png",
+  "svg": "i019-cpu.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i020",
+  "name": "cpu-red",
+  "file": "i020-cpu-red.png",
+  "svg": "i020-cpu-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i021",
+  "name": "memory-stick",
+  "file": "i021-memory-stick.png",
+  "svg": "i021-memory-stick.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i022",
+  "name": "memory-stick-red",
+  "file": "i022-memory-stick-red.png",
+  "svg": "i022-memory-stick-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i023",
+  "name": "circuit-board",
+  "file": "i023-circuit-board.png",
+  "svg": "i023-circuit-board.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i024",
+  "name": "circuit-board-red",
+  "file": "i024-circuit-board-red.png",
+  "svg": "i024-circuit-board-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i025",
+  "name": "network",
+  "file": "i025-network.png",
+  "svg": "i025-network.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i026",
+  "name": "network-red",
+  "file": "i026-network-red.png",
+  "svg": "i026-network-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i027",
+  "name": "container",
+  "file": "i027-container.png",
+  "svg": "i027-container.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i028",
+  "name": "container-red",
+  "file": "i028-container-red.png",
+  "svg": "i028-container-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i029",
+  "name": "boxes",
+  "file": "i029-boxes.png",
+  "svg": "i029-boxes.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i030",
+  "name": "boxes-red",
+  "file": "i030-boxes-red.png",
+  "svg": "i030-boxes-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i031",
+  "name": "box",
+  "file": "i031-box.png",
+  "svg": "i031-box.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i032",
+  "name": "box-red",
+  "file": "i032-box-red.png",
+  "svg": "i032-box-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i033",
+  "name": "package",
+  "file": "i033-package.png",
+  "svg": "i033-package.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i034",
+  "name": "package-red",
+  "file": "i034-package-red.png",
+  "svg": "i034-package-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i035",
+  "name": "layers",
+  "file": "i035-layers.png",
+  "svg": "i035-layers.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i036",
+  "name": "layers-red",
+  "file": "i036-layers-red.png",
+  "svg": "i036-layers-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i037",
+  "name": "layers-3",
+  "file": "i037-layers-3.png",
+  "svg": "i037-layers-3.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i038",
+  "name": "layers-3-red",
+  "file": "i038-layers-3-red.png",
+  "svg": "i038-layers-3-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i039",
+  "name": "layout-grid",
+  "file": "i039-layout-grid.png",
+  "svg": "i039-layout-grid.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i040",
+  "name": "layout-grid-red",
+  "file": "i040-layout-grid-red.png",
+  "svg": "i040-layout-grid-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i041",
+  "name": "blocks",
+  "file": "i041-blocks.png",
+  "svg": "i041-blocks.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i042",
+  "name": "blocks-red",
+  "file": "i042-blocks-red.png",
+  "svg": "i042-blocks-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i043",
+  "name": "workflow",
+  "file": "i043-workflow.png",
+  "svg": "i043-workflow.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i044",
+  "name": "workflow-red",
+  "file": "i044-workflow-red.png",
+  "svg": "i044-workflow-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i045",
+  "name": "git-branch",
+  "file": "i045-git-branch.png",
+  "svg": "i045-git-branch.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i046",
+  "name": "git-branch-red",
+  "file": "i046-git-branch-red.png",
+  "svg": "i046-git-branch-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i047",
+  "name": "git-merge",
+  "file": "i047-git-merge.png",
+  "svg": "i047-git-merge.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i048",
+  "name": "git-merge-red",
+  "file": "i048-git-merge-red.png",
+  "svg": "i048-git-merge-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i049",
+  "name": "code",
+  "file": "i049-code.png",
+  "svg": "i049-code.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i050",
+  "name": "code-red",
+  "file": "i050-code-red.png",
+  "svg": "i050-code-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i051",
+  "name": "code-xml",
+  "file": "i051-code-xml.png",
+  "svg": "i051-code-xml.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i052",
+  "name": "code-xml-red",
+  "file": "i052-code-xml-red.png",
+  "svg": "i052-code-xml-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i053",
+  "name": "braces",
+  "file": "i053-braces.png",
+  "svg": "i053-braces.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i054",
+  "name": "braces-red",
+  "file": "i054-braces-red.png",
+  "svg": "i054-braces-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i055",
+  "name": "terminal",
+  "file": "i055-terminal.png",
+  "svg": "i055-terminal.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i056",
+  "name": "terminal-red",
+  "file": "i056-terminal-red.png",
+  "svg": "i056-terminal-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i057",
+  "name": "square-terminal",
+  "file": "i057-square-terminal.png",
+  "svg": "i057-square-terminal.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i058",
+  "name": "square-terminal-red",
+  "file": "i058-square-terminal-red.png",
+  "svg": "i058-square-terminal-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i059",
+  "name": "bot",
+  "file": "i059-bot.png",
+  "svg": "i059-bot.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i060",
+  "name": "bot-red",
+  "file": "i060-bot-red.png",
+  "svg": "i060-bot-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i061",
+  "name": "brain",
+  "file": "i061-brain.png",
+  "svg": "i061-brain.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i062",
+  "name": "brain-red",
+  "file": "i062-brain-red.png",
+  "svg": "i062-brain-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i063",
+  "name": "brain-circuit",
+  "file": "i063-brain-circuit.png",
+  "svg": "i063-brain-circuit.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i064",
+  "name": "brain-circuit-red",
+  "file": "i064-brain-circuit-red.png",
+  "svg": "i064-brain-circuit-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i065",
+  "name": "cog",
+  "file": "i065-cog.png",
+  "svg": "i065-cog.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i066",
+  "name": "cog-red",
+  "file": "i066-cog-red.png",
+  "svg": "i066-cog-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i067",
+  "name": "settings",
+  "file": "i067-settings.png",
+  "svg": "i067-settings.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i068",
+  "name": "settings-red",
+  "file": "i068-settings-red.png",
+  "svg": "i068-settings-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i069",
+  "name": "wrench",
+  "file": "i069-wrench.png",
+  "svg": "i069-wrench.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i070",
+  "name": "wrench-red",
+  "file": "i070-wrench-red.png",
+  "svg": "i070-wrench-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i071",
+  "name": "hammer",
+  "file": "i071-hammer.png",
+  "svg": "i071-hammer.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i072",
+  "name": "hammer-red",
+  "file": "i072-hammer-red.png",
+  "svg": "i072-hammer-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i073",
+  "name": "rocket",
+  "file": "i073-rocket.png",
+  "svg": "i073-rocket.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i074",
+  "name": "rocket-red",
+  "file": "i074-rocket-red.png",
+  "svg": "i074-rocket-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i075",
+  "name": "target",
+  "file": "i075-target.png",
+  "svg": "i075-target.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i076",
+  "name": "target-red",
+  "file": "i076-target-red.png",
+  "svg": "i076-target-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i077",
+  "name": "crosshair",
+  "file": "i077-crosshair.png",
+  "svg": "i077-crosshair.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i078",
+  "name": "crosshair-red",
+  "file": "i078-crosshair-red.png",
+  "svg": "i078-crosshair-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i079",
+  "name": "trending-up",
+  "file": "i079-trending-up.png",
+  "svg": "i079-trending-up.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i080",
+  "name": "trending-up-red",
+  "file": "i080-trending-up-red.png",
+  "svg": "i080-trending-up-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i081",
+  "name": "trending-down",
+  "file": "i081-trending-down.png",
+  "svg": "i081-trending-down.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i082",
+  "name": "trending-down-red",
+  "file": "i082-trending-down-red.png",
+  "svg": "i082-trending-down-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i083",
+  "name": "chart-line",
+  "file": "i083-chart-line.png",
+  "svg": "i083-chart-line.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i084",
+  "name": "chart-line-red",
+  "file": "i084-chart-line-red.png",
+  "svg": "i084-chart-line-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i085",
+  "name": "chart-column",
+  "file": "i085-chart-column.png",
+  "svg": "i085-chart-column.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i086",
+  "name": "chart-column-red",
+  "file": "i086-chart-column-red.png",
+  "svg": "i086-chart-column-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i087",
+  "name": "chart-bar",
+  "file": "i087-chart-bar.png",
+  "svg": "i087-chart-bar.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i088",
+  "name": "chart-bar-red",
+  "file": "i088-chart-bar-red.png",
+  "svg": "i088-chart-bar-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i089",
+  "name": "chart-pie",
+  "file": "i089-chart-pie.png",
+  "svg": "i089-chart-pie.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i090",
+  "name": "chart-pie-red",
+  "file": "i090-chart-pie-red.png",
+  "svg": "i090-chart-pie-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i091",
+  "name": "gauge",
+  "file": "i091-gauge.png",
+  "svg": "i091-gauge.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i092",
+  "name": "gauge-red",
+  "file": "i092-gauge-red.png",
+  "svg": "i092-gauge-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i093",
+  "name": "activity",
+  "file": "i093-activity.png",
+  "svg": "i093-activity.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i094",
+  "name": "activity-red",
+  "file": "i094-activity-red.png",
+  "svg": "i094-activity-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i095",
+  "name": "shield",
+  "file": "i095-shield.png",
+  "svg": "i095-shield.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i096",
+  "name": "shield-red",
+  "file": "i096-shield-red.png",
+  "svg": "i096-shield-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i097",
+  "name": "shield-check",
+  "file": "i097-shield-check.png",
+  "svg": "i097-shield-check.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i098",
+  "name": "shield-check-red",
+  "file": "i098-shield-check-red.png",
+  "svg": "i098-shield-check-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i099",
+  "name": "shield-alert",
+  "file": "i099-shield-alert.png",
+  "svg": "i099-shield-alert.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i100",
+  "name": "shield-alert-red",
+  "file": "i100-shield-alert-red.png",
+  "svg": "i100-shield-alert-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i101",
+  "name": "lock",
+  "file": "i101-lock.png",
+  "svg": "i101-lock.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i102",
+  "name": "lock-red",
+  "file": "i102-lock-red.png",
+  "svg": "i102-lock-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i103",
+  "name": "lock-keyhole",
+  "file": "i103-lock-keyhole.png",
+  "svg": "i103-lock-keyhole.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i104",
+  "name": "lock-keyhole-red",
+  "file": "i104-lock-keyhole-red.png",
+  "svg": "i104-lock-keyhole-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i105",
+  "name": "key-round",
+  "file": "i105-key-round.png",
+  "svg": "i105-key-round.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i106",
+  "name": "key-round-red",
+  "file": "i106-key-round-red.png",
+  "svg": "i106-key-round-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i107",
+  "name": "fingerprint",
+  "file": "i107-fingerprint.png",
+  "svg": "i107-fingerprint.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i108",
+  "name": "fingerprint-red",
+  "file": "i108-fingerprint-red.png",
+  "svg": "i108-fingerprint-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i109",
+  "name": "eye",
+  "file": "i109-eye.png",
+  "svg": "i109-eye.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i110",
+  "name": "eye-red",
+  "file": "i110-eye-red.png",
+  "svg": "i110-eye-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i111",
+  "name": "scan",
+  "file": "i111-scan.png",
+  "svg": "i111-scan.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i112",
+  "name": "scan-red",
+  "file": "i112-scan-red.png",
+  "svg": "i112-scan-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i113",
+  "name": "search",
+  "file": "i113-search.png",
+  "svg": "i113-search.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i114",
+  "name": "search-red",
+  "file": "i114-search-red.png",
+  "svg": "i114-search-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i115",
+  "name": "file-text",
+  "file": "i115-file-text.png",
+  "svg": "i115-file-text.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i116",
+  "name": "file-text-red",
+  "file": "i116-file-text-red.png",
+  "svg": "i116-file-text-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i117",
+  "name": "file-check",
+  "file": "i117-file-check.png",
+  "svg": "i117-file-check.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i118",
+  "name": "file-check-red",
+  "file": "i118-file-check-red.png",
+  "svg": "i118-file-check-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i119",
+  "name": "files",
+  "file": "i119-files.png",
+  "svg": "i119-files.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i120",
+  "name": "files-red",
+  "file": "i120-files-red.png",
+  "svg": "i120-files-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i121",
+  "name": "folder",
+  "file": "i121-folder.png",
+  "svg": "i121-folder.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i122",
+  "name": "folder-red",
+  "file": "i122-folder-red.png",
+  "svg": "i122-folder-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i123",
+  "name": "folder-open",
+  "file": "i123-folder-open.png",
+  "svg": "i123-folder-open.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i124",
+  "name": "folder-open-red",
+  "file": "i124-folder-open-red.png",
+  "svg": "i124-folder-open-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i125",
+  "name": "refresh-cw",
+  "file": "i125-refresh-cw.png",
+  "svg": "i125-refresh-cw.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i126",
+  "name": "refresh-cw-red",
+  "file": "i126-refresh-cw-red.png",
+  "svg": "i126-refresh-cw-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i127",
+  "name": "repeat",
+  "file": "i127-repeat.png",
+  "svg": "i127-repeat.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i128",
+  "name": "repeat-red",
+  "file": "i128-repeat-red.png",
+  "svg": "i128-repeat-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i129",
+  "name": "link",
+  "file": "i129-link.png",
+  "svg": "i129-link.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i130",
+  "name": "link-red",
+  "file": "i130-link-red.png",
+  "svg": "i130-link-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i131",
+  "name": "share-2",
+  "file": "i131-share-2.png",
+  "svg": "i131-share-2.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i132",
+  "name": "share-2-red",
+  "file": "i132-share-2-red.png",
+  "svg": "i132-share-2-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i133",
+  "name": "map-pin",
+  "file": "i133-map-pin.png",
+  "svg": "i133-map-pin.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i134",
+  "name": "map-pin-red",
+  "file": "i134-map-pin-red.png",
+  "svg": "i134-map-pin-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i135",
+  "name": "map",
+  "file": "i135-map.png",
+  "svg": "i135-map.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i136",
+  "name": "map-red",
+  "file": "i136-map-red.png",
+  "svg": "i136-map-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i137",
+  "name": "globe",
+  "file": "i137-globe.png",
+  "svg": "i137-globe.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i138",
+  "name": "globe-red",
+  "file": "i138-globe-red.png",
+  "svg": "i138-globe-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i139",
+  "name": "earth",
+  "file": "i139-earth.png",
+  "svg": "i139-earth.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i140",
+  "name": "earth-red",
+  "file": "i140-earth-red.png",
+  "svg": "i140-earth-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i141",
+  "name": "satellite",
+  "file": "i141-satellite.png",
+  "svg": "i141-satellite.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i142",
+  "name": "satellite-red",
+  "file": "i142-satellite-red.png",
+  "svg": "i142-satellite-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i143",
+  "name": "radio-tower",
+  "file": "i143-radio-tower.png",
+  "svg": "i143-radio-tower.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i144",
+  "name": "radio-tower-red",
+  "file": "i144-radio-tower-red.png",
+  "svg": "i144-radio-tower-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i145",
+  "name": "wifi",
+  "file": "i145-wifi.png",
+  "svg": "i145-wifi.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i146",
+  "name": "wifi-red",
+  "file": "i146-wifi-red.png",
+  "svg": "i146-wifi-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i147",
+  "name": "signal",
+  "file": "i147-signal.png",
+  "svg": "i147-signal.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i148",
+  "name": "signal-red",
+  "file": "i148-signal-red.png",
+  "svg": "i148-signal-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i149",
+  "name": "smartphone",
+  "file": "i149-smartphone.png",
+  "svg": "i149-smartphone.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i150",
+  "name": "smartphone-red",
+  "file": "i150-smartphone-red.png",
+  "svg": "i150-smartphone-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i151",
+  "name": "monitor",
+  "file": "i151-monitor.png",
+  "svg": "i151-monitor.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i152",
+  "name": "monitor-red",
+  "file": "i152-monitor-red.png",
+  "svg": "i152-monitor-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i153",
+  "name": "laptop",
+  "file": "i153-laptop.png",
+  "svg": "i153-laptop.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i154",
+  "name": "laptop-red",
+  "file": "i154-laptop-red.png",
+  "svg": "i154-laptop-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i155",
+  "name": "tablet-smartphone",
+  "file": "i155-tablet-smartphone.png",
+  "svg": "i155-tablet-smartphone.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i156",
+  "name": "tablet-smartphone-red",
+  "file": "i156-tablet-smartphone-red.png",
+  "svg": "i156-tablet-smartphone-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i157",
+  "name": "factory",
+  "file": "i157-factory.png",
+  "svg": "i157-factory.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i158",
+  "name": "factory-red",
+  "file": "i158-factory-red.png",
+  "svg": "i158-factory-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i159",
+  "name": "warehouse",
+  "file": "i159-warehouse.png",
+  "svg": "i159-warehouse.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i160",
+  "name": "warehouse-red",
+  "file": "i160-warehouse-red.png",
+  "svg": "i160-warehouse-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i161",
+  "name": "building",
+  "file": "i161-building.png",
+  "svg": "i161-building.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i162",
+  "name": "building-red",
+  "file": "i162-building-red.png",
+  "svg": "i162-building-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i163",
+  "name": "building-2",
+  "file": "i163-building-2.png",
+  "svg": "i163-building-2.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i164",
+  "name": "building-2-red",
+  "file": "i164-building-2-red.png",
+  "svg": "i164-building-2-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i165",
+  "name": "landmark",
+  "file": "i165-landmark.png",
+  "svg": "i165-landmark.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i166",
+  "name": "landmark-red",
+  "file": "i166-landmark-red.png",
+  "svg": "i166-landmark-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i167",
+  "name": "store",
+  "file": "i167-store.png",
+  "svg": "i167-store.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i168",
+  "name": "store-red",
+  "file": "i168-store-red.png",
+  "svg": "i168-store-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i169",
+  "name": "shopping-cart",
+  "file": "i169-shopping-cart.png",
+  "svg": "i169-shopping-cart.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i170",
+  "name": "shopping-cart-red",
+  "file": "i170-shopping-cart-red.png",
+  "svg": "i170-shopping-cart-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i171",
+  "name": "shopping-bag",
+  "file": "i171-shopping-bag.png",
+  "svg": "i171-shopping-bag.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i172",
+  "name": "shopping-bag-red",
+  "file": "i172-shopping-bag-red.png",
+  "svg": "i172-shopping-bag-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i173",
+  "name": "truck",
+  "file": "i173-truck.png",
+  "svg": "i173-truck.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i174",
+  "name": "truck-red",
+  "file": "i174-truck-red.png",
+  "svg": "i174-truck-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i175",
+  "name": "ship",
+  "file": "i175-ship.png",
+  "svg": "i175-ship.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i176",
+  "name": "ship-red",
+  "file": "i176-ship-red.png",
+  "svg": "i176-ship-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i177",
+  "name": "plane",
+  "file": "i177-plane.png",
+  "svg": "i177-plane.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i178",
+  "name": "plane-red",
+  "file": "i178-plane-red.png",
+  "svg": "i178-plane-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i179",
+  "name": "train-front",
+  "file": "i179-train-front.png",
+  "svg": "i179-train-front.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i180",
+  "name": "train-front-red",
+  "file": "i180-train-front-red.png",
+  "svg": "i180-train-front-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i181",
+  "name": "car",
+  "file": "i181-car.png",
+  "svg": "i181-car.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i182",
+  "name": "car-red",
+  "file": "i182-car-red.png",
+  "svg": "i182-car-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i183",
+  "name": "bus",
+  "file": "i183-bus.png",
+  "svg": "i183-bus.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i184",
+  "name": "bus-red",
+  "file": "i184-bus-red.png",
+  "svg": "i184-bus-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i185",
+  "name": "fuel",
+  "file": "i185-fuel.png",
+  "svg": "i185-fuel.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i186",
+  "name": "fuel-red",
+  "file": "i186-fuel-red.png",
+  "svg": "i186-fuel-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i187",
+  "name": "zap",
+  "file": "i187-zap.png",
+  "svg": "i187-zap.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i188",
+  "name": "zap-red",
+  "file": "i188-zap-red.png",
+  "svg": "i188-zap-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i189",
+  "name": "battery-charging",
+  "file": "i189-battery-charging.png",
+  "svg": "i189-battery-charging.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i190",
+  "name": "battery-charging-red",
+  "file": "i190-battery-charging-red.png",
+  "svg": "i190-battery-charging-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i191",
+  "name": "plug",
+  "file": "i191-plug.png",
+  "svg": "i191-plug.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i192",
+  "name": "plug-red",
+  "file": "i192-plug-red.png",
+  "svg": "i192-plug-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i193",
+  "name": "sun",
+  "file": "i193-sun.png",
+  "svg": "i193-sun.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i194",
+  "name": "sun-red",
+  "file": "i194-sun-red.png",
+  "svg": "i194-sun-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i195",
+  "name": "wind",
+  "file": "i195-wind.png",
+  "svg": "i195-wind.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i196",
+  "name": "wind-red",
+  "file": "i196-wind-red.png",
+  "svg": "i196-wind-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i197",
+  "name": "leaf",
+  "file": "i197-leaf.png",
+  "svg": "i197-leaf.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i198",
+  "name": "leaf-red",
+  "file": "i198-leaf-red.png",
+  "svg": "i198-leaf-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i199",
+  "name": "recycle",
+  "file": "i199-recycle.png",
+  "svg": "i199-recycle.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i200",
+  "name": "recycle-red",
+  "file": "i200-recycle-red.png",
+  "svg": "i200-recycle-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i201",
+  "name": "droplet",
+  "file": "i201-droplet.png",
+  "svg": "i201-droplet.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i202",
+  "name": "droplet-red",
+  "file": "i202-droplet-red.png",
+  "svg": "i202-droplet-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i203",
+  "name": "flame",
+  "file": "i203-flame.png",
+  "svg": "i203-flame.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i204",
+  "name": "flame-red",
+  "file": "i204-flame-red.png",
+  "svg": "i204-flame-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i205",
+  "name": "thermometer",
+  "file": "i205-thermometer.png",
+  "svg": "i205-thermometer.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i206",
+  "name": "thermometer-red",
+  "file": "i206-thermometer-red.png",
+  "svg": "i206-thermometer-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i207",
+  "name": "stethoscope",
+  "file": "i207-stethoscope.png",
+  "svg": "i207-stethoscope.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i208",
+  "name": "stethoscope-red",
+  "file": "i208-stethoscope-red.png",
+  "svg": "i208-stethoscope-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i209",
+  "name": "heart-pulse",
+  "file": "i209-heart-pulse.png",
+  "svg": "i209-heart-pulse.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i210",
+  "name": "heart-pulse-red",
+  "file": "i210-heart-pulse-red.png",
+  "svg": "i210-heart-pulse-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i211",
+  "name": "hospital",
+  "file": "i211-hospital.png",
+  "svg": "i211-hospital.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i212",
+  "name": "hospital-red",
+  "file": "i212-hospital-red.png",
+  "svg": "i212-hospital-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i213",
+  "name": "pill",
+  "file": "i213-pill.png",
+  "svg": "i213-pill.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i214",
+  "name": "pill-red",
+  "file": "i214-pill-red.png",
+  "svg": "i214-pill-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i215",
+  "name": "microscope",
+  "file": "i215-microscope.png",
+  "svg": "i215-microscope.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i216",
+  "name": "microscope-red",
+  "file": "i216-microscope-red.png",
+  "svg": "i216-microscope-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i217",
+  "name": "graduation-cap",
+  "file": "i217-graduation-cap.png",
+  "svg": "i217-graduation-cap.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i218",
+  "name": "graduation-cap-red",
+  "file": "i218-graduation-cap-red.png",
+  "svg": "i218-graduation-cap-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i219",
+  "name": "book-open",
+  "file": "i219-book-open.png",
+  "svg": "i219-book-open.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i220",
+  "name": "book-open-red",
+  "file": "i220-book-open-red.png",
+  "svg": "i220-book-open-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i221",
+  "name": "school",
+  "file": "i221-school.png",
+  "svg": "i221-school.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i222",
+  "name": "school-red",
+  "file": "i222-school-red.png",
+  "svg": "i222-school-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i223",
+  "name": "users",
+  "file": "i223-users.png",
+  "svg": "i223-users.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i224",
+  "name": "users-red",
+  "file": "i224-users-red.png",
+  "svg": "i224-users-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i225",
+  "name": "user",
+  "file": "i225-user.png",
+  "svg": "i225-user.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i226",
+  "name": "user-red",
+  "file": "i226-user-red.png",
+  "svg": "i226-user-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i227",
+  "name": "user-check",
+  "file": "i227-user-check.png",
+  "svg": "i227-user-check.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i228",
+  "name": "user-check-red",
+  "file": "i228-user-check-red.png",
+  "svg": "i228-user-check-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i229",
+  "name": "users-round",
+  "file": "i229-users-round.png",
+  "svg": "i229-users-round.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i230",
+  "name": "users-round-red",
+  "file": "i230-users-round-red.png",
+  "svg": "i230-users-round-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i231",
+  "name": "handshake",
+  "file": "i231-handshake.png",
+  "svg": "i231-handshake.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i232",
+  "name": "handshake-red",
+  "file": "i232-handshake-red.png",
+  "svg": "i232-handshake-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i233",
+  "name": "briefcase",
+  "file": "i233-briefcase.png",
+  "svg": "i233-briefcase.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i234",
+  "name": "briefcase-red",
+  "file": "i234-briefcase-red.png",
+  "svg": "i234-briefcase-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i235",
+  "name": "badge-check",
+  "file": "i235-badge-check.png",
+  "svg": "i235-badge-check.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i236",
+  "name": "badge-check-red",
+  "file": "i236-badge-check-red.png",
+  "svg": "i236-badge-check-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i237",
+  "name": "award",
+  "file": "i237-award.png",
+  "svg": "i237-award.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i238",
+  "name": "award-red",
+  "file": "i238-award-red.png",
+  "svg": "i238-award-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i239",
+  "name": "trophy",
+  "file": "i239-trophy.png",
+  "svg": "i239-trophy.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i240",
+  "name": "trophy-red",
+  "file": "i240-trophy-red.png",
+  "svg": "i240-trophy-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i241",
+  "name": "medal",
+  "file": "i241-medal.png",
+  "svg": "i241-medal.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i242",
+  "name": "medal-red",
+  "file": "i242-medal-red.png",
+  "svg": "i242-medal-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i243",
+  "name": "star",
+  "file": "i243-star.png",
+  "svg": "i243-star.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i244",
+  "name": "star-red",
+  "file": "i244-star-red.png",
+  "svg": "i244-star-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i245",
+  "name": "thumbs-up",
+  "file": "i245-thumbs-up.png",
+  "svg": "i245-thumbs-up.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i246",
+  "name": "thumbs-up-red",
+  "file": "i246-thumbs-up-red.png",
+  "svg": "i246-thumbs-up-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i247",
+  "name": "message-square",
+  "file": "i247-message-square.png",
+  "svg": "i247-message-square.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i248",
+  "name": "message-square-red",
+  "file": "i248-message-square-red.png",
+  "svg": "i248-message-square-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i249",
+  "name": "messages-square",
+  "file": "i249-messages-square.png",
+  "svg": "i249-messages-square.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i250",
+  "name": "messages-square-red",
+  "file": "i250-messages-square-red.png",
+  "svg": "i250-messages-square-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i251",
+  "name": "mail",
+  "file": "i251-mail.png",
+  "svg": "i251-mail.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i252",
+  "name": "mail-red",
+  "file": "i252-mail-red.png",
+  "svg": "i252-mail-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i253",
+  "name": "phone",
+  "file": "i253-phone.png",
+  "svg": "i253-phone.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i254",
+  "name": "phone-red",
+  "file": "i254-phone-red.png",
+  "svg": "i254-phone-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i255",
+  "name": "headset",
+  "file": "i255-headset.png",
+  "svg": "i255-headset.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i256",
+  "name": "headset-red",
+  "file": "i256-headset-red.png",
+  "svg": "i256-headset-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i257",
+  "name": "calendar",
+  "file": "i257-calendar.png",
+  "svg": "i257-calendar.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i258",
+  "name": "calendar-red",
+  "file": "i258-calendar-red.png",
+  "svg": "i258-calendar-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i259",
+  "name": "clock",
+  "file": "i259-clock.png",
+  "svg": "i259-clock.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i260",
+  "name": "clock-red",
+  "file": "i260-clock-red.png",
+  "svg": "i260-clock-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i261",
+  "name": "timer",
+  "file": "i261-timer.png",
+  "svg": "i261-timer.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i262",
+  "name": "timer-red",
+  "file": "i262-timer-red.png",
+  "svg": "i262-timer-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i263",
+  "name": "hourglass",
+  "file": "i263-hourglass.png",
+  "svg": "i263-hourglass.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i264",
+  "name": "hourglass-red",
+  "file": "i264-hourglass-red.png",
+  "svg": "i264-hourglass-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i265",
+  "name": "check",
+  "file": "i265-check.png",
+  "svg": "i265-check.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i266",
+  "name": "check-red",
+  "file": "i266-check-red.png",
+  "svg": "i266-check-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i267",
+  "name": "circle-check",
+  "file": "i267-circle-check.png",
+  "svg": "i267-circle-check.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i268",
+  "name": "circle-check-red",
+  "file": "i268-circle-check-red.png",
+  "svg": "i268-circle-check-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i269",
+  "name": "circle-alert",
+  "file": "i269-circle-alert.png",
+  "svg": "i269-circle-alert.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i270",
+  "name": "circle-alert-red",
+  "file": "i270-circle-alert-red.png",
+  "svg": "i270-circle-alert-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i271",
+  "name": "triangle-alert",
+  "file": "i271-triangle-alert.png",
+  "svg": "i271-triangle-alert.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i272",
+  "name": "triangle-alert-red",
+  "file": "i272-triangle-alert-red.png",
+  "svg": "i272-triangle-alert-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i273",
+  "name": "circle-x",
+  "file": "i273-circle-x.png",
+  "svg": "i273-circle-x.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i274",
+  "name": "circle-x-red",
+  "file": "i274-circle-x-red.png",
+  "svg": "i274-circle-x-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i275",
+  "name": "info",
+  "file": "i275-info.png",
+  "svg": "i275-info.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i276",
+  "name": "info-red",
+  "file": "i276-info-red.png",
+  "svg": "i276-info-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i277",
+  "name": "circle-help",
+  "file": "i277-circle-help.png",
+  "svg": "i277-circle-help.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i278",
+  "name": "circle-help-red",
+  "file": "i278-circle-help-red.png",
+  "svg": "i278-circle-help-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i279",
+  "name": "list-checks",
+  "file": "i279-list-checks.png",
+  "svg": "i279-list-checks.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i280",
+  "name": "list-checks-red",
+  "file": "i280-list-checks-red.png",
+  "svg": "i280-list-checks-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i281",
+  "name": "list-todo",
+  "file": "i281-list-todo.png",
+  "svg": "i281-list-todo.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i282",
+  "name": "list-todo-red",
+  "file": "i282-list-todo-red.png",
+  "svg": "i282-list-todo-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i283",
+  "name": "clipboard-check",
+  "file": "i283-clipboard-check.png",
+  "svg": "i283-clipboard-check.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i284",
+  "name": "clipboard-check-red",
+  "file": "i284-clipboard-check-red.png",
+  "svg": "i284-clipboard-check-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i285",
+  "name": "scale",
+  "file": "i285-scale.png",
+  "svg": "i285-scale.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i286",
+  "name": "scale-red",
+  "file": "i286-scale-red.png",
+  "svg": "i286-scale-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i287",
+  "name": "banknote",
+  "file": "i287-banknote.png",
+  "svg": "i287-banknote.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i288",
+  "name": "banknote-red",
+  "file": "i288-banknote-red.png",
+  "svg": "i288-banknote-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i289",
+  "name": "coins",
+  "file": "i289-coins.png",
+  "svg": "i289-coins.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i290",
+  "name": "coins-red",
+  "file": "i290-coins-red.png",
+  "svg": "i290-coins-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i291",
+  "name": "wallet",
+  "file": "i291-wallet.png",
+  "svg": "i291-wallet.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i292",
+  "name": "wallet-red",
+  "file": "i292-wallet-red.png",
+  "svg": "i292-wallet-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i293",
+  "name": "credit-card",
+  "file": "i293-credit-card.png",
+  "svg": "i293-credit-card.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i294",
+  "name": "credit-card-red",
+  "file": "i294-credit-card-red.png",
+  "svg": "i294-credit-card-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i295",
+  "name": "receipt",
+  "file": "i295-receipt.png",
+  "svg": "i295-receipt.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i296",
+  "name": "receipt-red",
+  "file": "i296-receipt-red.png",
+  "svg": "i296-receipt-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i297",
+  "name": "piggy-bank",
+  "file": "i297-piggy-bank.png",
+  "svg": "i297-piggy-bank.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i298",
+  "name": "piggy-bank-red",
+  "file": "i298-piggy-bank-red.png",
+  "svg": "i298-piggy-bank-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i299",
+  "name": "percent",
+  "file": "i299-percent.png",
+  "svg": "i299-percent.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i300",
+  "name": "percent-red",
+  "file": "i300-percent-red.png",
+  "svg": "i300-percent-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i301",
+  "name": "calculator",
+  "file": "i301-calculator.png",
+  "svg": "i301-calculator.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i302",
+  "name": "calculator-red",
+  "file": "i302-calculator-red.png",
+  "svg": "i302-calculator-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i303",
+  "name": "line-chart",
+  "file": "i303-line-chart.png",
+  "svg": "i303-line-chart.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i304",
+  "name": "line-chart-red",
+  "file": "i304-line-chart-red.png",
+  "svg": "i304-line-chart-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i305",
+  "name": "bar-chart-3",
+  "file": "i305-bar-chart-3.png",
+  "svg": "i305-bar-chart-3.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i306",
+  "name": "bar-chart-3-red",
+  "file": "i306-bar-chart-3-red.png",
+  "svg": "i306-bar-chart-3-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i307",
+  "name": "pie-chart",
+  "file": "i307-pie-chart.png",
+  "svg": "i307-pie-chart.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i308",
+  "name": "pie-chart-red",
+  "file": "i308-pie-chart-red.png",
+  "svg": "i308-pie-chart-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i309",
+  "name": "presentation",
+  "file": "i309-presentation.png",
+  "svg": "i309-presentation.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i310",
+  "name": "presentation-red",
+  "file": "i310-presentation-red.png",
+  "svg": "i310-presentation-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i311",
+  "name": "lightbulb",
+  "file": "i311-lightbulb.png",
+  "svg": "i311-lightbulb.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i312",
+  "name": "lightbulb-red",
+  "file": "i312-lightbulb-red.png",
+  "svg": "i312-lightbulb-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i313",
+  "name": "puzzle",
+  "file": "i313-puzzle.png",
+  "svg": "i313-puzzle.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i314",
+  "name": "puzzle-red",
+  "file": "i314-puzzle-red.png",
+  "svg": "i314-puzzle-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i315",
+  "name": "compass",
+  "file": "i315-compass.png",
+  "svg": "i315-compass.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i316",
+  "name": "compass-red",
+  "file": "i316-compass-red.png",
+  "svg": "i316-compass-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i317",
+  "name": "navigation",
+  "file": "i317-navigation.png",
+  "svg": "i317-navigation.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i318",
+  "name": "navigation-red",
+  "file": "i318-navigation-red.png",
+  "svg": "i318-navigation-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i319",
+  "name": "route",
+  "file": "i319-route.png",
+  "svg": "i319-route.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i320",
+  "name": "route-red",
+  "file": "i320-route-red.png",
+  "svg": "i320-route-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i321",
+  "name": "milestone",
+  "file": "i321-milestone.png",
+  "svg": "i321-milestone.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i322",
+  "name": "milestone-red",
+  "file": "i322-milestone-red.png",
+  "svg": "i322-milestone-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i323",
+  "name": "flag-triangle-right",
+  "file": "i323-flag-triangle-right.png",
+  "svg": "i323-flag-triangle-right.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i324",
+  "name": "flag-triangle-right-red",
+  "file": "i324-flag-triangle-right-red.png",
+  "svg": "i324-flag-triangle-right-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i325",
+  "name": "goal",
+  "file": "i325-goal.png",
+  "svg": "i325-goal.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i326",
+  "name": "goal-red",
+  "file": "i326-goal-red.png",
+  "svg": "i326-goal-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i327",
+  "name": "mountain",
+  "file": "i327-mountain.png",
+  "svg": "i327-mountain.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i328",
+  "name": "mountain-red",
+  "file": "i328-mountain-red.png",
+  "svg": "i328-mountain-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i329",
+  "name": "earth-lock",
+  "file": "i329-earth-lock.png",
+  "svg": "i329-earth-lock.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i330",
+  "name": "earth-lock-red",
+  "file": "i330-earth-lock-red.png",
+  "svg": "i330-earth-lock-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i331",
+  "name": "server-crash",
+  "file": "i331-server-crash.png",
+  "svg": "i331-server-crash.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i332",
+  "name": "server-crash-red",
+  "file": "i332-server-crash-red.png",
+  "svg": "i332-server-crash-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i333",
+  "name": "cloud-off",
+  "file": "i333-cloud-off.png",
+  "svg": "i333-cloud-off.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i334",
+  "name": "cloud-off-red",
+  "file": "i334-cloud-off-red.png",
+  "svg": "i334-cloud-off-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i335",
+  "name": "unplug",
+  "file": "i335-unplug.png",
+  "svg": "i335-unplug.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i336",
+  "name": "unplug-red",
+  "file": "i336-unplug-red.png",
+  "svg": "i336-unplug-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i337",
+  "name": "arrow-right",
+  "file": "i337-arrow-right.png",
+  "svg": "i337-arrow-right.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i338",
+  "name": "arrow-right-red",
+  "file": "i338-arrow-right-red.png",
+  "svg": "i338-arrow-right-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i339",
+  "name": "arrow-up-right",
+  "file": "i339-arrow-up-right.png",
+  "svg": "i339-arrow-up-right.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i340",
+  "name": "arrow-up-right-red",
+  "file": "i340-arrow-up-right-red.png",
+  "svg": "i340-arrow-up-right-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i341",
+  "name": "move-right",
+  "file": "i341-move-right.png",
+  "svg": "i341-move-right.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i342",
+  "name": "move-right-red",
+  "file": "i342-move-right-red.png",
+  "svg": "i342-move-right-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i343",
+  "name": "git-pull-request",
+  "file": "i343-git-pull-request.png",
+  "svg": "i343-git-pull-request.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i344",
+  "name": "git-pull-request-red",
+  "file": "i344-git-pull-request-red.png",
+  "svg": "i344-git-pull-request-red.svg",
+  "kind": "icon",
+  "source": "Lucide (ISC)"
+ },
+ {
+  "id": "i345",
+  "name": "flag-china",
+  "file": "i345-flag-china.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i346",
+  "name": "flag-hong-kong",
+  "file": "i346-flag-hong-kong.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i347",
+  "name": "flag-taiwan",
+  "file": "i347-flag-taiwan.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i348",
+  "name": "flag-singapore",
+  "file": "i348-flag-singapore.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i349",
+  "name": "flag-malaysia",
+  "file": "i349-flag-malaysia.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i350",
+  "name": "flag-indonesia",
+  "file": "i350-flag-indonesia.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i351",
+  "name": "flag-thailand",
+  "file": "i351-flag-thailand.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i352",
+  "name": "flag-vietnam",
+  "file": "i352-flag-vietnam.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i353",
+  "name": "flag-philippines",
+  "file": "i353-flag-philippines.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i354",
+  "name": "flag-japan",
+  "file": "i354-flag-japan.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i355",
+  "name": "flag-south-korea",
+  "file": "i355-flag-south-korea.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i356",
+  "name": "flag-india",
+  "file": "i356-flag-india.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i357",
+  "name": "flag-pakistan",
+  "file": "i357-flag-pakistan.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i358",
+  "name": "flag-bangladesh",
+  "file": "i358-flag-bangladesh.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i359",
+  "name": "flag-australia",
+  "file": "i359-flag-australia.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i360",
+  "name": "flag-new-zealand",
+  "file": "i360-flag-new-zealand.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i361",
+  "name": "flag-uae",
+  "file": "i361-flag-uae.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i362",
+  "name": "flag-saudi-arabia",
+  "file": "i362-flag-saudi-arabia.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i363",
+  "name": "flag-qatar",
+  "file": "i363-flag-qatar.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i364",
+  "name": "flag-kuwait",
+  "file": "i364-flag-kuwait.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i365",
+  "name": "flag-oman",
+  "file": "i365-flag-oman.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i366",
+  "name": "flag-bahrain",
+  "file": "i366-flag-bahrain.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i367",
+  "name": "flag-turkey",
+  "file": "i367-flag-turkey.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i368",
+  "name": "flag-egypt",
+  "file": "i368-flag-egypt.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i369",
+  "name": "flag-south-africa",
+  "file": "i369-flag-south-africa.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i370",
+  "name": "flag-nigeria",
+  "file": "i370-flag-nigeria.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i371",
+  "name": "flag-kenya",
+  "file": "i371-flag-kenya.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i372",
+  "name": "flag-morocco",
+  "file": "i372-flag-morocco.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i373",
+  "name": "flag-algeria",
+  "file": "i373-flag-algeria.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i374",
+  "name": "flag-ethiopia",
+  "file": "i374-flag-ethiopia.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i375",
+  "name": "flag-ghana",
+  "file": "i375-flag-ghana.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i376",
+  "name": "flag-tanzania",
+  "file": "i376-flag-tanzania.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i377",
+  "name": "flag-uganda",
+  "file": "i377-flag-uganda.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i378",
+  "name": "flag-zambia",
+  "file": "i378-flag-zambia.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i379",
+  "name": "flag-zimbabwe",
+  "file": "i379-flag-zimbabwe.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i380",
+  "name": "flag-brazil",
+  "file": "i380-flag-brazil.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i381",
+  "name": "flag-mexico",
+  "file": "i381-flag-mexico.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i382",
+  "name": "flag-argentina",
+  "file": "i382-flag-argentina.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i383",
+  "name": "flag-chile",
+  "file": "i383-flag-chile.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i384",
+  "name": "flag-colombia",
+  "file": "i384-flag-colombia.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i385",
+  "name": "flag-peru",
+  "file": "i385-flag-peru.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i386",
+  "name": "flag-ecuador",
+  "file": "i386-flag-ecuador.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i387",
+  "name": "flag-bolivia",
+  "file": "i387-flag-bolivia.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i388",
+  "name": "flag-paraguay",
+  "file": "i388-flag-paraguay.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i389",
+  "name": "flag-uruguay",
+  "file": "i389-flag-uruguay.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i390",
+  "name": "flag-usa",
+  "file": "i390-flag-usa.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i391",
+  "name": "flag-canada",
+  "file": "i391-flag-canada.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i392",
+  "name": "flag-uk",
+  "file": "i392-flag-uk.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i393",
+  "name": "flag-ireland",
+  "file": "i393-flag-ireland.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i394",
+  "name": "flag-france",
+  "file": "i394-flag-france.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i395",
+  "name": "flag-germany",
+  "file": "i395-flag-germany.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i396",
+  "name": "flag-spain",
+  "file": "i396-flag-spain.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i397",
+  "name": "flag-italy",
+  "file": "i397-flag-italy.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i398",
+  "name": "flag-portugal",
+  "file": "i398-flag-portugal.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i399",
+  "name": "flag-netherlands",
+  "file": "i399-flag-netherlands.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i400",
+  "name": "flag-belgium",
+  "file": "i400-flag-belgium.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i401",
+  "name": "flag-switzerland",
+  "file": "i401-flag-switzerland.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i402",
+  "name": "flag-austria",
+  "file": "i402-flag-austria.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i403",
+  "name": "flag-sweden",
+  "file": "i403-flag-sweden.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i404",
+  "name": "flag-norway",
+  "file": "i404-flag-norway.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i405",
+  "name": "flag-denmark",
+  "file": "i405-flag-denmark.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i406",
+  "name": "flag-finland",
+  "file": "i406-flag-finland.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i407",
+  "name": "flag-poland",
+  "file": "i407-flag-poland.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i408",
+  "name": "flag-czechia",
+  "file": "i408-flag-czechia.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i409",
+  "name": "flag-hungary",
+  "file": "i409-flag-hungary.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i410",
+  "name": "flag-romania",
+  "file": "i410-flag-romania.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i411",
+  "name": "flag-russia",
+  "file": "i411-flag-russia.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i412",
+  "name": "flag-ukraine",
+  "file": "i412-flag-ukraine.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i413",
+  "name": "flag-kazakhstan",
+  "file": "i413-flag-kazakhstan.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i414",
+  "name": "flag-uzbekistan",
+  "file": "i414-flag-uzbekistan.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i415",
+  "name": "flag-israel",
+  "file": "i415-flag-israel.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i416",
+  "name": "flag-jordan",
+  "file": "i416-flag-jordan.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i417",
+  "name": "flag-lebanon",
+  "file": "i417-flag-lebanon.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i418",
+  "name": "flag-iraq",
+  "file": "i418-flag-iraq.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ },
+ {
+  "id": "i419",
+  "name": "flag-iran",
+  "file": "i419-flag-iran.png",
+  "svg": null,
+  "kind": "flag",
+  "source": "flag-icons (MIT)"
+ }
+]

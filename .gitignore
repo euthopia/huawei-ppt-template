@@ -1,0 +1,19 @@
+# build output
+*.pptx
+!assets/template.pptx
+*.pdf
+out/
+render/
+_render/
+__pycache__/
+*.pyc
+.DS_Store
+
+# private libraries and source decks: never commit them
+private_lib/
+*_lib/
+library.pptx
+*.skill
+node_modules/
+land.geojson
+dist/
