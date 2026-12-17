@@ -22,7 +22,7 @@ Setup: `pip install python-pptx lxml pillow` (Python 3.9+).
 
 - Use the bundled library (`assets/library/`, the default), the neutral template (`Deck(library="<skill>/assets")`) or a library the user built with `scripts/import_library.py`.
 - Don't commit generated .pptx files or a user's own library (see `.gitignore`).
-- Check facts about the current state of the world before putting them on a slide; add a `source()` line to every slide with figures.
+- Check facts about the current state of the world before putting them on a slide; record the source of every figure with `source()`, which writes it to the speaker notes (not on the slide).
 - Titles are messages with no final period, at most two lines. One message per slide.
 - Don't shrink fonts to make text fit: shorten the text, split the slide or change the recipe.
 - Keep the unslop credit (Damir Sokolovsky, CC BY 4.0) in any copy of `references/unslop.md`.

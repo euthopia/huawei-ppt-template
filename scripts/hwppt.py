@@ -319,7 +319,13 @@ class HSlide:
         return self
 
     def notes(self, text):
-        self.slide.notes_slide.notes_text_frame.text = text
+        """Speaker notes. Sources added with source() are kept below the notes."""
+        self._notes = text
+        return self._write_notes()
+
+    def _write_notes(self):
+        parts = [getattr(self, "_notes", "")] + list(getattr(self, "_sources", []))
+        self.slide.notes_slide.notes_text_frame.text = "\n".join(p for p in parts if p)
         return self
 
     def leftovers(self):
@@ -532,8 +538,14 @@ class HSlide:
         tf.vertical_anchor = MSO_ANCHOR.MIDDLE
         return sh
 
-    def source(self, value, y=6.68):
-        return self.text(GRID["left"], y, GRID["width"], 0.2, value, size=8, color=GRAY_MID)
+    def source(self, value, on_slide=False, y=6.68):
+        """Record where the slide's facts come from. By default the source goes into the speaker
+        notes, so it can be checked but is not shown on the slide. on_slide=True prints it as an
+        8 pt gray line above the footer instead."""
+        if on_slide:
+            return self.text(GRID["left"], y, GRID["width"], 0.2, value, size=8, color=GRAY_MID)
+        self._sources = getattr(self, "_sources", []) + [value]
+        return self._write_notes()
 
     def section_tabs(self, labels, active, x=None, y=0.12, w_each=0.78, h=0.22):
         """Top-right breadcrumb tabs showing where the slide sits in the deck."""

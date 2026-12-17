@@ -196,6 +196,10 @@ def check(path):
             continue
         sizes = Counter(); runs = 0; red_runs = 0; chars = 0; red_chars = 0; words = 0; has_number = False; has_source = False
         claims = []
+        if slide.has_notes_slide:  # a source kept in the speaker notes counts
+            for line_ in slide.notes_slide.notes_text_frame.text.splitlines():
+                if line_.strip().lower().startswith(("source", "sources", "note", "来源", "数据来源", "说明")):
+                    has_source = True
         y_min, y_max = 99, 0
         content = False
         for sh in walk(slide.shapes):
@@ -278,9 +282,9 @@ def check(path):
         if off and n > 1:
             add(n, "note", "type", f"sizes off the type scale: {', '.join(f'{s_:g}' for s_ in sorted(off))}")
         if claims and not has_source:
-            add(n, "warn", "copy", f"superlative/claim without a source line: {claims[0]!r}")
+            add(n, "warn", "copy", f"superlative/claim without a source (add source() to the notes): {claims[0]!r}")
         if has_number and not has_source and n > 1 and runs > 10:
-            add(n, "note", "data", "figures on the slide but no source line")
+            add(n, "note", "data", "figures on the slide but no source (add source() to the notes)")
         band = dead_band(slide)
         if band and n > 1 and runs > 3:
             add(n, "note", "layout", f"empty band of {band[1] - band[0]:.1f}in between y={band[0]:.1f} and y={band[1]:.1f}; "

@@ -41,7 +41,7 @@ Requirements: Python 3.9+, `pip install python-pptx lxml pillow`. LibreOffice + 
 
 1. **Settle the format and language.** Full deck or single slides; English, Chinese or both. Write slide text in the language of the request.
 2. **Write the direction** (`references/unslop.md` §1): product, audience, character, moments, signature.
-3. **Check the facts before writing them** (`references/content-guide.md`, "Fact check"). Look up anything about the current state (availability, prices, policies, customer names). Keep a source line on each slide that shows figures.
+3. **Check the facts before writing them** (`references/content-guide.md`, "Fact check"). Look up anything about the current state (availability, prices, policies, customer names). Record the source of every figure with `s.source(...)`: it goes into the speaker notes, not onto the slide.
 4. **Plan the story.** Deck: cover → agenda → for each part a divider and content slides → closing. One message per slide. Titles are claims with no final period, at most 2 lines: `Topic: What It Means` in English, `专项名：结论` in Chinese (use `prefix=` for the red bold lead-in).
 5. **Choose a recipe for each slide** from the mapping table in the content guide. Plan dense slides region by region before building.
 6. **Build** with `python scripts/build.py spec.json out.pptx` or in Python (below). Keep text compact: 10.5 pt body, 9 pt small; don't inflate fonts to fill space.
@@ -62,7 +62,7 @@ d.add("divider").title("Why Change")
 s = d.blank("Three Pressures Must Be Solved Together")
 y = s.cards([{"icon": "hw:i034", "heading": "Global", "bullets": ["...", "..."]}, ...])
 s.kpis([{"value": "35%", "label": "lower run cost"}, ...], y=y + 0.2)
-s.source("Source: ...")
+s.source("Source: ...")                       # kept in the speaker notes, not shown on the slide
 
 s = d.blank("沿着三条路径突破，探索算力高价值场景", prefix="智算专项")
 s.matrix(rows_=["场景", "目标客户", {"label": "突破路径", "numbered": True}, "竞争力"],

@@ -23,7 +23,7 @@ Spec:
         {"type": "chart", "kind": "bar", "x": 5, "y": 1.6, "w": 4, "h": 4,
          "categories": ["2024", "2025"], "series": {"Revenue": [10, 12]}},
         {"type": "key_message", "value": "One-line takeaway"},
-        {"type": "source", "value": "Source: ..."}
+        {"type": "source", "value": "Source: ..."}   # goes into the speaker notes
      ],
      "text": {"title": "..."},               # fill named slots (see inspect_pattern.py <id>)
      "delete": ["unit_2"],                   # slot/unit names or shape ids to remove

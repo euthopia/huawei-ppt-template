@@ -75,7 +75,7 @@ Build the slide in rows, inside x 0.80–12.53 and y 1.45–6.70:
 - **Diagram + explanation**: left panel w 7.2 (diagram, chart or table), right column x 8.3 w 4.2 with 3 red headings, each followed by 1–3 lines.
 - **KPI strip**: 3–5 `stat`s in one row at y ≈ 5.3, optionally on a `band`.
 - **Key message**: one `key_message` at y 6.18, only when the slide has a single takeaway.
-- **Source**: `source()` at the bottom whenever numbers are shown.
+- **Source**: `source()` whenever numbers are shown. It goes into the speaker notes, not onto the slide (`on_slide=True` only if a source line must be visible).
 
 Density: aim for 60–140 words per content slide in a deck, up to about 280 words or 字 on a single summary slide. Every block is short: headings of 2–5 words (2–8 字), bullets of 6–15 words (8–24 字).
 
@@ -85,7 +85,7 @@ Slides get forwarded and quoted, so a claim that was true last year or true only
 
 - **Look up anything about the present**: a product's availability in the customer's country or on a partner cloud, a competitor's local offering (for example a hyperscaler region that opened recently), prices, policies, customer and partner names.
 - **Narrow each claim to its source**: if the source says "no egress fees for government agencies", the slide says that, not "no egress fees".
-- **Prefer what you can show**: a source line under every slide with figures; vendor performance figures marked as the vendor's own.
+- **Prefer what you can show**: a source in the notes of every slide with figures; vendor performance figures marked as the vendor's own.
 - **Mark drafts as drafts**: customer situations, project status and plans you inferred are suggestions. Say so in the notes or a footnote (`项目信息以实际为准` / `Project details to be confirmed`) and in your reply.
 - **Watch sensitive topics** for the audience: government, regulators and export-controlled technology need neutral, sourced wording.
 

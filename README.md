@@ -45,7 +45,7 @@ Tips:
 
 1. **One message per slide.** Ask for titles that state the conclusion (`Cloud Migration: 35% Lower Run Cost in Year One`), not just the topic.
 2. **Name the layout when you know the shape**: matrix, hub and spoke, staircase, world map, solution overview. The [content guide](references/content-guide.md) maps content to layouts.
-3. **Give real numbers, or ask the agent to research them** and add a source line to each slide that has figures.
+3. **Give real numbers, or ask the agent to research them** The sources go into the speaker notes, not onto the slides.
 4. **Review the render**, then ask for changes by slide number: "Slide 6: split it into two slides."
 5. **Unslop any deck**: "Unslop this deck" runs the check and fixes what it finds.
 6. **Keep the build script.** The agent writes a short Python file for each deck. Edit the text there and rebuild.
@@ -63,7 +63,7 @@ s = d.blank("Three Pressures Must Be Solved Together")
 s.cards([{"icon": "hw:i034", "heading": "Cost", "bullets": ["Run costs grow 9% a year"]},
          {"icon": "timer", "heading": "Speed", "bullets": ["New products take 9-12 months"]},
          {"icon": "shield-check", "heading": "Risk", "bullets": ["Fraud is now real-time"]}])
-s.source("Source: internal finance review, 2026")
+s.source("Source: internal finance review, 2026")   # goes into the speaker notes
 d.add("closing")
 d.save("deck.pptx")
 ```

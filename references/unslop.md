@@ -52,7 +52,7 @@ For each region, decide in this order: its content, its container, its width and
    - No exclamation marks (! or ！). No period at the end of titles, headings, labels or captions (. or 。).
    - Chinese uses full-width punctuation ，：；（）. No typed space between Chinese and Latin words or numbers in running text (the builder removes it; the renderer adds its own spacing). No paragraph ends with a lone 1–2 character line.
    - Every comparison says what it compares to: `+14% vs Q3`, `45 → 18 min`.
-   - Claims like *No.1*, *first*, *leading*, *10x* or *best* need a source line on the slide or come out.
+   - Claims like *No.1*, *first*, *leading*, *10x* or *best* need a source (in the speaker notes, via `source()`) or come out.
    - No placeholder data (`XX`, `000`, `[X]`, `TBD`, `lorem`). Use real figures or remove the element.
 5. **Type.** One Latin font (Arial by default, or Huawei Sans if installed) and 微软雅黑 only. Use at most four or five sizes per slide, all from the scale (24 title · 15 column title · 12–13 heading · 10.5 body · 9 small · 8 source). Bold is for headings and key figures only. No italic emphasis, and no ALL-CAPS tracked labels. Numbers use one format across the deck (`1,200`, `30+`, `99.95%`).
 6. **Layout.** Vary the rhythm. Don't put three equal cards on three consecutive slides. Use one main visual per slide, sized to dominate, with secondary information smaller and different in kind (a list, a small table or a KPI strip). Fill the content area with organized content and no dead bands, but never inflate fonts to fill space. Left-align paragraphs, and center only short labels and figures.

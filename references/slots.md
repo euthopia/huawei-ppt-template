@@ -2522,7 +2522,7 @@ Units: `unit_1` = label_1, label_2, label_3, label_4, label_5; `unit_2` = headin
 ## 54 rankings-no1 — No.1 rankings
 
 Three columns with No.1 badges and sources, a central trophy circle and rankings listed on both sides.  
-Use when: Market leadership claims (each needs a source line).  
+Use when: Market leadership claims (each needs a source in the notes).  
 Picture: `assets/library/thumbs/patterns-6.jpg` (tile 54)
 
 | name | max | pt | box x,y,w,h | placeholder |
