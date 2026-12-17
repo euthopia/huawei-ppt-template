@@ -12,7 +12,7 @@
 - **60 个版式和 20 多个自动排版方法**：方案总览、行列矩阵、中心辐射、半圆、战略屋、阶梯、世界地图、时间线、流程、指标、卡片、表格和原生图表。每段文字都会测量尺寸，不会溢出或重叠。
 - **中英文都排得好**：中文用微软雅黑，标签不会把一个词拆到两行，避免孤字，标题可用红色加粗前缀（`专项名：结论`），全角标点。
 - **质量检查**：版面检查（溢出、重叠、空框、过长标题），以及 **unslop** 检查，找出“AI 味”的设计和文案：空洞的夸张词、表情符号、占位数字、无来源的数据、红色过多、字号不统一。
-- **图标**：华为图标库（行业、产品、芯片、国旗），另有 172 个线性图标和 75 个圆形国旗。
+- **图标**：171 个华为图标（行业、产品、芯片、国旗，使用 `hw:` 前缀），另有 172 个线性图标和 75 个圆形国旗。
 - **适用于各种 Agent**：一个文件夹，包含 `SKILL.md`、Python 脚本和素材，可用于 Claude Code、Claude 应用、Codex、CodeArts Agent、Cursor、Copilot、Gemini CLI 等。
 
 ## 安装
@@ -67,6 +67,8 @@ d.add("closing")
 d.save("deck.pptx")
 ```
 
+如果不需要华为 Logo 和图片，可以使用中性模板：`Deck(library="huawei-ppt-template/assets")`。页脚默认为 "Confidential"，可用 `d.set_footer("Huawei Confidential")` 修改。
+
 更多示例见 [`examples/`](examples)。其他有用的文件：
 - [`SKILL.md`](SKILL.md)：完整流程、所有排版方法和语言规则。
 - [`assets/library/patterns.md`](assets/library/patterns.md)：60 个版式及各自的适用场景。
@@ -89,8 +91,10 @@ assets/           中性模板、线性图标、国旗、世界地图
 scripts/          引擎（hwppt.py）、构建、渲染、检查、导入
 references/       设计规范、内容指南、版式、文字位、unslop
 examples/         一份英文 PPT 和一组中文专项页
+docs/             README 预览图
+tools/            生成中性模板、图标、地图和技能 ZIP 的脚本
 ```
 
-## 致谢
+## 许可与致谢
 
-线性图标来自 [Lucide](https://lucide.dev)（ISC），国旗来自 [flag-icons](https://github.com/lipis/flag-icons)（MIT），地图数据来自 [Natural Earth](https://www.naturalearthdata.com)。unslop 方法改编自 Damir Sokolovsky（[@heydamir](https://x.com/heydamir)）的 **unslop**，CC BY 4.0。详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+代码采用 [MIT 许可证](LICENSE)。线性图标来自 [Lucide](https://lucide.dev)（ISC），国旗来自 [flag-icons](https://github.com/lipis/flag-icons)（MIT），地图数据来自 [Natural Earth](https://www.naturalearthdata.com)。unslop 方法改编自 Damir Sokolovsky（[@heydamir](https://x.com/heydamir)）的 **unslop**，CC BY 4.0。详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。

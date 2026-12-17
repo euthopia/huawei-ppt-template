@@ -12,7 +12,7 @@
 - **60 patterns and 20+ auto-layout recipes.** Solution overview, rows × columns matrix, hub and spoke, semicircle, strategy house, staircase, world map, timeline, process, KPIs, cards, tables and native charts. Every text block is measured, so nothing overflows or collides.
 - **English and Chinese.** 微软雅黑 for Chinese, labels that never split a Chinese word, no lone characters (孤字), red bold title lead-ins (`专项名：结论`), full-width punctuation.
 - **Quality checks.** A layout check (overflow, overlaps, empty boxes, long titles) and an **unslop** check against AI-looking design and copy: hype words, emoji, placeholder numbers, unsourced claims, too much red, off-scale type.
-- **Icons.** The Huawei icon set (industries, products, chips, flags) plus 172 line icons and 75 round flags.
+- **Icons.** 171 Huawei icons (industries, products, chips, flags; use the `hw:` prefix) plus 172 line icons and 75 round flags.
 - **Any agent.** One folder with `SKILL.md`, Python scripts and assets. It works in Claude Code, the Claude apps, Codex, CodeArts Agent, Cursor, Copilot, Gemini CLI and others.
 
 ## Install
@@ -68,6 +68,8 @@ d.add("closing")
 d.save("deck.pptx")
 ```
 
+To build without the Huawei logo and photos, use the neutral template: `Deck(library="huawei-ppt-template/assets")`. To change the footer label ("Confidential" by default), call `d.set_footer("Huawei Confidential")`.
+
 More examples are in [`examples/`](examples). Other useful files:
 - [`SKILL.md`](SKILL.md): the full workflow, all recipes and the language rules.
 - [`assets/library/patterns.md`](assets/library/patterns.md): the 60 patterns and when to use each one.
@@ -90,8 +92,10 @@ assets/           neutral template, line icons, flags, world map
 scripts/          engine (hwppt.py), build, render, checks, import
 references/       design system, content guide, patterns, slots, unslop
 examples/         an English deck and a Chinese 专项 set
+docs/             the README preview image
+tools/            build scripts for the neutral template, icons, map and skill ZIP
 ```
 
-## Credits
+## License and credits
 
-The line icons are from [Lucide](https://lucide.dev) (ISC), the flags from [flag-icons](https://github.com/lipis/flag-icons) (MIT), and the map data from [Natural Earth](https://www.naturalearthdata.com). The unslop method is adapted from **unslop** by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), CC BY 4.0. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+The code is under the [MIT License](LICENSE). The line icons are from [Lucide](https://lucide.dev) (ISC), the flags from [flag-icons](https://github.com/lipis/flag-icons) (MIT), and the map data from [Natural Earth](https://www.naturalearthdata.com). The unslop method is adapted from **unslop** by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), CC BY 4.0. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
