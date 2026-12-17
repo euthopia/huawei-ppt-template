@@ -4,7 +4,7 @@
     python tools/package_skill.py --claude   # dist/huawei-ppt-template-v<VERSION>.skill for the Claude app:
                                              # icon archives replaced by sprites (no .zip inside, < 200 files)
 
-The zip holds one top-level folder, huawei-ppt-template/, with SKILL.md and only the files
+SKILL.md sits at the top level of the zip (skill uploaders look for it there), with only the files
 the skill needs at run time (no docs/ images or build tools).
 """
 import zipfile
@@ -36,5 +36,5 @@ with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
                 continue
             if not CLAUDE and f.name.startswith("icons-sprite."):
                 continue
-            z.write(f, f"{NAME}/{f.relative_to(ROOT)}"); n += 1
+            z.write(f, f.relative_to(ROOT).as_posix()); n += 1
 print(f"{out} ({n} files, {out.stat().st_size / 1e6:.1f} MB)")

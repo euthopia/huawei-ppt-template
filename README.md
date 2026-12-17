@@ -24,7 +24,7 @@ Open the [latest release](https://github.com/euthopia/huawei-ppt-template/releas
 
 | File | Use it for |
 |---|---|
-| `huawei-ppt-template-vX.Y.Z.zip` | Any AI assistant (ChatGPT, Gemini, Copilot, Codex, Cursor, Trae, CodeArts Agent, Claude Code). Unzip it into your tool's skills folder, or upload it to a chat. [START-HERE.md](START-HERE.md) has the steps and a first prompt. |
+| `huawei-ppt-template-vX.Y.Z.zip` | Any AI assistant (ChatGPT, Gemini, Copilot, Codex, Cursor, Trae, CodeArts Agent, Claude Code). Upload it to a skill or chat page as it is (`SKILL.md` is at the top level of the zip), or make a `huawei-ppt-template` folder in your tool's skills folder and unzip into it. [START-HERE.md](START-HERE.md) has the steps and a first prompt. |
 | `huawei-ppt-template-vX.Y.Z.skill` | The Claude app. Upload it under **Settings → Capabilities → Skills**. |
 | `SKILL.md` | Only the instructions, for a Custom GPT, Gem or Project instruction box. Without the zip there are no templates or scripts, so use the zip when you can. |
 
@@ -131,7 +131,7 @@ Versions follow **MAJOR.MINOR.PATCH** ([semantic versioning](https://semver.org)
 **To update:**
 
 - **Installed with `git clone`:** run `git pull` in the skill folder.
-- **Installed from a zip:** download the new zip, delete the old `huawei-ppt-template` folder and unzip the new one in its place.
+- **Installed from a zip:** download the new zip, empty the old `huawei-ppt-template` folder and unzip the new one into it.
 - **Claude app:** download the new `.skill` file and upload it again. It replaces the old version.
 
 To be told about new versions, click **Watch → Custom → Releases** at the top of the GitHub page.

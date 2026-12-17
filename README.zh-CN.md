@@ -24,7 +24,7 @@
 
 | 文件 | 用途 |
 |---|---|
-| `huawei-ppt-template-vX.Y.Z.zip` | 适用于各类 AI 助手（ChatGPT、Gemini、Copilot、Codex、Cursor、Trae、CodeArts Agent、Claude Code）。解压到工具的技能目录，或直接上传到对话中。步骤和第一句提示词见 [START-HERE.md](START-HERE.md)。 |
+| `huawei-ppt-template-vX.Y.Z.zip` | 适用于各类 AI 助手（ChatGPT、Gemini、Copilot、Codex、Cursor、Trae、CodeArts Agent、Claude Code）。可直接上传到技能或对话页面（`SKILL.md` 位于压缩包根目录），也可以在工具的技能目录中新建 `huawei-ppt-template` 文件夹并解压到其中。步骤和第一句提示词见 [START-HERE.md](START-HERE.md)。 |
 | `huawei-ppt-template-vX.Y.Z.skill` | Claude 应用。在 **Settings → Capabilities → Skills** 上传。 |
 | `SKILL.md` | 只有说明文字，可粘贴到 Custom GPT、Gem 或 Project 的指令框。没有模板和脚本，能用 zip 时请用 zip。 |
 
@@ -130,7 +130,7 @@ tools/            生成中性模板、图标、地图和技能 ZIP 的脚本
 **如何更新：**
 
 - **用 `git clone` 安装的：**在技能目录运行 `git pull`。
-- **用 zip 安装的：**下载新的 zip，删除旧的 `huawei-ppt-template` 文件夹，再解压新版本到原位置。
+- **用 zip 安装的：**下载新的 zip，清空旧的 `huawei-ppt-template` 文件夹，再把新版本解压到其中。
 - **Claude 应用：**下载新的 `.skill` 文件重新上传，会替换旧版本。
 
 想收到新版本通知，可在 GitHub 页面顶部点击 **Watch → Custom → Releases**。

@@ -8,6 +8,11 @@ Versions follow [semantic versioning](https://semver.org): **MAJOR.MINOR.PATCH**
 
 The installed version is in the `VERSION` file inside the skill folder.
 
+## 1.0.1 - 2026-12-17
+
+- `SKILL.md` now sits at the top level of the zip and the `.skill` file, so skill uploaders that look for it there (for example "未找到 SKILL.md") accept the package. To install by hand, unzip into a folder named `huawei-ppt-template`.
+- The release workflow checks that `SKILL.md` is at the top level of both packages.
+
 ## 1.0.0 - 2026-12-17
 
 First release.

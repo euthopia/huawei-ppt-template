@@ -54,9 +54,12 @@ jobs:
           z=$(python -c "import zipfile,sys;print(sum(f.endswith('.zip') for f in zipfile.ZipFile(sys.argv[1]).namelist()))" "dist/huawei-ppt-template-v$v.skill")
           echo "Claude package: $n files, $z zip files inside"
           [ "$n" -le 200 ] && [ "$z" -eq 0 ]
-          mkdir -p /tmp/t && cd /tmp/t && unzip -q "$GITHUB_WORKSPACE/dist/huawei-ppt-template-v$v.zip"
-          python huawei-ppt-template/scripts/build.py huawei-ppt-template/examples/review.json /tmp/t/review.pptx
-          python huawei-ppt-template/scripts/audit.py /tmp/t/review.pptx --strict
+          for f in zip skill; do
+            python -c "import zipfile,sys;n=zipfile.ZipFile(sys.argv[1]).namelist();assert 'SKILL.md' in n,'SKILL.md is not at the top level'" "dist/huawei-ppt-template-v$v.$f"
+          done
+          mkdir -p /tmp/t/huawei-ppt-template && cd /tmp/t/huawei-ppt-template && unzip -q "$GITHUB_WORKSPACE/dist/huawei-ppt-template-v$v.zip"
+          python scripts/build.py examples/review.json /tmp/t/review.pptx
+          python scripts/audit.py /tmp/t/review.pptx --strict
 
       - name: Attach to the release
         run: gh release upload "$TAG" dist/* --clobber --repo "$GITHUB_REPOSITORY"

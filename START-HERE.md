@@ -9,7 +9,7 @@ editable Huawei-style PowerPoint decks. It works in any assistant that can read 
 1. Download `huawei-ppt-template-vX.Y.Z.zip` from the [latest release](https://github.com/euthopia/huawei-ppt-template/releases/latest), then upload it to the chat (or to a Custom GPT / Gem / Project as a knowledge file).
 2. Send this first message (or paste it into the Custom GPT / Gem instructions):
 
-   > Unzip the huawei-ppt-template zip. Read huawei-ppt-template/SKILL.md and follow it for every slide request.
+   > Unzip the zip into a folder named huawei-ppt-template. Read huawei-ppt-template/SKILL.md and follow it for every slide request.
    > Install python-pptx, lxml and pillow if they are missing. Build decks with scripts/hwppt.py,
    > run scripts/audit.py on the saved file, fix every warning, and give me the .pptx to download.
 
@@ -18,7 +18,8 @@ editable Huawei-style PowerPoint decks. It works in any assistant that can read 
 
 ## Coding agents (Codex, Cursor, Trae, CodeArts Agent, Claude Code, Gemini CLI, ...)
 
-Unzip into the tool's skills folder, for example `~/.codex/skills/huawei-ppt-template`,
+Make a folder named `huawei-ppt-template` in the tool's skills folder and unzip into it, so that `SKILL.md`
+sits directly inside it. For example `~/.codex/skills/huawei-ppt-template`,
 `~/.cursor/skills/huawei-ppt-template`, `~/.trae/skills/huawei-ppt-template`,
 `~/.codeartsdoer/skills/huawei-ppt-template` or `~/.claude/skills/huawei-ppt-template`.
 See README.md for every tool.
