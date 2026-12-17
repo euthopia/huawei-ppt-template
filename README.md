@@ -18,6 +18,8 @@
 
 ## Install
 
+**Quickest:** download from the [latest release](https://github.com/euthopia/huawei-ppt-template/releases/latest): `huawei-ppt-template.zip` (any AI assistant; see [START-HERE.md](START-HERE.md)), `huawei-ppt-template.skill` (Claude app) or `SKILL.md`.
+
 You need **Python 3.9+** and three packages:
 
 ```bash

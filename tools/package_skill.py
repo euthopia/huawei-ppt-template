@@ -12,7 +12,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 NAME = "huawei-ppt-template"
-KEEP = ["SKILL.md", "LICENSE", "THIRD_PARTY_NOTICES.md", "assets", "scripts", "references", "examples"]
+KEEP = ["SKILL.md", "START-HERE.md", "AGENTS.md", "README.md", "README.zh-CN.md", "LICENSE", "THIRD_PARTY_NOTICES.md",
+        "assets", "scripts", "references", "examples"]
 
 import subprocess
 import sys

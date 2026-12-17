@@ -1,0 +1,28 @@
+# Using this skill in any AI assistant
+
+This folder is an agent skill: instructions (`SKILL.md`) plus Python scripts and assets that build
+editable Huawei-style PowerPoint decks. It works in any assistant that can read files and run Python
+(ChatGPT with code execution, Gemini, Copilot, Manus, Kimi, Doubao, DeepSeek with tools, and coding agents).
+
+## Chat assistants (ChatGPT, Gemini, Copilot, ...)
+
+1. Upload `huawei-ppt-template.zip` to the chat (or to a Custom GPT / Gem / Project as a knowledge file).
+2. Send this first message (or paste it into the Custom GPT / Gem instructions):
+
+   > Unzip huawei-ppt-template.zip. Read huawei-ppt-template/SKILL.md and follow it for every slide request.
+   > Install python-pptx, lxml and pillow if they are missing. Build decks with scripts/hwppt.py,
+   > run scripts/audit.py on the saved file, fix every warning, and give me the .pptx to download.
+
+3. Then ask for your deck, for example: "Make a 10-slide English deck for a bank CIO on moving card
+   processing to the cloud. Use a solution overview, a review table and a timeline."
+
+## Coding agents (Codex, Cursor, Trae, CodeArts Agent, Claude Code, Gemini CLI, ...)
+
+Unzip into the tool's skills folder, for example `~/.codex/skills/huawei-ppt-template`,
+`~/.cursor/skills/huawei-ppt-template`, `~/.trae/skills/huawei-ppt-template`,
+`~/.codeartsdoer/skills/huawei-ppt-template` or `~/.claude/skills/huawei-ppt-template`.
+See README.md for every tool.
+
+## Requirements
+
+Python 3.9+ and `pip install python-pptx lxml pillow`. LibreOffice and poppler are optional (slide previews).

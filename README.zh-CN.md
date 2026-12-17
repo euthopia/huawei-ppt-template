@@ -18,6 +18,8 @@
 
 ## 安装
 
+**最快的方式：**从[最新发布版本](https://github.com/euthopia/huawei-ppt-template/releases/latest)下载：`huawei-ppt-template.zip`（适用于各类 AI 助手，见 [START-HERE.md](START-HERE.md)）、`huawei-ppt-template.skill`（Claude 应用）或 `SKILL.md`。
+
 需要 **Python 3.9+** 和三个包：
 
 ```bash
