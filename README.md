@@ -1,4 +1,4 @@
-# Huawei PPT Template
+# Huawei PPT Builder (华为风格PPT生成器)
 
 **English** · [中文](README.zh-CN.md)
 
@@ -138,7 +138,7 @@ To be told about new versions, click **Watch → Custom → Releases** at the to
 
 ### Publishing a new version (maintainers)
 
-1. Change `VERSION` (for example to `1.2.0`) and add a section at the top of `CHANGELOG.md`.
+1. Change `VERSION` and `metadata.version` in `SKILL.md` (for example to `1.2.0`) and add a section at the top of `CHANGELOG.md`.
 2. Commit and push to `main`.
 3. On GitHub, open **Releases → Draft a new release**, create the tag `v1.2.0` (the letter v and the same number as `VERSION`), paste the changelog section as the notes and click **Publish release**.
 

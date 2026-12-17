@@ -1,9 +1,13 @@
 ---
 name: huawei-ppt-builder
-description: Build and check editable Huawei and Huawei Cloud PowerPoint (.pptx) decks in English or Chinese from the Huawei template (cover, section dividers, Thank-you page, 60 patterns, logo, footer) - dense business reviews and evidence tables, solution overviews, matrices, hub-and-spoke, roadmaps, world maps, KPIs and native charts, plus 汇报/专项/一页纸 slides. Use for any Huawei-style presentation, for layout, pagination, wording and overlap checks, or to polish (unslop) a Huawei deck.
+description: 华为风格PPT生成器 (Huawei PPT Builder). Build and check editable Huawei and Huawei Cloud PowerPoint (.pptx) decks in English or Chinese from the Huawei template (cover, section dividers, Thank-you page, 60 patterns, logo, footer) - dense business reviews and evidence tables, solution overviews, matrices, hub-and-spoke, roadmaps, world maps, KPIs and native charts, plus 汇报/专项/一页纸 slides. Use for any Huawei-style presentation, for layout, pagination, wording and overlap checks, or to polish (unslop) a Huawei deck.
+metadata:
+  display_name: Huawei PPT Builder
+  display_name_zh: 华为风格PPT生成器
+  version: "1.1.1"
 ---
 
-# Huawei PPT template
+# 华为风格PPT生成器 (Huawei PPT Builder)
 
 This skill makes **editable .pptx** files in Huawei style, in **English or Chinese**. Every slide inherits the masters, theme, footer, page numbers and logo of the library in `assets/library/`: the original cover (mountain above clouds), two section dividers (clouds, AI), the Thank-you page and 60 pattern slides. Content goes in through named slots or through auto-layout **recipes** that measure every text block (with Chinese-aware line breaking), to reduce overflow and collisions.
 

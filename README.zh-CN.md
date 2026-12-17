@@ -1,4 +1,4 @@
-# Huawei PPT Template
+# 华为风格PPT生成器 (Huawei PPT Builder)
 
 [English](README.md) · **中文**
 
@@ -137,7 +137,7 @@ tools/            生成中性模板、图标、地图和技能 ZIP 的脚本
 
 ### 发布新版本（维护者）
 
-1. 修改 `VERSION`（例如改为 `1.2.0`），并在 `CHANGELOG.md` 顶部新增一节。
+1. 修改 `VERSION` 和 `SKILL.md` 中的 `metadata.version`（例如改为 `1.2.0`），并在 `CHANGELOG.md` 顶部新增一节。
 2. 提交并推送到 `main`。
 3. 在 GitHub 打开 **Releases → Draft a new release**，新建标签 `v1.2.0`（字母 v 加上与 `VERSION` 相同的数字），把更新日志粘贴为说明，点击 **Publish release**。
 

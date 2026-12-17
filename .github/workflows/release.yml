@@ -39,6 +39,10 @@ jobs:
             echo "::error::VERSION says $v but the release tag is $TAG. Update VERSION and CHANGELOG.md, then tag again."
             exit 1
           fi
+          if ! grep -q "version: \"$v\"" SKILL.md; then
+            echo "::error::metadata.version in SKILL.md does not say $v. Update it to match VERSION."
+            exit 1
+          fi
 
       - name: Build the downloads
         run: |
