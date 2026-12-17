@@ -1,0 +1,62 @@
+# Builds the downloads and attaches them to a GitHub release.
+# Runs when a release is published, or by hand (Actions -> Release downloads -> Run workflow).
+name: Release downloads
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to attach the files to, for example v1.0.0"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install packages
+        run: pip install python-pptx lxml pillow
+
+      - name: Check that VERSION matches the tag
+        run: |
+          v="$(tr -d '[:space:]' < VERSION)"
+          if [ "v$v" != "$TAG" ]; then
+            echo "::error::VERSION says $v but the release tag is $TAG. Update VERSION and CHANGELOG.md, then tag again."
+            exit 1
+          fi
+
+      - name: Build the downloads
+        run: |
+          python tools/package_skill.py
+          python tools/package_skill.py --claude
+          cp SKILL.md dist/SKILL.md
+          ls -l dist
+
+      - name: Check the packages
+        run: |
+          v="$(tr -d '[:space:]' < VERSION)"
+          n=$(python -c "import zipfile,sys;print(len(zipfile.ZipFile(sys.argv[1]).namelist()))" "dist/huawei-ppt-template-v$v.skill")
+          z=$(python -c "import zipfile,sys;print(sum(f.endswith('.zip') for f in zipfile.ZipFile(sys.argv[1]).namelist()))" "dist/huawei-ppt-template-v$v.skill")
+          echo "Claude package: $n files, $z zip files inside"
+          [ "$n" -le 200 ] && [ "$z" -eq 0 ]
+          mkdir -p /tmp/t && cd /tmp/t && unzip -q "$GITHUB_WORKSPACE/dist/huawei-ppt-template-v$v.zip"
+          python huawei-ppt-template/scripts/build.py huawei-ppt-template/examples/review.json /tmp/t/review.pptx
+          python huawei-ppt-template/scripts/audit.py /tmp/t/review.pptx --strict
+
+      - name: Attach to the release
+        run: gh release upload "$TAG" dist/* --clobber --repo "$GITHUB_REPOSITORY"

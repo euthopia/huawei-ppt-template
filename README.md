@@ -18,7 +18,19 @@
 
 ## Install
 
-**Quickest:** download from the [latest release](https://github.com/euthopia/huawei-ppt-template/releases/latest): `huawei-ppt-template.zip` (any AI assistant; see [START-HERE.md](START-HERE.md)), `huawei-ppt-template.skill` (Claude app) or `SKILL.md`.
+### Download a release (quickest)
+
+Open the [latest release](https://github.com/euthopia/huawei-ppt-template/releases/latest) and download the file for your tool. The number in each name is the version.
+
+| File | Use it for |
+|---|---|
+| `huawei-ppt-template-vX.Y.Z.zip` | Any AI assistant (ChatGPT, Gemini, Copilot, Codex, Cursor, Trae, CodeArts Agent, Claude Code). Unzip it into your tool's skills folder, or upload it to a chat. [START-HERE.md](START-HERE.md) has the steps and a first prompt. |
+| `huawei-ppt-template-vX.Y.Z.skill` | The Claude app. Upload it under **Settings → Capabilities → Skills**. |
+| `SKILL.md` | Only the instructions, for a Custom GPT, Gem or Project instruction box. Without the zip there are no templates or scripts, so use the zip when you can. |
+
+Older versions stay on the [releases page](https://github.com/euthopia/huawei-ppt-template/releases). To see which version you have, open the `VERSION` file in the skill folder.
+
+### Or install from source
 
 You need **Python 3.9+** and three packages:
 
@@ -31,7 +43,7 @@ LibreOffice and poppler are optional. With them, the agent can render slide prev
 | Tool | Install |
 |---|---|
 | **Claude Code** | `git clone https://github.com/euthopia/huawei-ppt-template ~/.claude/skills/huawei-ppt-template` |
-| **Claude app** (desktop / claude.ai) | Run `python tools/package_skill.py --claude` and upload `dist/huawei-ppt-template.skill` under **Settings → Capabilities → Skills**. (The app accepts at most 200 files and no .zip inside, so this packs the icons into sprite images.) |
+| **Claude app** (desktop / claude.ai) | Download `huawei-ppt-template-vX.Y.Z.skill` from the [latest release](https://github.com/euthopia/huawei-ppt-template/releases/latest), or run `python tools/package_skill.py --claude` and use the file in `dist/`. Upload it under **Settings → Capabilities → Skills**. (The app accepts at most 200 files and no .zip inside, so this packs the icons into sprite images.) |
 | **Codex** | `git clone https://github.com/euthopia/huawei-ppt-template ~/.agents/skills/huawei-ppt-template`, restart Codex, then type `$huawei-ppt-template` |
 | **CodeArts Agent** | `git clone https://github.com/euthopia/huawei-ppt-template ~/.codeartsdoer/skills/huawei-ppt-template`, or `npx skills add euthopia/huawei-ppt-template -a codearts-agent` |
 | **Cursor / Copilot / Gemini CLI / others** | Clone into your project (for example `.agents/skills/huawei-ppt-template`) and add one line to your rules, `AGENTS.md` or `GEMINI.md`: *"For slides, follow .agents/skills/huawei-ppt-template/SKILL.md."* |
@@ -105,3 +117,30 @@ tools/            build scripts for the neutral template, icons, map and skill Z
 ## License and credits
 
 The code is under the [MIT License](LICENSE). The line icons are from [Lucide](https://lucide.dev) (ISC), the flags from [flag-icons](https://github.com/lipis/flag-icons) (MIT), and the map data from [Natural Earth](https://www.naturalearthdata.com). The unslop method is adapted from **unslop** by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), CC BY 4.0. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+## Versions and updates
+
+Versions follow **MAJOR.MINOR.PATCH** ([semantic versioning](https://semver.org)). Every change is listed in [CHANGELOG.md](CHANGELOG.md).
+
+| Part | Changes when | Your old scripts |
+|---|---|---|
+| **MAJOR** (2.0.0) | a function, recipe or slot is renamed or removed | may need edits; read the changelog |
+| **MINOR** (1.1.0) | something new is added: a recipe, pattern, icon set or check | keep working |
+| **PATCH** (1.0.1) | a layout, text-fit or wording fix | keep working |
+
+**To update:**
+
+- **Installed with `git clone`:** run `git pull` in the skill folder.
+- **Installed from a zip:** download the new zip, delete the old `huawei-ppt-template` folder and unzip the new one in its place.
+- **Claude app:** download the new `.skill` file and upload it again. It replaces the old version.
+
+To be told about new versions, click **Watch → Custom → Releases** at the top of the GitHub page.
+
+### Publishing a new version (maintainers)
+
+1. Change `VERSION` (for example to `1.1.0`) and add a section at the top of `CHANGELOG.md`.
+2. Commit and push to `main`.
+3. On GitHub, open **Releases → Draft a new release**, create the tag `v1.1.0` (the letter v and the same number as `VERSION`), paste the changelog section as the notes and click **Publish release**.
+
+The **Release downloads** workflow then builds `huawei-ppt-template-v1.1.0.zip`, the `.skill` file and `SKILL.md`, tests them, and attaches them to the release within a few minutes. If `VERSION` and the tag don't match, it stops and says so. To rebuild the files for an existing release, run the workflow by hand under **Actions → Release downloads → Run workflow** with the tag.
+

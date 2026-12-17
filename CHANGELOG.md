@@ -1,0 +1,21 @@
+# Changelog
+
+Versions follow [semantic versioning](https://semver.org): **MAJOR.MINOR.PATCH**.
+
+- **MAJOR**: a change that breaks existing build scripts or JSON specs (a renamed or removed function, recipe or slot).
+- **MINOR**: something new that keeps old scripts working (a recipe, pattern, icon set, check or language rule).
+- **PATCH**: fixes and wording (layout, overlap or text-fit fixes, documentation).
+
+The installed version is in the `VERSION` file inside the skill folder.
+
+## 1.0.0 - 2026-12-17
+
+First release.
+
+- Huawei library: cover, section dividers, Thank-you page, 60 patterns, 171 Huawei icons, 172 line icons, 75 round flags, world map
+- 20+ auto-layout recipes: solution overview, matrix, hub and spoke, staircase, strategy house, world map, timeline, KPIs, native charts
+- `Deck.review`: measured, editable evidence tables with a summary and a decision, continued on extra pages with the header repeated
+- Saved-file audit (text fit, table cells, overlaps, footer zone, wording) plus the unslop check; optional desktop PowerPoint check on Windows
+- Sources go to the speaker notes, not onto slides
+- English and Chinese typesetting rules (微软雅黑, no lone characters, red title lead-ins)
+- Downloads: a zip for any AI assistant, a `.skill` package for the Claude app, and `SKILL.md` alone

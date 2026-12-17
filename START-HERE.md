@@ -6,10 +6,10 @@ editable Huawei-style PowerPoint decks. It works in any assistant that can read 
 
 ## Chat assistants (ChatGPT, Gemini, Copilot, ...)
 
-1. Upload `huawei-ppt-template.zip` to the chat (or to a Custom GPT / Gem / Project as a knowledge file).
+1. Download `huawei-ppt-template-vX.Y.Z.zip` from the [latest release](https://github.com/euthopia/huawei-ppt-template/releases/latest), then upload it to the chat (or to a Custom GPT / Gem / Project as a knowledge file).
 2. Send this first message (or paste it into the Custom GPT / Gem instructions):
 
-   > Unzip huawei-ppt-template.zip. Read huawei-ppt-template/SKILL.md and follow it for every slide request.
+   > Unzip the huawei-ppt-template zip. Read huawei-ppt-template/SKILL.md and follow it for every slide request.
    > Install python-pptx, lxml and pillow if they are missing. Build decks with scripts/hwppt.py,
    > run scripts/audit.py on the saved file, fix every warning, and give me the .pptx to download.
 

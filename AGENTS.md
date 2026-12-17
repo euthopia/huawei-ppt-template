@@ -32,4 +32,5 @@ Setup: `pip install python-pptx lxml pillow` (Python 3.9+).
 - Engine: `scripts/hwppt.py`. Recipes are functions attached to `HSlide`; they take inches and return the bottom y.
 - After changing a library's .pptx or patterns.json, run `python scripts/make_schema.py` (default library) or `--library <dir>`.
 - Regenerate artwork and assets with the scripts in `tools/` (`art.py`, `build_template.py`, `build_icons.py`, `build_map.py`, `build_catalog.py`, `build_sprite.py`, `package_skill.py`).
+- Releases: bump `VERSION`, add a `CHANGELOG.md` entry, then publish a GitHub release tagged `v<VERSION>`; `.github/workflows/release.yml` builds and attaches the downloads.
 - Test with `python scripts/test_review.py`, then build both examples and `examples/review.json` and run `scripts/audit.py --strict` on each; all should report no errors or warnings.
