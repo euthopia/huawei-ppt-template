@@ -42,7 +42,8 @@ For comparable records use **Deck.review** or the JSON review pattern in [the En
 | `scripts/inspect_pattern.py` | List patterns, or one pattern's named slots |
 | `scripts/render.py` | Render to JPG plus a contact sheet (needs LibreOffice and poppler) |
 | `scripts/review.py` | `Deck.review(...)`: measured, editable evidence tables that continue on extra pages with the header repeated |
-| `scripts/audit.py` | Saved-file audit: text fit in shapes and table cells, bounds, footer zone, overlaps, spacing (voids in cards, early-ending slides, empty bands), wording, plus the unslop check (`--strict`, `--json`) |
+| `scripts/setup_check.py` | Checks and installs what the skill needs (Python packages; `--render` for LibreOffice and poppler) |
+| `scripts/audit.py` | Saved-file audit: text fit in shapes and table cells, bounds, footer zone, overlaps, spacing (voids in cards, early-ending slides, empty bands), content depth (thin slides and cards, repeated lines), wording, plus the unslop check (`--strict`, `--json`) |
 | `scripts/powerpoint_qa.py` | Optional: render and check text bounds in desktop PowerPoint (Windows + pywin32), read-only |
 | `scripts/unslop_check.py` | Checker: hype (EN + 中文), punctuation, emoji, placeholder data, unsourced claims, red overuse, off-scale type, empty containers |
 | `scripts/test_review.py` | Tests for the review tables (`python scripts/test_review.py`) |
@@ -55,13 +56,14 @@ Requirements: Python 3.9+, `pip install python-pptx lxml pillow`. LibreOffice + 
 
 ## Workflow
 
+0. **Set up once per machine:** `python scripts/setup_check.py`. It installs python-pptx, lxml and Pillow if missing (the engine also does this on first import) and says how to get LibreOffice and poppler for previews (`--render` installs them). Without a renderer, rely on `d.check()` and `audit.py --strict`.
 1. **Settle the format and language.** Full deck or single slides; English, Chinese or both. Write slide text in the language of the request.
 2. **Write the direction** (`references/unslop.md` §1): product, audience, character, moments, signature.
 3. **Check the facts before writing them** (`references/content-guide.md`, "Fact check"). Look up anything about the current state (availability, prices, policies, customer names). Record the source of every figure with `s.source(...)`: it goes into the speaker notes, not onto the slide.
 4. **Plan the story.** Deck: cover → agenda → for each part a divider and content slides → closing. One message per slide. Titles are claims with no final period, at most 2 lines: `Topic: What It Means` in English, `专项名：结论` in Chinese (use `prefix=` for the red bold lead-in).
 5. **Start with the dense review workflow above**, then choose a recipe for each slide from the mapping table in the content guide. Plan dense slides region by region before building.
 6. **Build** with `python scripts/build.py spec.json out.pptx` or in Python (below). Keep text compact: 10.5 pt body, 9 pt small; don't inflate fonts to fill space.
-7. **Fix every warning** from `d.check()` / `build.py`: overflow, overlaps, titles over 2 lines, shapes outside the safe area, leftover sample text, and spacing (see **Spacing** below).
+7. **Fix every warning** from `d.check()` / `build.py`: overflow, overlaps, titles over 2 lines, shapes outside the safe area, leftover sample text, spacing and content depth (see **Spacing** and **Content depth** below).
 8. **Unslop.** `python scripts/audit.py out.pptx --strict` (build.py runs it). Fix errors and warnings; read the notes. Template test: if another company's name would fit the slide, rewrite it.
 9. **Visual QA:** Prefer `python scripts/powerpoint_qa.py out.pptx preview` on Windows with PowerPoint and pywin32. Otherwise use `python scripts/render.py out.pptx` and look at every slide. Fix and render again.
 
@@ -144,7 +146,7 @@ When asked to unslop, de-AI or polish a deck, follow `references/unslop.md`: run
 
 - One type scale: 8 section tabs · 8 source · 9 small · 10.5 body · 12–13 heading · 15 column title · 18 · 22–28 figures · 24 title · 32 cover · 48 dividers. `compact` is the default; `set_density("comfortable")` for keynote-style decks.
 - Latin text is **Arial** by default (when installed). `Deck(font="Huawei Sans")` or `HW_FONT="Huawei Sans"` switches it, if that font is installed on every presenting PC. Chinese uses **微软雅黑**.
-- Icons: Huawei icons with an `hw:` prefix by id or name (`"hw:i034"`, `"hw:ascend-910c-chip"`, `"hw:flag-china"`; browse `assets/library/icons/catalog-1.jpg`, `catalog-2.jpg`), or Lucide line icons and flags by name (`"cloud"`, `"shield-check-red"`, `"flag-malaysia"`; `assets/icons/catalog-icons.jpg`, `catalog-flags.jpg`). Pass them to `icon()` or as `"icon"` in a recipe item.
+- An unknown icon name no longer stops the build: the closest real icon is used and `d.check()` reports the substitution (`nearest_icons("folder-git-2")` lists candidates; `HWPPT_STRICT_ICONS=1` makes unknown names an error). Icons: Huawei icons with an `hw:` prefix by id or name (`"hw:i034"`, `"hw:ascend-910c-chip"`, `"hw:flag-china"`; browse `assets/library/icons/catalog-1.jpg`, `catalog-2.jpg`), or Lucide line icons and flags by name (`"cloud"`, `"shield-check-red"`, `"flag-malaysia"`; `assets/icons/catalog-icons.jpg`, `catalog-flags.jpg`). Pass them to `icon()` or as `"icon"` in a recipe item.
 
 ## Spacing: compact, no voids
 
@@ -157,6 +159,22 @@ A slide reads as finished when its blocks hug their content and the body runs do
 | `space` | An empty band between two blocks, often a block pinned at a fixed `y` | Place each block at the bottom y the previous recipe returned (+0.25 to 0.35 in), not at a fixed position |
 
 Never fix spacing by stretching boxes, enlarging fonts beyond the scale, or adding decoration. Cover, divider, agenda and closing pages are open by design and are not checked. Thresholds are in `SPACE` in `scripts/hwppt.py`.
+
+## Content depth: research, don't pad
+
+Every content slide should show something the audience did not know. `d.check()` and `audit.py` flag:
+
+| Warning | Means |
+|---|---|
+| `thin` | The slide carries under ~70 words and no chart, table or big picture, or a card says only its own title |
+| `repeat` | The same line appears twice on one slide (for example scenario boxes that repeat the cards below them) |
+
+When a slide is thin, **research before writing more**, with the search and knowledge tools you have (web search, product documentation, the user's files and earlier messages):
+
+1. Restate the slide's message (its title) and where it sits in the story: what the previous slide established and what the next slide needs.
+2. Look for verified details that prove or explain that message: capabilities from official docs, release notes, published customer cases and figures, standards, prices with dates. Prefer the vendor's own pages and dated sources.
+3. Add only what moves the story forward at this point: a bullet that explains what a card does, a proof point under a claim, a comparison or a gate row. Keep the house density (10.5 pt body).
+4. Record every source with `s.source(...)` (speaker notes). If nothing verified is found, say so to the user, and shorten or merge the slide; never invent figures, customers or claims.
 
 ## Options and limits
 

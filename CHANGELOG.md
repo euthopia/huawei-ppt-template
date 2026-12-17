@@ -25,6 +25,9 @@ Spacing awareness: slides come out compact, and the checks catch the voids they 
 - New `s.panel_end(bottom)`: ends the last `panel()` under its content, for example `s.panel_end(s.features(...))`.
 - SKILL.md has a Spacing section: what each warning means and how to fix it without stretching boxes or inflating fonts.
 - Both example decks updated so they pass the new checks.
+- New content-depth checker in `d.check()` and `audit.py`: `thin` (a content slide under ~70 words with no chart, table or big picture, or a card that only says its title) and `repeat` (the same line twice on a slide). SKILL.md tells the agent to research verified facts for the slide's message and place them where the story needs them, with sources in the notes, and never to pad or invent.
+- New `scripts/setup_check.py` checks and installs what the skill needs (`--render` installs LibreOffice and poppler). The engine installs missing Python packages itself on first import (`HWPPT_NO_AUTO_INSTALL=1` to turn that off).
+- An unknown icon name no longer stops the build: the closest real icon is used and `d.check()` reports the substitution. `nearest_icons(name)` lists candidates; `HWPPT_STRICT_ICONS=1` restores the error.
 
 ## 1.1.2 - 2026-12-17
 

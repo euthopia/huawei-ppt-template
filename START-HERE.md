@@ -10,8 +10,10 @@ editable Huawei-style PowerPoint decks. It works in any assistant that can read 
 2. Send this first message (or paste it into the Custom GPT / Gem instructions):
 
    > Unzip the zip into a folder named huawei-ppt-builder. Read huawei-ppt-builder/SKILL.md and follow it for every slide request.
-   > Install python-pptx, lxml and pillow if they are missing. Build decks with scripts/hwppt.py,
-   > run scripts/audit.py on the saved file, fix every warning, and give me the .pptx to download.
+   > Run python huawei-ppt-builder/scripts/setup_check.py first (it installs what is missing).
+   > Build decks with scripts/hwppt.py, run scripts/audit.py on the saved file and fix every warning.
+   > When a slide is flagged thin, research verified facts for it before adding text, and note the sources.
+   > Then give me the .pptx to download.
 
 3. Then ask for your deck, for example: "Make a 10-slide English deck for a bank CIO on moving card
    processing to the cloud. Use a solution overview, a review table and a timeline."
@@ -26,4 +28,4 @@ See README.md for every tool.
 
 ## Requirements
 
-Python 3.9+ and `pip install python-pptx lxml pillow`. LibreOffice and poppler are optional (slide previews).
+Python 3.9+. Run `python scripts/setup_check.py` to install the packages (or `pip install python-pptx lxml pillow`). LibreOffice and poppler are optional (slide previews; `setup_check.py --render`).

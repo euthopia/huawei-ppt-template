@@ -12,7 +12,7 @@
 - **Dense review tables.** `d.review(...)` turns rows of evidence into native, editable tables with a summary line and a decision band. Row heights are measured, and long tables continue on extra pages with the header repeated.
 - **60 patterns and 20+ auto-layout recipes.** Solution overview, rows × columns matrix, hub and spoke, semicircle, strategy house, staircase, world map, timeline, process, KPIs, cards, tables and native charts. Every text block is measured, so nothing overflows or collides.
 - **English and Chinese.** 微软雅黑 for Chinese, labels that never split a Chinese word, no lone characters (孤字), red bold title lead-ins (`专项名：结论`), full-width punctuation.
-- **Quality checks.** A saved-file audit (text fit in shapes and table cells, overlaps, footer zone, bounds, wording, and **spacing**: empty stretches inside cards and panels, slides that stop well above the footer, empty bands between blocks) and an **unslop** check against AI-looking design and copy: hype words, emoji, placeholder numbers, unsourced claims, too much red, off-scale type.
+- **Quality checks.** A saved-file audit (text fit in shapes and table cells, overlaps, footer zone, bounds, wording, and **spacing**: empty stretches inside cards and panels, slides that stop well above the footer, empty bands between blocks; and **content depth**: thin slides and cards, repeated lines, with a research-first fix) and an **unslop** check against AI-looking design and copy: hype words, emoji, placeholder numbers, unsourced claims, too much red, off-scale type.
 - **Icons.** 171 Huawei icons (industries, products, chips, flags; use the `hw:` prefix) plus 172 line icons and 75 round flags.
 - **Any agent.** One folder with `SKILL.md`, Python scripts and assets. It works in Claude Code, the Claude apps, Codex, CodeArts Agent, Cursor, Copilot, Gemini CLI and others.
 
@@ -32,13 +32,14 @@ Older versions stay on the [releases page](https://github.com/euthopia/huawei-pp
 
 ### Or install from source
 
-You need **Python 3.9+** and three packages:
+You need **Python 3.9+** and three packages. One command checks everything and installs what is missing (the engine also installs the packages itself on first use):
 
 ```bash
-pip install python-pptx lxml pillow
+python scripts/setup_check.py            # or: pip install python-pptx lxml pillow
+python scripts/setup_check.py --render   # optional: LibreOffice + poppler for slide previews
 ```
 
-LibreOffice and poppler are optional. With them, the agent can render slide previews and check them.
+LibreOffice and poppler are optional. With them, the agent can render slide previews and check them. Without them, the build check and `audit.py` still catch overflow, overlaps, spacing and thin content.
 
 | Tool | Install |
 |---|---|

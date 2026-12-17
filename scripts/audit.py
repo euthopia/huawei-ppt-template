@@ -3,7 +3,7 @@ import argparse, json, re
 from itertools import combinations
 from pptx import Presentation
 from pptx.enum.shapes import MSO_SHAPE_TYPE as ST
-from hwppt import text_width_in, wrap_lines, spacing_findings, AGENDA_TITLES
+from hwppt import text_width_in, wrap_lines, spacing_findings, content_findings, AGENDA_TITLES
 from unslop_check import check, report
 
 U=914400
@@ -101,6 +101,9 @@ def audit(path):
         if not any(o.shape_type==ST.PICTURE and (bx[2]-bx[0])*(bx[3]-bx[1])>.35*W*H for o,bx in items):
             for level,kind,msg in spacing_findings(slide.shapes,W,H,structural=structural):
                 flag(kind,msg,level)
+        top=sorted((bx[1],o.text_frame.text.strip()) for o,bx in items if o.has_text_frame and o.text_frame.text.strip() and bx[1]<.18*H and (bx[2]-bx[0])>3)
+        for level,kind,msg in content_findings(slide.shapes,W,H,structural=structural,title=top[0][1] if top else ''):
+            flag(kind,msg,level)
         for (a,A),(b,B) in combinations(items,2):
             if min(A[1],B[1])>.91*H and a.has_text_frame and b.has_text_frame:
                 if any(sh.text.strip().isdigit() for sh in (a,b)) and any(sh.text.strip().lower() in ('confidential','huawei confidential','华为保密') for sh in (a,b)):

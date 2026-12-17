@@ -34,8 +34,30 @@ import os
 import re
 from pathlib import Path
 
-from lxml import etree
-from pptx import Presentation
+
+
+def _ensure_packages():
+    """First run on a new machine: install python-pptx, lxml and Pillow if they are missing
+    (set HWPPT_NO_AUTO_INSTALL=1 to only report). Same logic as scripts/setup_check.py."""
+    import importlib.util
+    missing = [pkg for mod, pkg in (("pptx", "python-pptx"), ("lxml", "lxml"), ("PIL", "pillow"))
+               if importlib.util.find_spec(mod) is None]
+    if not missing:
+        return
+    if os.environ.get("HWPPT_NO_AUTO_INSTALL"):
+        raise SystemExit(f"Missing {', '.join(missing)}. Run: python scripts/setup_check.py")
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from setup_check import pip_install
+    print(f"hwppt: installing {', '.join(missing)} ...", file=sys.stderr)
+    if not pip_install(missing):
+        raise SystemExit(f"Could not install {', '.join(missing)}. Run: {sys.executable} -m pip install {' '.join(missing)}")
+    importlib.invalidate_caches()
+
+
+_ensure_packages()
+
+from lxml import etree  # noqa: E402
+from pptx import Presentation  # noqa: E402
 from pptx.chart.data import CategoryChartData
 from pptx.dml.color import RGBColor
 from pptx.enum.chart import XL_CHART_TYPE, XL_LABEL_POSITION
@@ -741,8 +763,45 @@ def find_icon(icon):
     else:
         hit = _find_in(_icon_dir(), icon) or (_find_in(_icon_dir(private), icon) if private else None)
     if hit is None:
-        raise FileNotFoundError(f"icon {icon!r} not found; see assets/icons/catalog-icons.jpg, catalog-flags.jpg and icons.json")
+        near = nearest_icons(icon)
+        if not near or os.environ.get("HWPPT_STRICT_ICONS"):
+            raise FileNotFoundError(f"icon {icon!r} not found (closest: {', '.join(near) or 'none'}); "
+                                    f"see assets/icons/catalog-icons.jpg, catalog-flags.jpg and icons.json")
+        ICON_SUBSTITUTES[icon] = near[0]   # Deck.check() reports every substitution
+        hit = find_icon(("hw:" if icon.startswith("hw:") else "") + near[0])
     return hit
+
+
+ICON_SUBSTITUTES = {}
+
+
+def icon_names(private=False):
+    """Icon names available in the public set (or the Huawei/private set with private=True)."""
+    d = _icon_dir(PRIVATE_ICONS) if private else _icon_dir()
+    names = set()
+    for f in d.glob("*.png"):
+        n = f.stem
+        names.add(n.split("-", 1)[1] if re.match(r"^i\d{3}-", n) else n)
+    return sorted(names)
+
+
+def nearest_icons(icon, n=3):
+    """Closest real icon names for a guessed one ('folder-git-2' -> 'git-branch', 'folder', ...):
+    shared words first, then spelling."""
+    import difflib
+    private = icon.startswith("hw:")
+    want = icon[3:] if private else icon
+    names = icon_names(private)
+    red = want.endswith("-red")
+    words = {w for w in re.split(r"[-_ ]+", want.lower().removesuffix("-red")) if w and not w.isdigit()}
+    def score(name):
+        if name.endswith("-red") != red:
+            return -1
+        nw = set(re.split(r"[-_ ]+", name.lower().removesuffix("-red")))
+        overlap = len(words & nw) / max(1, len(words | nw))
+        return overlap + 0.6 * difflib.SequenceMatcher(None, want.lower(), name.lower()).ratio()
+    ranked = sorted(names, key=score, reverse=True)
+    return [r for r in ranked[:n] if score(r) >= 0.45]
 
 
 class Deck:
@@ -2172,7 +2231,7 @@ def spacing_findings(shapes, W, H, structural=False):
                         f"content ends {gap:.2f}in above the footer zone ({gap / (foot - start):.0%} of the body is "
                         f"empty at the bottom). Add a block that carries the message (key message, table, "
                         f"comparison, more detail per step), give the existing blocks more substance, or merge "
-                        f"this slide with its neighbour"))
+                        f"this slide with its neighbour. If the material itself is thin, research it first (see 'thin')"))
         reach, band = start, (0.0, 0.0)
         for y0, y1 in body:
             if y0 - reach > band[0]:
@@ -2182,6 +2241,79 @@ def spacing_findings(shapes, W, H, structural=False):
             out.append(("warn", "space",
                         f"{band[0]:.2f}in empty horizontal band at y={band[1]:.2f}in between blocks. "
                         f"Move the blocks together and use the space below, or fill the band"))
+    return out
+
+
+CONTENT = dict(
+    slide_words=70,   # a content slide with fewer words (and no chart, table or big picture) is thin
+    card_words=3,     # a card this size with this few words of its own says almost nothing
+    card_area=1.5,    # sq in
+    card_h=1.2,       # in: shorter boxes are diagram cells and labels
+    repeat_words=3,   # a line this long that appears twice on a slide is repetition
+)
+RESEARCH = ("Research before writing more: look up verified details that support the slide's message "
+            "(official product docs, release notes, customer cases, the user's own material, or the "
+            "neighbouring slides), add only what moves the story forward at this point in the deck, "
+            "and record each source with s.source(). Never invent figures, customers or claims")
+
+
+def _words(text):
+    """English words plus Chinese characters / 2 (a rough word equivalent)."""
+    cjk = len(re.findall(r"[\u4e00-\u9fff]", text))
+    return len(re.findall(r"[A-Za-z0-9][A-Za-z0-9'\-.%+]*", text)) + cjk / 2
+
+
+def _norm(line):
+    return re.sub(r"[\s\W_]+", " ", line.lower()).strip()
+
+
+def content_findings(shapes, W, H, structural=False, title=""):
+    """Content depth on one slide: [(level, kind, message)].
+
+    - 'thin': the slide carries too little to be worth a slide, or a card holds only a title.
+    - 'repeat': the same line appears in two places on the slide (a box repeating its neighbour).
+    The fix is substance found by research and placed where the story needs it, not padding."""
+    out = []
+    if structural:
+        return out
+    flat = [(s, b) for s, b in _flat(shapes) if 0.18 * H <= b[1] < 0.9 * H and not _is_footer(s)]
+    visual = any(getattr(s, "has_chart", False) or getattr(s, "has_table", False) or
+                 (s.shape_type == 13 and (b[2] - b[0]) * (b[3] - b[1]) > 2.0) for s, b in flat)
+    texts = [(s, b) for s, b in flat if s.has_text_frame and s.text_frame.text.strip()]
+    total = sum(_words(s.text_frame.text) for s, _ in texts)
+    about = f" on {title!r}" if title else ""
+    if not visual and texts and total < CONTENT["slide_words"]:
+        out.append(("warn", "thin", f"the slide{about} carries only {total:.0f} words of content. {RESEARCH}"))
+    # cards whose own text is just a label
+    frames = [(s, b) for s, b in flat if _is_frame(s, b, W, H)]
+    for f, fb in frames:
+        if (fb[2] - fb[0]) * (fb[3] - fb[1]) < CONTENT["card_area"] or fb[3] - fb[1] < CONTENT["card_h"]:
+            continue  # small boxes and diagram cells carry short labels by design
+        inner = [ib for o, ib in frames if o is not f and _contains(fb, ib, 0.04) and ib != fb]
+        if any(o is not f and _contains(fb, ib, 0.04) and o.has_text_frame and o.text_frame.text.strip()
+               for o, ib in frames):
+            continue  # a container of labelled boxes (a layer, a lane) is a diagram row
+        own = [s for s, b in flat if _contains(fb, b, 0.04) and not any(_contains(ib, b, 0.04) for ib in inner)
+               and (s is f or (b[2] - b[0]) * (b[3] - b[1]) < (fb[2] - fb[0]) * (fb[3] - fb[1]))]
+        if any(getattr(s, "has_chart", False) or getattr(s, "has_table", False) or s.shape_type == 13 and s is not f
+               and (lambda bb: (bb[2] - bb[0]) * (bb[3] - bb[1]) > 0.5)(_box(s)) for s in own):
+            continue
+        words = sum(_words(s.text_frame.text) for s in own if s.has_text_frame)
+        if 0 < words <= CONTENT["card_words"]:
+            label = next((" ".join(s.text_frame.text.split())[:30] for s in own if s.has_text_frame and s.text_frame.text.strip()), "")
+            out.append(("warn", "thin", f"card {label!r} says only {words:.0f} word(s) of its own; give it 2-3 lines "
+                                        f"on what it does or why it matters. {RESEARCH}"))
+    # the same line twice
+    seen = {}
+    for s, b in texts:
+        for line in re.split(r"[\n\v]", s.text_frame.text):
+            key = _norm(line)
+            if _words(line) >= CONTENT["repeat_words"] and key:
+                seen.setdefault(key, set()).add(s.shape_id)
+    for key, ids in seen.items():
+        if len(ids) > 1:
+            out.append(("warn", "repeat", f"{key[:50]!r} appears {len(ids)} times on the slide. Say it once and use "
+                                          f"the freed space for a point the slide does not make yet"))
     return out
 
 
@@ -2246,7 +2378,11 @@ def check_slide(hs):
     W_, H_ = hs.deck.prs.slide_width / 914400, hs.deck.prs.slide_height / 914400
     for _lvl, _kind, msg in spacing_findings(slide.shapes, W_, H_, structural=_structural(hs)):
         out.append(f"spacing ({_kind}): {msg}")
-    # 4) bounds: content must stay on the slide and above the footer
+    # 4) content depth: thin slides and cards, lines said twice
+    _title = next((x.text_frame.text.strip() for x in shapes if x.shape_id == hs.title_id and x.has_text_frame), "")
+    for _lvl, _kind, msg in content_findings(slide.shapes, W_, H_, structural=_structural(hs), title=_title):
+        out.append(f"content ({_kind}): {msg}")
+    # 5) bounds: content must stay on the slide and above the footer
     for s in new:
         g = s._element.find(".//" + qn("a:prstGeom"))
         if g is not None and g.get("prst") == "arc":
@@ -2259,6 +2395,9 @@ def check_slide(hs):
 
 def _deck_check(self):
     res = [(n, p, m) for (n, p, m) in self.warnings]
+    for want, got in ICON_SUBSTITUTES.items():
+        res.append((0, "icons", f"icon {want!r} does not exist; used {got!r} instead. "
+                                f"Pick a name from assets/icons/icons.json (or nearest_icons({want!r}))"))
     for hs in self.slides:
         for m in check_slide(hs):
             res.append((hs.index, hs.pattern["id"], m))
