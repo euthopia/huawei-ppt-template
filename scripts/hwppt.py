@@ -2,14 +2,12 @@
 
 A deck starts from a pattern library: a .pptx whose masters, layouts and theme every new
 slide inherits, plus patterns.json (which slides can be cloned) and pattern_schema.json
-(their named text slots). The public library in assets/ is original artwork (template.pptx,
-five patterns: cover, divider, divider-tech, blank, closing). Content slides are drawn by the
-recipes (cards, kpis, process, timeline, matrix, hub_spoke, world_map ...).
+(their named text slots). The default library is assets/library/ (Huawei-style masters,
+cover, section dividers, closing page and 60 patterns). assets/template.pptx is a neutral
+alternative: Deck(library="<skill>/assets"). Content slides are drawn by the recipes
+(cards, kpis, process, timeline, matrix, hub_spoke, world_map ...).
 
-You can point the engine at a private library built from a deck you are allowed to use
-(scripts/import_library.py): Deck(library="path/to/dir") or HWPPT_LIBRARY=path/to/dir.
-
-This is an independent personal project, not affiliated with or endorsed by Huawei.
+Another library (scripts/import_library.py): Deck(library="path/to/dir") or HWPPT_LIBRARY=path/to/dir.
 
     from hwppt import Deck
     d = Deck()                                  # opens the library
@@ -53,10 +51,10 @@ ICONS = ROOT / "assets" / "icons"
 
 def resolve_library(library=None):
     """(pptx, patterns.json, pattern_schema.json) for a library dir or .pptx path.
-    Order: the argument, $HWPPT_LIBRARY, assets/private_library/ (a private library you
-    installed next to the skill; never committed), then the bundled assets/ folder."""
-    private = ROOT / "assets" / "private_library"
-    default = private if (private / "library.pptx").exists() else ROOT / "assets"
+    Order: the argument, $HWPPT_LIBRARY, assets/private_library/ (your own library, git-ignored),
+    assets/library/ (the bundled Huawei-style library), then assets/ (the neutral template)."""
+    default = next((d for d in (ROOT / "assets" / "private_library", ROOT / "assets" / "library")
+                    if (d / "library.pptx").exists()), ROOT / "assets")
     lib = Path(library or os.environ.get("HWPPT_LIBRARY") or default).expanduser()
     if lib.is_dir():
         pptx = next((lib / n for n in ("library.pptx", "template.pptx") if (lib / n).exists()), None)
@@ -280,7 +278,8 @@ class HSlide:
         (a full-width colon for Chinese, ': ' for English)."""
         if not self.title_id:
             # e.g. a closing slide whose "Thank you" lives on the master: nothing to set
-            _warn(self, f"pattern {self.pattern['id']} has no title slot; title ignored")
+            if self.schema.get("slots"):
+                _warn(self, f"pattern {self.pattern['id']} has no title slot; title ignored")
             return self
         if prefix:
             sep = "：" if has_cjk(f"{prefix}{text}") else ": "
@@ -682,7 +681,8 @@ def _icon_dir(folder=None):
     return cache
 
 
-PRIVATE_ICONS = ROOT / "assets" / "private_library" / "icons"
+PRIVATE_ICONS = next((d for d in (ROOT / "assets" / "private_library" / "icons", ROOT / "assets" / "library" / "icons")
+                      if (d / "icons.zip").exists() or (d / "icons.json").exists()), ROOT / "assets" / "library" / "icons")
 
 
 def _find_in(d, icon):
@@ -2630,7 +2630,8 @@ def _subtitle(self, text):
     name = "subtitle_1" if "subtitle_1" in slots else next(
         (n for n, v in sorted(slots.items(), key=lambda kv: (kv[1]["box"][1], kv[1]["box"][0])) if n != "title"), None)
     if name is None:
-        _warn(self, "subtitle(): this pattern has no text slot besides the title")
+        if slots:  # a page with no editable text at all (fixed closing page) is fine
+            _warn(self, "subtitle(): this pattern has no text slot besides the title")
         return self
     return self.set(name, text)
 

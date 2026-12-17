@@ -1,6 +1,6 @@
 # Design system
 
-A Huawei-inspired corporate style: white canvas, gray containers, one red accent, dense but orderly content. 16:9, 13.333 × 7.5 in. Everything here is what `assets/template.pptx` and `scripts/hwppt.py` implement.
+Huawei-style slides: white canvas, gray containers, one red accent, dense but orderly content. 16:9, 13.333 × 7.5 in. Everything here is what the library in `assets/library/` and `scripts/hwppt.py` implement.
 
 ## Canvas and grid
 
@@ -10,7 +10,7 @@ A Huawei-inspired corporate style: white canvas, gray containers, one red accent
 | Section tabs (optional) | top-right, y ≈ 0.12, about 0.78 in per tab | Small gray breadcrumb boxes; the active tab is darker |
 | Content area | x 0.80 → 12.53 (w 11.73), y 1.45 → 6.70 | Keep every element inside it |
 | Source / note line | y ≈ 6.62–6.85, 8 pt gray | Above the footer |
-| Footer (master) | page number x 0.80 y 7.00 · classification label x 1.20 y 6.98 · optional logo bottom-right (`set_logo`) | Never redraw them. They come from the master. |
+| Footer (master) | page number x 0.80 y 7.00 · classification label x 1.20 y 6.95 · HUAWEI logo bottom-right | Never redraw them. They come from the master. |
 
 Column grids: 2 columns (5.7 + 0.33 gap), 3 columns (3.71 + 0.3 gap), 4 columns (2.71 + 0.3 gap), and an asymmetric split (7.3 diagram + 4.1 text).
 
@@ -61,7 +61,7 @@ Hierarchy comes from red, bold and size contrast, not from big type. Nothing goe
 
 ## Imagery
 
-- Covers and dividers use calm, bright, mostly gray art with one small red accent (ridgelines and sun, concentric rings, a dotted sphere with red nodes). Use the bundled patterns, or your own art through a private library.
+- Covers and dividers use soft, bright photography: mountains above clouds and pastel cloudscapes. Reuse the `cover`, `divider` and `divider-tech` patterns rather than new photos.
 - Product photos sit inside rounded rectangles or on plinths. Customer logos sit in a white strip with gray captions, and only with permission.
 
 ## Don't

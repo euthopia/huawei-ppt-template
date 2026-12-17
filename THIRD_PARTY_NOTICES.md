@@ -1,6 +1,6 @@
 # Third-party notices
 
-The template, cover and divider art, and code in this repository are original work under the MIT license (see LICENSE). The following third-party material is bundled or adapted. No Huawei logo, photograph, slide or other Huawei-owned asset is included.
+The following third-party material is bundled or adapted. Each keeps its own license.
 
 | Material | Where | Source | License |
 |---|---|---|---|

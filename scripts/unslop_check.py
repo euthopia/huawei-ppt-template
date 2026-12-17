@@ -255,7 +255,7 @@ def check(path):
                             continue
                         runs += 1
                         chars += len(r.text.strip())
-                        if r.font.size and r.font.size.pt > 7:
+                        if r.font.size and r.font.size.pt > 7 and not title:  # the title size is fixed by the master
                             sizes[round(r.font.size.pt * 2) / 2] += 1
                         if (run_color(r) or "").upper() in RED:
                             heading = r.font.bold and r.font.size and r.font.size.pt >= 11

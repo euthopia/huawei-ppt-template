@@ -1,0 +1,1199 @@
+[
+ {
+  "id": "i001",
+  "name": "huawei-logo-stacked",
+  "file": "i001-huawei-logo-stacked.png",
+  "svg": null,
+  "kind": "brand-logo"
+ },
+ {
+  "id": "i002",
+  "name": "person-badge-employee",
+  "file": "i002-person-badge-employee.png",
+  "svg": "i002-person-badge-employee.svg",
+  "kind": "icon"
+ },
+ {
+  "id": "i003",
+  "name": "rnd-network-tool",
+  "file": "i003-rnd-network-tool.png",
+  "svg": "i003-rnd-network-tool.svg",
+  "kind": "icon"
+ },
+ {
+  "id": "i004",
+  "name": "circuit-network-flow",
+  "file": "i004-circuit-network-flow.png",
+  "svg": "i004-circuit-network-flow.svg",
+  "kind": "icon"
+ },
+ {
+  "id": "i005",
+  "name": "global-settings",
+  "file": "i005-global-settings.png",
+  "svg": "i005-global-settings.svg",
+  "kind": "icon"
+ },
+ {
+  "id": "i006",
+  "name": "cloud-network",
+  "file": "i006-cloud-network.png",
+  "svg": "i006-cloud-network.svg",
+  "kind": "icon"
+ },
+ {
+  "id": "i007",
+  "name": "solar-pv-energy",
+  "file": "i007-solar-pv-energy.png",
+  "svg": "i007-solar-pv-energy.svg",
+  "kind": "icon"
+ },
+ {
+  "id": "i008",
+  "name": "smartphone-wireless",
+  "file": "i008-smartphone-wireless.png",
+  "svg": "i008-smartphone-wireless.svg",
+  "kind": "icon"
+ },
+ {
+  "id": "i009",
+  "name": "connected-car",
+  "file": "i009-connected-car.png",
+  "svg": "i009-connected-car.svg",
+  "kind": "icon"
+ },
+ {
+  "id": "i010",
+  "name": "huawei-logo-small",
+  "file": "i010-huawei-logo-small.png",
+  "svg": null,
+  "kind": "brand-logo"
+ },
+ {
+  "id": "i011",
+  "name": "huawei-logo-large",
+  "file": "i011-huawei-logo-large.png",
+  "svg": null,
+  "kind": "brand-logo"
+ },
+ {
+  "id": "i012",
+  "name": "audio-wave-gradient",
+  "file": "i012-audio-wave-gradient.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i013",
+  "name": "high-speed-train",
+  "file": "i013-high-speed-train.png",
+  "svg": "i013-high-speed-train.svg",
+  "kind": "icon"
+ },
+ {
+  "id": "i014",
+  "name": "oil-pump",
+  "file": "i014-oil-pump.png",
+  "svg": "i014-oil-pump.svg",
+  "kind": "icon"
+ },
+ {
+  "id": "i015",
+  "name": "robot-arm-manufacturing",
+  "file": "i015-robot-arm-manufacturing.png",
+  "svg": "i015-robot-arm-manufacturing.svg",
+  "kind": "icon"
+ },
+ {
+  "id": "i016",
+  "name": "factory",
+  "file": "i016-factory.png",
+  "svg": "i016-factory.svg",
+  "kind": "icon"
+ },
+ {
+  "id": "i017",
+  "name": "finance-coins",
+  "file": "i017-finance-coins.png",
+  "svg": "i017-finance-coins.svg",
+  "kind": "icon"
+ },
+ {
+  "id": "i018",
+  "name": "healthcare-kit",
+  "file": "i018-healthcare-kit.png",
+  "svg": "i018-healthcare-kit.svg",
+  "kind": "icon"
+ },
+ {
+  "id": "i019",
+  "name": "government-building",
+  "file": "i019-government-building.png",
+  "svg": "i019-government-building.svg",
+  "kind": "icon"
+ },
+ {
+  "id": "i020",
+  "name": "medical-kit-solid",
+  "file": "i020-medical-kit-solid.png",
+  "svg": "i020-medical-kit-solid.svg",
+  "kind": "icon"
+ },
+ {
+  "id": "i021",
+  "name": "robot-arm-embodied-ai",
+  "file": "i021-robot-arm-embodied-ai.png",
+  "svg": "i021-robot-arm-embodied-ai.svg",
+  "kind": "icon"
+ },
+ {
+  "id": "i022",
+  "name": "ascend-910c-chip",
+  "file": "i022-ascend-910c-chip.png",
+  "svg": null,
+  "kind": "product-image"
+ },
+ {
+  "id": "i023",
+  "name": "ascend-960-chip",
+  "file": "i023-ascend-960-chip.png",
+  "svg": null,
+  "kind": "product-image"
+ },
+ {
+  "id": "i024",
+  "name": "ascend-970-chip",
+  "file": "i024-ascend-970-chip.png",
+  "svg": null,
+  "kind": "product-image"
+ },
+ {
+  "id": "i025",
+  "name": "ascend-950dt-chip",
+  "file": "i025-ascend-950dt-chip.png",
+  "svg": null,
+  "kind": "product-image"
+ },
+ {
+  "id": "i026",
+  "name": "waveform-elasticity",
+  "file": "i026-waveform-elasticity.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i027",
+  "name": "shield-check-red",
+  "file": "i027-shield-check-red.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i028",
+  "name": "chevrons-faint",
+  "file": "i028-chevrons-faint.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i030",
+  "name": "database",
+  "file": "i030-database.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i031",
+  "name": "share-nodes",
+  "file": "i031-share-nodes.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i032",
+  "name": "play-circle",
+  "file": "i032-play-circle.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i033",
+  "name": "target-arrow",
+  "file": "i033-target-arrow.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i034",
+  "name": "globe",
+  "file": "i034-globe.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i035",
+  "name": "tools-wrench",
+  "file": "i035-tools-wrench.png",
+  "svg": "i035-tools-wrench.svg",
+  "kind": "icon"
+ },
+ {
+  "id": "i036",
+  "name": "harmonyos-hmos-wordmark",
+  "file": "i036-harmonyos-hmos-wordmark.png",
+  "svg": null,
+  "kind": "brand-logo"
+ },
+ {
+  "id": "i037",
+  "name": "expand-arrows",
+  "file": "i037-expand-arrows.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i038",
+  "name": "cube-3d",
+  "file": "i038-cube-3d.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i039",
+  "name": "server-rack-bars",
+  "file": "i039-server-rack-bars.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i040",
+  "name": "terminal-window",
+  "file": "i040-terminal-window.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i041",
+  "name": "huawei-cloud-stack-hcs-logo",
+  "file": "i041-huawei-cloud-stack-hcs-logo.png",
+  "svg": null,
+  "kind": "brand-logo"
+ },
+ {
+  "id": "i042",
+  "name": "skyscraper-building",
+  "file": "i042-skyscraper-building.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i043",
+  "name": "invoice-car-finance",
+  "file": "i043-invoice-car-finance.png",
+  "svg": "i043-invoice-car-finance.svg",
+  "kind": "icon"
+ },
+ {
+  "id": "i044",
+  "name": "id-card-user",
+  "file": "i044-id-card-user.png",
+  "svg": "i044-id-card-user.svg",
+  "kind": "icon"
+ },
+ {
+  "id": "i045",
+  "name": "mobile-payment-growth",
+  "file": "i045-mobile-payment-growth.png",
+  "svg": "i045-mobile-payment-growth.svg",
+  "kind": "icon"
+ },
+ {
+  "id": "i046",
+  "name": "huawei-cloud-stack-cn-logo",
+  "file": "i046-huawei-cloud-stack-cn-logo.png",
+  "svg": null,
+  "kind": "brand-logo"
+ },
+ {
+  "id": "i047",
+  "name": "shield-check-small",
+  "file": "i047-shield-check-small.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i048",
+  "name": "diamond-scan",
+  "file": "i048-diamond-scan.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i049",
+  "name": "layers-stack",
+  "file": "i049-layers-stack.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i050",
+  "name": "data-center-building",
+  "file": "i050-data-center-building.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i051",
+  "name": "office-buildings",
+  "file": "i051-office-buildings.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i052",
+  "name": "signal-tower",
+  "file": "i052-signal-tower.png",
+  "svg": "i052-signal-tower.svg",
+  "kind": "icon"
+ },
+ {
+  "id": "i053",
+  "name": "thumbs-up",
+  "file": "i053-thumbs-up.png",
+  "svg": "i053-thumbs-up.svg",
+  "kind": "icon"
+ },
+ {
+  "id": "i054",
+  "name": "database-gray",
+  "file": "i054-database-gray.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i055",
+  "name": "video-file",
+  "file": "i055-video-file.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i056",
+  "name": "image-file",
+  "file": "i056-image-file.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i057",
+  "name": "speaker-audio",
+  "file": "i057-speaker-audio.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i058",
+  "name": "document-file",
+  "file": "i058-document-file.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i059",
+  "name": "flag-china",
+  "file": "i059-flag-china.png",
+  "svg": "i059-flag-china.svg",
+  "kind": "flag"
+ },
+ {
+  "id": "i060",
+  "name": "flag-singapore",
+  "file": "i060-flag-singapore.png",
+  "svg": "i060-flag-singapore.svg",
+  "kind": "flag"
+ },
+ {
+  "id": "i061",
+  "name": "flag-usa",
+  "file": "i061-flag-usa.png",
+  "svg": "i061-flag-usa.svg",
+  "kind": "flag"
+ },
+ {
+  "id": "i062",
+  "name": "flag-japan",
+  "file": "i062-flag-japan.png",
+  "svg": "i062-flag-japan.svg",
+  "kind": "flag"
+ },
+ {
+  "id": "i063",
+  "name": "flag-peru",
+  "file": "i063-flag-peru.png",
+  "svg": "i063-flag-peru.svg",
+  "kind": "flag"
+ },
+ {
+  "id": "i064",
+  "name": "flag-turkey",
+  "file": "i064-flag-turkey.png",
+  "svg": "i064-flag-turkey.svg",
+  "kind": "flag"
+ },
+ {
+  "id": "i065",
+  "name": "flag-indonesia",
+  "file": "i065-flag-indonesia.png",
+  "svg": "i065-flag-indonesia.svg",
+  "kind": "flag"
+ },
+ {
+  "id": "i066",
+  "name": "flag-hungary",
+  "file": "i066-flag-hungary.png",
+  "svg": "i066-flag-hungary.svg",
+  "kind": "flag"
+ },
+ {
+  "id": "i067",
+  "name": "flag-south-korea",
+  "file": "i067-flag-south-korea.png",
+  "svg": "i067-flag-south-korea.svg",
+  "kind": "flag"
+ },
+ {
+  "id": "i068",
+  "name": "flag-switzerland",
+  "file": "i068-flag-switzerland.png",
+  "svg": "i068-flag-switzerland.svg",
+  "kind": "flag"
+ },
+ {
+  "id": "i069",
+  "name": "people-care-hands",
+  "file": "i069-people-care-hands.png",
+  "svg": "i069-people-care-hands.svg",
+  "kind": "icon"
+ },
+ {
+  "id": "i070",
+  "name": "shield-check-solid",
+  "file": "i070-shield-check-solid.png",
+  "svg": "i070-shield-check-solid.svg",
+  "kind": "icon"
+ },
+ {
+  "id": "i071",
+  "name": "heart-hands",
+  "file": "i071-heart-hands.png",
+  "svg": "i071-heart-hands.svg",
+  "kind": "icon"
+ },
+ {
+  "id": "i072",
+  "name": "signal-tower-thin",
+  "file": "i072-signal-tower-thin.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i073",
+  "name": "microscope-research",
+  "file": "i073-microscope-research.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i074",
+  "name": "search-pulse-monitoring",
+  "file": "i074-search-pulse-monitoring.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i075",
+  "name": "mobile-phone",
+  "file": "i075-mobile-phone.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i076",
+  "name": "shield-lock-security",
+  "file": "i076-shield-lock-security.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i079",
+  "name": "pipeline-light",
+  "file": "i079-pipeline-light.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i080",
+  "name": "bar-chart-light",
+  "file": "i080-bar-chart-light.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i081",
+  "name": "server-light",
+  "file": "i081-server-light.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i082",
+  "name": "database-check-light",
+  "file": "i082-database-check-light.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i083",
+  "name": "search-zoom",
+  "file": "i083-search-zoom.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i084",
+  "name": "document-lines",
+  "file": "i084-document-lines.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i085",
+  "name": "chat-bubble",
+  "file": "i085-chat-bubble.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i086",
+  "name": "palette-design",
+  "file": "i086-palette-design.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i087",
+  "name": "briefcase",
+  "file": "i087-briefcase.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i088",
+  "name": "servers",
+  "file": "i088-servers.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i089",
+  "name": "map-location",
+  "file": "i089-map-location.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i090",
+  "name": "target",
+  "file": "i090-target.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i094",
+  "name": "doc-tiny",
+  "file": "i094-doc-tiny.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i095",
+  "name": "doc-tiny-2",
+  "file": "i095-doc-tiny-2.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i096",
+  "name": "image-tiny",
+  "file": "i096-image-tiny.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i097",
+  "name": "huawei-logo-mini",
+  "file": "i097-huawei-logo-mini.png",
+  "svg": null,
+  "kind": "brand-logo"
+ },
+ {
+  "id": "i098",
+  "name": "doctor-avatar",
+  "file": "i098-doctor-avatar.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i099",
+  "name": "kunpeng-logo",
+  "file": "i099-kunpeng-logo.png",
+  "svg": null,
+  "kind": "brand-logo"
+ },
+ {
+  "id": "i100",
+  "name": "layers-light",
+  "file": "i100-layers-light.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i101",
+  "name": "warning-document",
+  "file": "i101-warning-document.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i102",
+  "name": "cloud-sync",
+  "file": "i102-cloud-sync.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i103",
+  "name": "ai-head-thinking",
+  "file": "i103-ai-head-thinking.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i104",
+  "name": "cube-hexagon",
+  "file": "i104-cube-hexagon.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i105",
+  "name": "analytics-search-screen",
+  "file": "i105-analytics-search-screen.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i106",
+  "name": "shield-check-outline",
+  "file": "i106-shield-check-outline.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i107",
+  "name": "globe-network",
+  "file": "i107-globe-network.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i108",
+  "name": "monitor-pulse",
+  "file": "i108-monitor-pulse.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i109",
+  "name": "huawei-logo-horizontal",
+  "file": "i109-huawei-logo-horizontal.png",
+  "svg": null,
+  "kind": "brand-logo"
+ },
+ {
+  "id": "i110",
+  "name": "pangu-wordmark",
+  "file": "i110-pangu-wordmark.png",
+  "svg": null,
+  "kind": "brand-logo"
+ },
+ {
+  "id": "i111",
+  "name": "chip-module-board",
+  "file": "i111-chip-module-board.png",
+  "svg": null,
+  "kind": "product-image"
+ },
+ {
+  "id": "i112",
+  "name": "server-tower-black",
+  "file": "i112-server-tower-black.png",
+  "svg": null,
+  "kind": "product-image"
+ },
+ {
+  "id": "i113",
+  "name": "cloud-network-small",
+  "file": "i113-cloud-network-small.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i114",
+  "name": "server-1u-light",
+  "file": "i114-server-1u-light.png",
+  "svg": null,
+  "kind": "product-image"
+ },
+ {
+  "id": "i115",
+  "name": "server-1u-dark",
+  "file": "i115-server-1u-dark.png",
+  "svg": null,
+  "kind": "product-image"
+ },
+ {
+  "id": "i116",
+  "name": "atlas-850e-server",
+  "file": "i116-atlas-850e-server.png",
+  "svg": null,
+  "kind": "product-image"
+ },
+ {
+  "id": "i117",
+  "name": "storage-servers-light",
+  "file": "i117-storage-servers-light.png",
+  "svg": null,
+  "kind": "product-image"
+ },
+ {
+  "id": "i118",
+  "name": "huawei-ads-autonomous-driving-logo",
+  "file": "i118-huawei-ads-autonomous-driving-logo.png",
+  "svg": null,
+  "kind": "brand-logo"
+ },
+ {
+  "id": "i119",
+  "name": "car-top-view",
+  "file": "i119-car-top-view.png",
+  "svg": null,
+  "kind": "product-image"
+ },
+ {
+  "id": "i120",
+  "name": "cloud-gray",
+  "file": "i120-cloud-gray.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i121",
+  "name": "buildings-red",
+  "file": "i121-buildings-red.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i122",
+  "name": "audio-tiny",
+  "file": "i122-audio-tiny.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i123",
+  "name": "doc-tiny-3",
+  "file": "i123-doc-tiny-3.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i124",
+  "name": "humanoid-robot",
+  "file": "i124-humanoid-robot.png",
+  "svg": null,
+  "kind": "product-image"
+ },
+ {
+  "id": "i125",
+  "name": "cloud-gray-2",
+  "file": "i125-cloud-gray-2.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i126",
+  "name": "spreadsheet-tiny",
+  "file": "i126-spreadsheet-tiny.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i127",
+  "name": "window-tiny",
+  "file": "i127-window-tiny.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i128",
+  "name": "video-tiny",
+  "file": "i128-video-tiny.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i129",
+  "name": "list-tiny",
+  "file": "i129-list-tiny.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i130",
+  "name": "device-tiny",
+  "file": "i130-device-tiny.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i131",
+  "name": "robot-arm-tiny",
+  "file": "i131-robot-arm-tiny.png",
+  "svg": null,
+  "kind": "product-image"
+ },
+ {
+  "id": "i132",
+  "name": "hardware-board-isometric",
+  "file": "i132-hardware-board-isometric.png",
+  "svg": null,
+  "kind": "product-image"
+ },
+ {
+  "id": "i133",
+  "name": "shield-lock-blue",
+  "file": "i133-shield-lock-blue.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i134",
+  "name": "cloud-network-blue",
+  "file": "i134-cloud-network-blue.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i135",
+  "name": "rocket-blue",
+  "file": "i135-rocket-blue.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i136",
+  "name": "sync-blue",
+  "file": "i136-sync-blue.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i137",
+  "name": "monitor-chart-blue",
+  "file": "i137-monitor-chart-blue.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i138",
+  "name": "buildings-3d-blue",
+  "file": "i138-buildings-3d-blue.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i139",
+  "name": "cloud-blue",
+  "file": "i139-cloud-blue.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i140",
+  "name": "cloud-blue-soft",
+  "file": "i140-cloud-blue-soft.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i141",
+  "name": "chevron-light-blue",
+  "file": "i141-chevron-light-blue.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i142",
+  "name": "codearts-logo",
+  "file": "i142-codearts-logo.png",
+  "svg": null,
+  "kind": "brand-logo"
+ },
+ {
+  "id": "i143",
+  "name": "flag-zimbabwe",
+  "file": "i143-flag-zimbabwe.png",
+  "svg": "i143-flag-zimbabwe.svg",
+  "kind": "flag"
+ },
+ {
+  "id": "i144",
+  "name": "flag-jamaica",
+  "file": "i144-flag-jamaica.png",
+  "svg": "i144-flag-jamaica.svg",
+  "kind": "flag"
+ },
+ {
+  "id": "i145",
+  "name": "flag-chile",
+  "file": "i145-flag-chile.png",
+  "svg": "i145-flag-chile.svg",
+  "kind": "flag"
+ },
+ {
+  "id": "i146",
+  "name": "flag-thailand",
+  "file": "i146-flag-thailand.png",
+  "svg": "i146-flag-thailand.svg",
+  "kind": "flag"
+ },
+ {
+  "id": "i147",
+  "name": "flag-brazil",
+  "file": "i147-flag-brazil.png",
+  "svg": "i147-flag-brazil.svg",
+  "kind": "flag"
+ },
+ {
+  "id": "i148",
+  "name": "flag-uk",
+  "file": "i148-flag-uk.png",
+  "svg": "i148-flag-uk.svg",
+  "kind": "flag"
+ },
+ {
+  "id": "i149",
+  "name": "flag-spain",
+  "file": "i149-flag-spain.png",
+  "svg": "i149-flag-spain.svg",
+  "kind": "flag"
+ },
+ {
+  "id": "i150",
+  "name": "flag-uae",
+  "file": "i150-flag-uae.png",
+  "svg": "i150-flag-uae.svg",
+  "kind": "flag"
+ },
+ {
+  "id": "i151",
+  "name": "flag-malaysia",
+  "file": "i151-flag-malaysia.png",
+  "svg": "i151-flag-malaysia.svg",
+  "kind": "flag"
+ },
+ {
+  "id": "i152",
+  "name": "flag-saudi-arabia",
+  "file": "i152-flag-saudi-arabia.png",
+  "svg": "i152-flag-saudi-arabia.svg",
+  "kind": "flag"
+ },
+ {
+  "id": "i153",
+  "name": "flag-philippines",
+  "file": "i153-flag-philippines.png",
+  "svg": "i153-flag-philippines.svg",
+  "kind": "flag"
+ },
+ {
+  "id": "i154",
+  "name": "flag-algeria",
+  "file": "i154-flag-algeria.png",
+  "svg": "i154-flag-algeria.svg",
+  "kind": "flag"
+ },
+ {
+  "id": "i155",
+  "name": "flag-ethiopia",
+  "file": "i155-flag-ethiopia.png",
+  "svg": "i155-flag-ethiopia.svg",
+  "kind": "flag"
+ },
+ {
+  "id": "i156",
+  "name": "flag-uganda",
+  "file": "i156-flag-uganda.png",
+  "svg": "i156-flag-uganda.svg",
+  "kind": "flag"
+ },
+ {
+  "id": "i157",
+  "name": "flag-lebanon",
+  "file": "i157-flag-lebanon.png",
+  "svg": "i157-flag-lebanon.svg",
+  "kind": "flag"
+ },
+ {
+  "id": "i158",
+  "name": "flag-botswana",
+  "file": "i158-flag-botswana.png",
+  "svg": "i158-flag-botswana.svg",
+  "kind": "flag"
+ },
+ {
+  "id": "i159",
+  "name": "flag-norway",
+  "file": "i159-flag-norway.png",
+  "svg": "i159-flag-norway.svg",
+  "kind": "flag"
+ },
+ {
+  "id": "i160",
+  "name": "flag-sweden",
+  "file": "i160-flag-sweden.png",
+  "svg": "i160-flag-sweden.svg",
+  "kind": "flag"
+ },
+ {
+  "id": "i161",
+  "name": "flag-colombia",
+  "file": "i161-flag-colombia.png",
+  "svg": "i161-flag-colombia.svg",
+  "kind": "flag"
+ },
+ {
+  "id": "i162",
+  "name": "flag-cameroon",
+  "file": "i162-flag-cameroon.png",
+  "svg": "i162-flag-cameroon.svg",
+  "kind": "flag"
+ },
+ {
+  "id": "i163",
+  "name": "flag-tanzania",
+  "file": "i163-flag-tanzania.png",
+  "svg": "i163-flag-tanzania.svg",
+  "kind": "flag"
+ },
+ {
+  "id": "i164",
+  "name": "flag-ecuador",
+  "file": "i164-flag-ecuador.png",
+  "svg": "i164-flag-ecuador.svg",
+  "kind": "flag"
+ },
+ {
+  "id": "i165",
+  "name": "ascend-950pr-chip",
+  "file": "i165-ascend-950pr-chip.png",
+  "svg": null,
+  "kind": "product-image"
+ },
+ {
+  "id": "i166",
+  "name": "server-cabinet-a",
+  "file": "i166-server-cabinet-a.png",
+  "svg": null,
+  "kind": "product-image"
+ },
+ {
+  "id": "i167",
+  "name": "server-cabinet-b",
+  "file": "i167-server-cabinet-b.png",
+  "svg": null,
+  "kind": "product-image"
+ },
+ {
+  "id": "i168",
+  "name": "server-strip-a",
+  "file": "i168-server-strip-a.png",
+  "svg": null,
+  "kind": "product-image"
+ },
+ {
+  "id": "i169",
+  "name": "server-strip-b",
+  "file": "i169-server-strip-b.png",
+  "svg": null,
+  "kind": "product-image"
+ },
+ {
+  "id": "i170",
+  "name": "touch-gesture",
+  "file": "i170-touch-gesture.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i171",
+  "name": "chart-board",
+  "file": "i171-chart-board.png",
+  "svg": null,
+  "kind": "product-image"
+ },
+ {
+  "id": "i172",
+  "name": "nodes-hexagon",
+  "file": "i172-nodes-hexagon.png",
+  "svg": null,
+  "kind": "icon"
+ },
+ {
+  "id": "i173",
+  "name": "server-strip-c",
+  "file": "i173-server-strip-c.png",
+  "svg": null,
+  "kind": "product-image"
+ },
+ {
+  "id": "i174",
+  "name": "storage-array",
+  "file": "i174-storage-array.png",
+  "svg": null,
+  "kind": "product-image"
+ },
+ {
+  "id": "i175",
+  "name": "drone",
+  "file": "i175-drone.png",
+  "svg": null,
+  "kind": "product-image"
+ },
+ {
+  "id": "i176",
+  "name": "robot-arm-light",
+  "file": "i176-robot-arm-light.png",
+  "svg": null,
+  "kind": "product-image"
+ },
+ {
+  "id": "i177",
+  "name": "circle-minus",
+  "file": "i177-circle-minus.png",
+  "svg": null,
+  "kind": "icon"
+ }
+]

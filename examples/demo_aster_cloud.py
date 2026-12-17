@@ -18,7 +18,7 @@ d = Deck()
 # 1 Cover
 s = d.add("cover")
 s.set("title", "AI-Ready Core Banking: A Practical Path to Modernize in 18 Months")
-s.subtitle("Aster Cloud · Executive briefing for Northwind Bank · 2027")
+s.subtitle("Aster Cloud · Northwind Bank briefing · 2027")
 
 # 2 Agenda
 s = d.blank("Agenda")

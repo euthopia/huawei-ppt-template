@@ -4,7 +4,7 @@ Instructions for AI coding agents (Codex, Cursor, GitHub Copilot, Gemini CLI, Wi
 
 ## What this repository is
 
-An agent skill that builds **editable Huawei-style PowerPoint decks** (.pptx) in English or Chinese with Python. Independent personal project, not affiliated with Huawei.
+An agent skill that builds **editable Huawei-style PowerPoint decks** (.pptx) in English or Chinese with Python.
 
 **Read `SKILL.md` first.** It is the full playbook: workflow, recipes, language rules and QA. The `references/` files go deeper.
 
@@ -20,8 +20,8 @@ Setup: `pip install python-pptx lxml pillow` (Python 3.9+).
 
 ## Rules
 
-- Use only the bundled template and assets, or a private library the user built with `scripts/import_library.py` (`Deck(library=...)` / `HWPPT_LIBRARY`).
-- Never add logos, photos or slides the user has no right to use. Never commit a private library, a source deck or generated .pptx files (see `.gitignore`).
+- Use the bundled library (`assets/library/`, the default), the neutral template (`Deck(library="<skill>/assets")`) or a library the user built with `scripts/import_library.py`.
+- Don't commit generated .pptx files or a user's own library (see `.gitignore`).
 - Check facts about the current state of the world before putting them on a slide; add a `source()` line to every slide with figures.
 - Titles are messages with no final period, at most two lines. One message per slide.
 - Don't shrink fonts to make text fit: shorten the text, split the slide or change the recipe.
@@ -30,6 +30,6 @@ Setup: `pip install python-pptx lxml pillow` (Python 3.9+).
 ## Changing the engine
 
 - Engine: `scripts/hwppt.py`. Recipes are functions attached to `HSlide`; they take inches and return the bottom y.
-- After changing `assets/template.pptx` or `assets/patterns.json`, run `python scripts/make_schema.py`.
-- Regenerate artwork and assets with the scripts in `tools/` (`art.py`, `build_template.py`, `build_icons.py`, `build_map.py`, `build_catalog.py`, `build_gallery.py`).
+- After changing a library's .pptx or patterns.json, run `python scripts/make_schema.py` (default library) or `--library <dir>`.
+- Regenerate artwork and assets with the scripts in `tools/` (`art.py`, `build_template.py`, `build_icons.py`, `build_map.py`, `build_catalog.py`).
 - Test by building both examples and running `scripts/unslop_check.py` on the results; both should report no errors or warnings.

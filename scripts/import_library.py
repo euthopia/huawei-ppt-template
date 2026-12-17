@@ -1,5 +1,5 @@
-"""Build a PRIVATE pattern library from a deck you are allowed to use (your company's template,
-a deck you own). The result stays on your machine: never commit it to a public repository.
+"""Build a pattern library from another template or deck (your team's template, a deck you own).
+Put it at assets/private_library/ to make it the default; that path is git-ignored.
 
     python scripts/import_library.py my_template.pptx --out ~/.hwppt/my_lib \
         --cover 1 --divider 2 --blank 5 --closing 40 --slides 6-12,15,20

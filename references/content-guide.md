@@ -3,11 +3,11 @@
 ## Deck skeleton
 
 1. **Cover** (`cover`): title of up to 2 lines plus a one-line subtitle (event, audience, date).
-2. **Agenda** (`blank` + `agenda()`): decks in this style are usually organized in 3 parts. Repeat the agenda at each part change with `agenda(items, active=n)`, which dims the other parts.
+2. **Agenda** (`contents-3col`, or `blank` + `agenda()`): decks in this style are usually organized in 3 parts. Repeat the agenda at each part change with the matching part active (`contents-3col` for part 1, `contents-3col-alt` for part 3, or `agenda(items, active=n)`).
 3. For each part:
    - **Divider** (`divider`, or `divider-tech` for technology parts).
    - Content slides, each with one message.
-4. **Closing** (`closing`): "Thank you" plus one line (`subtitle()`) with the next step or a contact.
+4. **Closing** (`closing`): the master provides "Thank you.", the mission line, the copyright and the logo.
 
 Typical lengths: 8–12 slides for a briefing, 20–40 for an overview. Each slide takes about 1.5–2 minutes when presented.
 
@@ -31,7 +31,7 @@ Rules: Title Case, no final period, at most 2 lines (about 90 characters per lin
 
 ## Matching content to a pattern or recipe
 
-Recipes (on `blank`) take any item count and can't collide; they draw almost every content slide. The bundled library has five structural patterns (see `references/patterns.md`). If you built a private library from your own template (`scripts/import_library.py`), its patterns can be used when content has the same shape, and any slide of a deck you are allowed to use can be borrowed with `add_external`.
+Recipes (on `blank`) take any item count and can't collide. Patterns are the 60 slides of the library (see `assets/library/patterns.md` and the thumbnails); use one when your content has the same shape. A slide of another deck on the same template can be borrowed with `add_external`.
 
 | Your content looks like… | Recipe on `blank` |
 |---|---|
@@ -56,7 +56,7 @@ Recipes (on `blank`) take any item count and can't collide; they draw almost eve
 | A customer story | `cards` + `kpis` |
 | An agenda or contents | `agenda` (with `active=` at each part change) |
 
-With a private library (`import_library.py`), a pattern with the same shape can replace a recipe. When a pattern has more slots than you have content, delete the surplus with its `unit_N` name; if that leaves a hole, switch to the recipe. Never leave placeholder text.
+A pattern with the same shape can replace a recipe. When a pattern has more slots than you have content, delete the surplus with its `unit_N` name; if that leaves a hole, switch to the recipe. Never leave placeholder text.
 
 ## Density: compact, organized, never loose
 

@@ -1,13 +1,11 @@
 ---
 name: huawei-ppt-template
-description: Build editable Huawei-style PowerPoint (.pptx) decks or single dense slides in English or Chinese - red accent, gray cards, compact one-message slides - with auto-layout recipes (solution overview, matrix, hub-and-spoke, staircase, world map, timeline, KPIs ...), 170 line icons, 75 flags and a built-in check against AI-looking design and copy. Use for Huawei-style or Chinese corporate presentations, 汇报/专项/一页纸 slides, or to polish (unslop) such a deck. Independent project, not affiliated with Huawei.
+description: Build editable Huawei-style PowerPoint (.pptx) decks or single dense slides in English or Chinese from the Huawei template (masters, cover, section dividers, Thank-you page, 60 patterns, logo, footer), with auto-layout recipes (solution overview, matrix, hub-and-spoke, staircase, world map, timeline, KPIs ...), icons and flags, and a built-in check against AI-looking design and copy. Use for any Huawei or Huawei Cloud presentation, 汇报/专项/一页纸 slides in Huawei style, or to polish (unslop) a Huawei deck.
 ---
 
-# Huawei-style PPT template
+# Huawei PPT template
 
-This skill makes **editable .pptx** files in a Huawei-inspired corporate style, in **English or Chinese**. Every slide inherits the masters, theme and footer of a pattern library. Content goes in through auto-layout **recipes** that measure every text block (with Chinese-aware line breaking), so nothing overflows or collides.
-
-> Independent personal project. Not affiliated with, endorsed by or sponsored by Huawei Technologies Co., Ltd. "Huawei" is a trademark of its owner and is used only to describe the visual style. The bundled template, artwork, icons and map are original or open-licensed; no Huawei logo, photo or slide is included.
+This skill makes **editable .pptx** files in Huawei style, in **English or Chinese**. Every slide inherits the masters, theme, footer, page numbers and logo of the library in `assets/library/`: the original cover (mountain above clouds), two section dividers (clouds, AI), the Thank-you page and 60 pattern slides. Content goes in through named slots or through auto-layout **recipes** that measure every text block (with Chinese-aware line breaking), so nothing overflows or collides.
 
 It builds both:
 - **Full decks**: cover → agenda → dividers and content slides → closing.
@@ -17,14 +15,16 @@ It builds both:
 
 | Path | What it is |
 |---|---|
-| `assets/template.pptx` | The bundled library: original masters, theme, cover and divider art, 5 patterns (`cover`, `divider`, `divider-tech`, `blank`, `closing`) |
-| `assets/patterns.json`, `assets/pattern_schema.json` | Pattern ids and descriptions; named text slots with character limits |
-| `assets/thumbs/patterns.jpg` | The five patterns at a glance |
-| `assets/icons/` | `icons.zip` (172 Lucide line icons in gray and `-red`, 75 round flags), `icons.json`, `catalog-icons.jpg`, `catalog-flags.jpg` |
+| `assets/library/library.pptx` | The default library: Huawei masters, layouts, theme, footer, logo, cover, dividers, Thank-you page and 60 pattern slides (neutral placeholder text) |
+| `assets/library/patterns.json`, `pattern_schema.json`, `patterns.md` | Pattern ids, what each looks like and when to use it; named text slots with character limits |
+| `assets/library/thumbs/patterns-1..6.jpg` | Contact sheets of all 60 patterns, labeled with their ids. Look before choosing. |
+| `assets/library/icons/` | Huawei icon set (`hw:` prefix): industry icons, product images, logos, flags; `catalog-1.jpg`, `catalog-2.jpg` |
+| `assets/icons/` | 172 Lucide line icons in gray and `-red`, 75 round flags; `catalog-icons.jpg`, `catalog-flags.jpg` |
+| `assets/template.pptx` | A neutral template (gray art, no logo) for non-Huawei decks: `Deck(library="<skill>/assets")` |
 | `assets/world_map.png` | Dot map drawn from Natural Earth (public domain) |
 | `references/content-guide.md` | Storyline, titles in English and Chinese, content → recipe mapping, density, fact check, QA |
 | `references/design-system.md` | Grid, colors, type scale, fonts, components |
-| `references/patterns.md`, `references/slots.md` | Patterns and private libraries; every slot and limit |
+| `references/patterns.md`, `references/slots.md` | How to use patterns and other libraries; every slot and limit |
 | `references/unslop.md` | The unslop method for slides: direction, region plan, nine passes, checklist |
 | `scripts/hwppt.py` | Engine: decks, patterns, slots, recipes, layout check, fonts, logo |
 | `scripts/build.py` | Build a deck from a JSON spec |
@@ -53,15 +53,14 @@ Requirements: Python 3.9+, `pip install python-pptx lxml pillow`. LibreOffice + 
 import sys; sys.path.insert(0, "<skill>/scripts")
 from hwppt import Deck, GRID
 d = Deck()                                    # Arial + 微软雅黑; Deck(font="Huawei Sans") if installed
-d.set_footer("Internal use only")             # optional; default label is "Confidential"
-d.set_logo("my_logo.png")                     # optional; only a logo you have the right to use
+d.set_footer("Huawei Confidential")           # optional; the footer label is "Confidential" by default
 
 s = d.add("cover"); s.set("title", "Deck Title: The Main Message"); s.subtitle("Audience · Date")
 d.blank("Agenda").agenda(["Why change", "The platform", "Roll-out"])
 d.add("divider").title("Why Change")
 
 s = d.blank("Three Pressures Must Be Solved Together")
-y = s.cards([{"icon": "banknote", "heading": "Cost", "bullets": ["...", "..."]}, ...])
+y = s.cards([{"icon": "hw:i034", "heading": "Global", "bullets": ["...", "..."]}, ...])
 s.kpis([{"value": "35%", "label": "lower run cost"}, ...], y=y + 0.2)
 s.source("Source: ...")
 
@@ -70,7 +69,7 @@ s.matrix(rows_=["场景", "目标客户", {"label": "突破路径", "numbered": 
          columns_=[{"title": "场景一：智能体", "tag": "AI 工厂", "step": "AI 应用落地",
                     "cells": [["...", "..."], {"lead": "客户甲", "body": "延伸：..."}, ["...", "..."], ["..."]]}, ...],
          base="AI 全栈底座：...")
-d.add("closing").subtitle("Next step: ...")
+d.add("closing")                              # the Thank-you page is fixed: nothing to fill
 for w in d.check(): print(w)
 d.save("out.pptx")
 ```
@@ -97,19 +96,18 @@ d.save("out.pptx")
 
 Grid helpers: `columns(n, x, w)`, `rows(n, y, h)`. The content area runs from x 0.80 to 12.53 and from y 1.45 to 6.70.
 
-## Patterns and private libraries
+## Patterns: fill by slot name
 
-The bundled library has five structural patterns; recipes draw the content. Fill a pattern by slot name: `python scripts/inspect_pattern.py <id>` lists slots (`title`, `subtitle_1` …) with character limits. `s.title(text, prefix=None)`, `s.subtitle(text)`, `s.set(slot, value)`, `s.delete(...)`.
+Look at `assets/library/thumbs/patterns-*.jpg` and read `assets/library/patterns.md` to pick a pattern when your content has the same shape; otherwise draw on `blank` with recipes. Ids include `cover`, `divider` (clouds), `divider-tech` (AI), `contents-3col`, `blank`, `company-hero-stats`, `world-map-regions`, `closing` and 52 more.
 
-To use **your own company template** (one you have the right to use), build a private library and keep it out of any public repository:
+- `python scripts/inspect_pattern.py <id>` (or `references/slots.md`) lists the slots (`title`, `heading_1`, `kpi_2` …) with **character limits**, plus **units** to delete in one call. Chinese characters count one each.
+- `s.set("kpi_1", ["[[213,000]]", "employees"])`: a list fills one paragraph per item. Markup: `**bold**`, `[[red]]`, `[[**red bold**]]`.
+- `s.delete("unit_3")` removes surplus items; `s.clear_untouched()` blanks any slot you did not set; never leave placeholder text.
+- `s.title("…", prefix="…")`, `s.subtitle("…")` (the cover subtitle holds about 47 characters).
+- `s.replace_picture(<id>, "logo.png")` fills LOGO placeholders and photos (`inspect_pattern.py <id> --shapes`).
+- The `closing` page ("Thank you.", mission line, copyright, logo) is part of the master: just `d.add("closing")`.
 
-```bash
-python scripts/import_library.py our_template.pptx --out ~/.hwppt/our_lib \
-    --cover 1 --divider 2 --blank 5 --closing 30 --slides 6-14
-export HWPPT_LIBRARY=~/.hwppt/our_lib      # or Deck(library="~/.hwppt/our_lib")
-```
-
-The same recipes then draw on your masters, logo, footer and photography, and the extra slides become patterns (`slide-6` …). `d.add_external(path, n)` clones any slide of another deck you may use. See `references/patterns.md`.
+Other libraries: `Deck(library="<skill>/assets")` uses the neutral template. `scripts/import_library.py` turns another template into a library (`Deck(library=...)`, `HWPPT_LIBRARY`, or put it at `assets/private_library/` to make it the default). `d.add_external(path, n)` clones a slide from another deck built on the same template. See `references/patterns.md`.
 
 ## Language
 
@@ -128,10 +126,10 @@ When asked to unslop, de-AI or polish a deck, follow `references/unslop.md`: run
 
 - One type scale: 6 section tabs · 8 source · 9 small · 10.5 body · 12–13 heading · 15 column title · 18 · 22–28 figures · 24 title · 32 cover · 48 dividers. `compact` is the default; `set_density("comfortable")` for keynote-style decks.
 - Latin text is **Arial** by default (installed everywhere). `Deck(font="Huawei Sans")` or `HW_FONT="Huawei Sans"` switches it, if that font is installed on every presenting PC. Chinese uses **微软雅黑**.
-- Icons: open `assets/icons/catalog-icons.jpg` / `catalog-flags.jpg`; pass a name (`"cloud"`, `"shield-check-red"`, `"flag-malaysia"`) to `icon()` or as `"icon"` in a recipe item.
+- Icons: Huawei icons with an `hw:` prefix by id or name (`"hw:i034"`, `"hw:ascend-910c-chip"`, `"hw:flag-china"`; browse `assets/library/icons/catalog-1.jpg`, `catalog-2.jpg`), or Lucide line icons and flags by name (`"cloud"`, `"shield-check-red"`, `"flag-malaysia"`; `assets/icons/catalog-icons.jpg`, `catalog-flags.jpg`). Pass them to `icon()` or as `"icon"` in a recipe item.
 
 ## Options and limits
 
 - Charts inside patterns keep their sample data; put real data in `chart()` on `blank`.
 - Recipes warn rather than squeeze. If you see "does not fit" or "mostly empty", change the content or the recipe, not the font size.
-- Never put third-party logos, photos or slides you have no right to use into a deck or a library.
+- Customer and partner logos go in only with permission.
